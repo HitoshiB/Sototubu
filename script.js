@@ -437,6 +437,7 @@ location.reload();
 });
 initialize();
 let currentRoomId = null;
+let roomChannel = null;
 function openRoom(post) {
   currentRoomId = post.id;
   const roomSection = document.getElementById("roomSection");
