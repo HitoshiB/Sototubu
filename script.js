@@ -454,6 +454,7 @@ function openRoom(post) {
 
   window.scrollTo(0, 0);
   loadRoomMessages();
+  startRoomRealtime(post.id);
 }
 /* 投稿一覧に戻る */
 document.getElementById("backToPosts").addEventListener("click", () => {
