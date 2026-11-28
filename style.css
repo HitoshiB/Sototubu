@@ -191,3 +191,30 @@ button {
 #posts .post {
   cursor: pointer;
 }
+/* 会話メッセージの配置 */
+#roomMessages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 他人のメッセージ */
+#roomMessages .chatMessage {
+  align-self: flex-start;
+  max-width: 80%;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #222222;
+  border-radius: 14px 14px 14px 4px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* 自分のメッセージ */
+#roomMessages .chatMessage.myMessage {
+  align-self: flex-end;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 14px 14px 4px 14px;
+}
