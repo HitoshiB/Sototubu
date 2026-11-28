@@ -488,13 +488,52 @@ async function loadRoomMessages() {
     return;
   }
 
+  const messages = data || [];
+  const userIds = [...new Set(
+    messages.map(message => message.user_id)
+  )];
+
+  const profileMap = new Map();
+
+  if (userIds.length > 0) {
+    const { data: profiles, error: profileError } = await db
+      .from("profiles")
+      .select("user_id,name,country")
+      .in("user_id", userIds);
+
+    if (currentRoomId !== roomId) return;
+
+    if (profileError) {
+      console.error(profileError);
+    } else {
+      for (const profile of profiles || []) {
+        profileMap.set(profile.user_id, profile);
+      }
+    }
+  }
+
   const area = document.getElementById("roomMessages");
   area.replaceChildren();
 
-  for (const message of data || []) {
+  for (const message of messages) {
     const bubble = document.createElement("div");
     bubble.className = "chatMessage";
-    bubble.textContent = message.content;
+
+    const profile = profileMap.get(message.user_id);
+
+    const name = document.createElement("div");
+    name.className = "chatName";
+    name.textContent = [
+      profile?.country,
+      profile?.name || "名前未設定"
+    ].filter(Boolean).join(" ");
+
+    const content = document.createElement("div");
+    content.className = "chatContent";
+    content.textContent = message.content;
+
+    bubble.appendChild(name);
+    bubble.appendChild(content);
 
     if (currentUser && message.user_id === currentUser.id) {
       bubble.classList.add("myMessage");
