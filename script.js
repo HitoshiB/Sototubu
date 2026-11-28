@@ -555,3 +555,39 @@ roomSend.addEventListener("click", async () => {
     roomSend.disabled = !roomInput.value.trim();
   }
 });
+/* リアルタイム通信を終了する */
+function stopRoomRealtime() {
+  if (roomChannel) {
+    const channel = roomChannel;
+    roomChannel = null;
+    db.removeChannel(channel);
+  }
+}
+
+/* リアルタイム通信を開始する */
+function startRoomRealtime(roomId) {
+  stopRoomRealtime();
+
+  roomChannel = db
+    .channel("room-" + roomId + "-" + crypto.randomUUID())
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages",
+        filter: "post_id=eq." + roomId
+      },
+      () => {
+        if (currentRoomId === roomId) {
+          loadRoomMessages();
+        }
+      }
+    )
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED" &&
+          currentRoomId === roomId) {
+        loadRoomMessages();
+      }
+    });
+}
