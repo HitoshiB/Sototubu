@@ -547,8 +547,39 @@ time.textContent = new Date(message.created_at).toLocaleString("ja-JP", {
 
 bubble.appendChild(time);
     if (currentUser && message.user_id === currentUser.id) {
-      bubble.classList.add("myMessage");
+  bubble.classList.add("myMessage");
+
+  bubble.style.cursor = "pointer";
+
+  bubble.addEventListener("click", () => {
+    const existingMenu = bubble.querySelector(".chatActions");
+
+    if (existingMenu) {
+      existingMenu.remove();
+      return;
     }
+
+    const menu = document.createElement("div");
+    menu.className = "chatActions";
+
+    const editButton = document.createElement("button");
+    editButton.textContent = "編集";
+    editButton.type = "button";
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "削除";
+    deleteButton.type = "button";
+
+    menu.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+
+    menu.appendChild(editButton);
+    menu.appendChild(deleteButton);
+
+    bubble.appendChild(menu);
+  });
+}
 
     area.appendChild(bubble);
   }
