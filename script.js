@@ -734,6 +734,33 @@ function startRoomRealtime(roomId) {
         }
       }
     )
+    .on(
+  "postgres_changes",
+  {
+    event: "UPDATE",
+    schema: "public",
+    table: "messages",
+    filter: "post_id=eq." + roomId
+  },
+  () => {
+    if (currentRoomId === roomId) {
+      loadRoomMessages();
+    }
+  }
+)
+.on(
+  "postgres_changes",
+  {
+    event: "DELETE",
+    schema: "public",
+    table: "messages"
+  },
+  () => {
+    if (currentRoomId === roomId) {
+      loadRoomMessages();
+    }
+  }
+)
     .subscribe((status) => {
       if (status === "SUBSCRIBED" &&
           currentRoomId === roomId) {
