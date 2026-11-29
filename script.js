@@ -516,7 +516,23 @@ async function loadRoomMessages() {
 
   const area = document.getElementById("roomMessages");
   area.replaceChildren();
+  if (currentRoomPost) {
+  const originalBubble = document.createElement("div");
+  originalBubble.className = "chatMessage originalMessage";
 
+  const originalName = document.createElement("div");
+  originalName.className = "chatName";
+  originalName.textContent = currentRoomPost.nickname + "（元の投稿）";
+
+  const originalContent = document.createElement("div");
+  originalContent.className = "chatContent";
+  originalContent.textContent = currentRoomPost.content;
+
+  originalBubble.appendChild(originalName);
+  originalBubble.appendChild(originalContent);
+
+  area.appendChild(originalBubble);
+}
   for (const message of messages) {
     const bubble = document.createElement("div");
     bubble.className = "chatMessage";
