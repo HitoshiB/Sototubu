@@ -200,11 +200,15 @@ button {
 
 /* 会話メッセージ一覧 */
 #roomMessages {
-  height: 50vh;
+  flex: 1;
+  min-height: 0;
+  height: auto;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #eef3f8;
-  border-radius: 12px;
-  padding: 15px;
+  border-radius: 0;
+  padding: 12px;
+  box-sizing: border-box;
 }
 
 /* メッセージ入力欄 */
