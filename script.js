@@ -605,9 +605,34 @@ bubble.appendChild(time);
     await loadRoomMessages();
   }
 });
-    const deleteButton = document.createElement("button");
-    deleteButton.textContent = "削除";
-    deleteButton.type = "button";
+    deleteButton.addEventListener("click", async (event) => {
+  event.stopPropagation();
+
+  if (!currentUser || message.user_id !== currentUser.id) {
+    return;
+  }
+
+  if (!confirm("このメッセージを削除しますか？")) {
+    return;
+  }
+
+  const { error } = await db
+    .from("messages")
+    .delete()
+    .eq("id", message.id)
+    .eq("user_id", currentUser.id)
+    .select("id")
+    .single();
+
+  if (error) {
+    alert("削除できませんでした：" + error.message);
+    return;
+  }
+
+  if (currentRoomId === roomId) {
+    await loadRoomMessages();
+  }
+});
 
     menu.addEventListener("click", (event) => {
       event.stopPropagation();
