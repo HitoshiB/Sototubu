@@ -249,3 +249,7 @@ button {
 #roomMessages .myMessage .chatTime {
   color: #dce5ff;
 }
+/* 会話ルーム上部の元の投稿を非表示 */
+#roomOriginalPost {
+  display: none;
+}
