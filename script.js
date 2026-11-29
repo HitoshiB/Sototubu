@@ -565,7 +565,46 @@ bubble.appendChild(time);
     const editButton = document.createElement("button");
     editButton.textContent = "編集";
     editButton.type = "button";
+    editButton.addEventListener("click", async (event) => {
+  event.stopPropagation();
 
+  if (!currentUser || message.user_id !== currentUser.id) {
+    return;
+  }
+
+  const newContent = prompt(
+    "メッセージを編集してください。",
+    message.content
+  );
+
+  if (newContent === null) return;
+
+  const editedContent = newContent.trim();
+
+  if (!editedContent) {
+    alert("メッセージを空にすることはできません。");
+    return;
+  }
+
+  if (editedContent === message.content) return;
+
+  const { error } = await db
+    .from("messages")
+    .update({ content: editedContent })
+    .eq("id", message.id)
+    .eq("user_id", currentUser.id)
+    .select("id")
+    .single();
+
+  if (error) {
+    alert("編集できませんでした：" + error.message);
+    return;
+  }
+
+  if (currentRoomId === roomId) {
+    await loadRoomMessages();
+  }
+});
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "削除";
     deleteButton.type = "button";
