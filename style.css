@@ -215,8 +215,14 @@ button {
 #roomInputArea {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-top: 15px;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1px solid #dddddd;
+  flex-shrink: 0;
+  box-sizing: border-box;
 }
 
 #roomMessageInput {
