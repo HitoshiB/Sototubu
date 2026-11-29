@@ -438,8 +438,10 @@ location.reload();
 initialize();
 let currentRoomId = null;
 let roomChannel = null;
+let currentRoomPost = null;
 function openRoom(post) {
   currentRoomId = post.id;
+  currentRoomPost = post;
   const roomSection = document.getElementById("roomSection");
 
   document.querySelector(".mainLayout").hidden = true;
