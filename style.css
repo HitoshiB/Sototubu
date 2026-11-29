@@ -144,11 +144,21 @@ button {
   }
 }
 /* 会話ルーム */
-#roomSection {
-  max-width: 700px;
-  margin: 20px auto;
-  padding: 15px;
+#roomSection:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+  background: #eef3f8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
 }
 
 /* 元の投稿 */
