@@ -534,7 +534,18 @@ async function loadRoomMessages() {
 
     bubble.appendChild(name);
     bubble.appendChild(content);
+    const time = document.createElement("div");
+time.className = "chatTime";
+time.textContent = new Date(message.created_at).toLocaleString("ja-JP", {
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false
+});
 
+bubble.appendChild(time);
     if (currentUser && message.user_id === currentUser.id) {
       bubble.classList.add("myMessage");
     }
