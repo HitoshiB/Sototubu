@@ -605,8 +605,11 @@ bubble.appendChild(time);
     await loadRoomMessages();
   }
 });
-    deleteButton.addEventListener("click", async (event) => {
-  event.stopPropagation();
+  const deleteButton = document.createElement("button");
+　 deleteButton.textContent = "削除";
+　 deleteButton.type = "button";
+   deleteButton.addEventListener("click", async (event) => {
+   event.stopPropagation();
 
   if (!currentUser || message.user_id !== currentUser.id) {
     return;
