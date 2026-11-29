@@ -522,14 +522,35 @@ async function loadRoomMessages() {
 
   const originalName = document.createElement("div");
   originalName.className = "chatName";
-  originalName.textContent = currentRoomPost.nickname + "（元の投稿）";
+  originalName.textContent = [
+    currentRoomPost.country,
+    currentRoomPost.nickname || "名前未設定"
+  ].filter(Boolean).join(" ") + "（元の投稿）";
 
   const originalContent = document.createElement("div");
   originalContent.className = "chatContent";
   originalContent.textContent = currentRoomPost.content;
 
+  const originalTime = document.createElement("div");
+  originalTime.className = "chatTime";
+  originalTime.textContent = currentRoomPost.created_at
+    ? new Date(currentRoomPost.created_at).toLocaleString("ja-JP", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false
+      })
+    : "";
+
   originalBubble.appendChild(originalName);
   originalBubble.appendChild(originalContent);
+  originalBubble.appendChild(originalTime);
+
+  if (currentUser && currentRoomPost.user_id === currentUser.id) {
+    originalBubble.classList.add("myMessage");
+  }
 
   area.appendChild(originalBubble);
 }
