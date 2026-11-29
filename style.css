@@ -237,3 +237,15 @@ button {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* 会話メッセージの送信日時 */
+#roomMessages .chatTime {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 5px;
+  text-align: right;
+}
+
+/* 自分のメッセージの送信日時 */
+#roomMessages .myMessage .chatTime {
+  color: #dce5ff;
+}
