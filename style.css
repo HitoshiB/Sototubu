@@ -160,7 +160,35 @@ button {
   overflow: hidden;
   z-index: 1000;
 }
+/* 会話ルーム上部のヘッダー */
+.roomHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #2563eb;
+  color: white;
+  padding: 8px 12px;
+  flex-shrink: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+}
 
+.roomHeader h2 {
+  font-size: 16px;
+  margin: 0;
+  color: white;
+}
+
+.roomHeader #backToPosts {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 13px;
+  padding: 10px 4px;
+  margin: 0;
+  width: auto;
+  cursor: pointer;
+}
 /* 元の投稿 */
 #roomOriginalPost {
   background: white;
