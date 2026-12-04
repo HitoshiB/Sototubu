@@ -551,7 +551,7 @@ async function renderRoomMessages(messages, roomId, generation) {
 
   const area = document.getElementById("roomMessages");
   const previousScrollTop = area.scrollTop;
-
+  const previousScrollHeight = area.scrollHeight;
   const wasNearBottom =
   area.scrollHeight - area.scrollTop - area.clientHeight <= 80;
   area.replaceChildren();
