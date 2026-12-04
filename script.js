@@ -514,32 +514,66 @@ async function loadRoomMessagesInternal() {
 
   const roomId = currentRoomId;
   const generation = roomLoadGeneration;
+  const oldest = roomMessagesCache[0];
+  const hadMore = roomHasMore;
+  const firstLoad = !oldest && hadMore;
 
-  const { data, error } = await db
-  .from("messages")
-  .select("id,user_id,content,created_at")
-  .eq("post_id", roomId)
-  .order("created_at", { ascending: false })
-  .order("id", { ascending: false })
-  .limit(ROOM_PAGE_SIZE);
+  const collected = [];
+  let cursor = null;
 
-if (
-  currentRoomId !== roomId ||
-  roomLoadGeneration !== generation
-) return;
+  while (true) {
+    let query = db
+      .from("messages")
+      .select("id,user_id,content,created_at")
+      .eq("post_id", roomId)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(ROOM_PAGE_SIZE);
 
-if (error) {
-  console.error(error);
-  return;
-}
+    if (cursor) {
+      query = query.or(
+        `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`
+      );
 
-  roomMessagesCache = (data || []).reverse();
-  roomHasMore = roomMessagesCache.length === ROOM_PAGE_SIZE;
-return await renderRoomMessages(
-  roomMessagesCache,
-  roomId,
-  generation
-);
+      if (hadMore && oldest) {
+        query = query.gte("created_at", oldest.created_at);
+      }
+    }
+
+    const { data, error } = await query;
+
+    if (
+      currentRoomId !== roomId ||
+      roomLoadGeneration !== generation
+    ) return;
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+
+    const batch = data || [];
+    collected.push(...batch);
+
+    if (
+      firstLoad ||
+      batch.length < ROOM_PAGE_SIZE
+    ) break;
+
+    cursor = batch[batch.length - 1];
+  }
+
+  roomMessagesCache = collected.reverse();
+
+  roomHasMore =
+    hadMore &&
+    roomMessagesCache.length >= ROOM_PAGE_SIZE;
+
+  return await renderRoomMessages(
+    roomMessagesCache,
+    roomId,
+    generation
+  );
 }
 
 /* 会話ルームのメッセージを表示する */
