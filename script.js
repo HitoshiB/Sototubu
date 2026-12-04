@@ -509,7 +509,7 @@ if (error) {
 }
 
   roomMessagesCache = (data || []).reverse();
-
+  roomHasMore = roomMessagesCache.length === ROOM_PAGE_SIZE;
 return await renderRoomMessages(
   roomMessagesCache,
   roomId,
