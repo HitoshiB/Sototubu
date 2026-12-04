@@ -151,6 +151,9 @@ button {
   max-width: none;
   height: 100vh;
   height: 100dvh;
+  height: var(--room-height, 100dvh);
+  top: var(--room-top, 0px);
+  bottom: auto;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
