@@ -742,6 +742,10 @@ roomSend.addEventListener("click", async () => {
         roomInput.value = "";
       }
       await loadRoomMessages();
+      if (currentRoomId === roomId) {
+      const area = document.getElementById("roomMessages");
+      area.scrollTop = area.scrollHeight;
+      }
     }
 
   } catch (error) {
