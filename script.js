@@ -827,16 +827,34 @@ function startRoomRealtime(roomId) {
   if (!room || !viewport) return;
 
   function adjustRoomViewport() {
-    room.style.setProperty(
-      "--room-height",
-      viewport.height + "px"
-    );
+  const area = document.getElementById("roomMessages");
 
-    room.style.setProperty(
-      "--room-top",
-      viewport.offsetTop + "px"
-    );
+  const isRoomOpen = !room.hidden && area;
+
+  const previousScrollTop = isRoomOpen
+    ? area.scrollTop : 0;
+
+  const wasNearBottom = isRoomOpen &&
+    area.scrollHeight - area.scrollTop - area.clientHeight <= 80;
+
+  room.style.setProperty(
+    "--room-height",
+    viewport.height + "px"
+  );
+
+  room.style.setProperty(
+    "--room-top",
+    viewport.offsetTop + "px"
+  );
+
+  if (isRoomOpen) {
+    if (wasNearBottom) {
+      area.scrollTop = area.scrollHeight;
+    } else {
+      area.scrollTop = previousScrollTop;
+    }
   }
+}
 
   viewport.addEventListener("resize", adjustRoomViewport);
   viewport.addEventListener("scroll", adjustRoomViewport);
