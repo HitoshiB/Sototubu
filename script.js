@@ -439,6 +439,11 @@ initialize();
 let currentRoomId = null;
 let roomChannel = null;
 let currentRoomPost = null;
+const ROOM_PAGE_SIZE = 30;
+let roomMessagesCache = [];
+let roomHasMore = true;
+let roomLoadingOlder = false;
+let roomLoadGeneration = 0;
 function openRoom(post) {
   currentRoomId = post.id;
   currentRoomPost = post;
