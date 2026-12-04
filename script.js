@@ -470,6 +470,10 @@ function openRoom(post) {
 /* 投稿一覧に戻る */
 document.getElementById("backToPosts").addEventListener("click", () => {
   currentRoomId = null;
+  roomLoadGeneration++;
+  roomMessagesCache = [];
+  roomHasMore = true;
+  roomLoadingOlder = false;
   stopRoomRealtime();
   document.getElementById("roomSection").hidden = true;
 
