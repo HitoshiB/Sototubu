@@ -484,7 +484,32 @@ document.getElementById("backToPosts").addEventListener("click", () => {
   window.scrollTo(0, 0);
 });
 /* 会話ルームのメッセージを読み込む */
+let roomMessageQueue = Promise.resolve();
+
+function queueRoomMessageTask(task) {
+  const generation = roomLoadGeneration;
+
+  roomMessageQueue = roomMessageQueue
+    .then(async () => {
+      if (
+        currentRoomId === null ||
+        roomLoadGeneration !== generation
+      ) return;
+
+      await task();
+    })
+    .catch(error => {
+      console.error(error);
+    });
+
+  return roomMessageQueue;
+}
+
 async function loadRoomMessages() {
+  return queueRoomMessageTask(loadRoomMessagesInternal);
+}
+
+async function loadRoomMessagesInternal() {
   if (currentRoomId === null) return;
 
   const roomId = currentRoomId;
