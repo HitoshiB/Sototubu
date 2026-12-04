@@ -445,6 +445,10 @@ let roomHasMore = true;
 let roomLoadingOlder = false;
 let roomLoadGeneration = 0;
 function openRoom(post) {
+  roomMessagesCache = [];
+  roomHasMore = true;
+  roomLoadingOlder = false;
+  roomLoadGeneration++;
   currentRoomId = post.id;
   currentRoomPost = post;
   const roomSection = document.getElementById("roomSection");
