@@ -777,10 +777,27 @@ bubble.appendChild(time);
 }
 }
 /* 過去のメッセージを30件取得する */
-async function loadOlderRoomMessages() {
-  return queueRoomMessageTask(loadOlderRoomMessagesInternal);
-}
+let roomOlderRequestGeneration = null;
 
+async function loadOlderRoomMessages() {
+  const generation = roomLoadGeneration;
+
+  if (
+    currentRoomId === null ||
+    !roomHasMore ||
+    roomOlderRequestGeneration === generation
+  ) return;
+
+  roomOlderRequestGeneration = generation;
+
+  try {
+    await queueRoomMessageTask(loadOlderRoomMessagesInternal);
+  } finally {
+    if (roomOlderRequestGeneration === generation) {
+      roomOlderRequestGeneration = null;
+    }
+  }
+}
 async function loadOlderRoomMessagesInternal() {
   if (
     currentRoomId === null ||
