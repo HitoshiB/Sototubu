@@ -807,3 +807,28 @@ function startRoomRealtime(roomId) {
       }
     });
 }
+/* キーボード表示時の会話ルームの高さ調整 */
+(function () {
+  const room = document.getElementById("roomSection");
+  const viewport = window.visualViewport;
+
+  if (!room || !viewport) return;
+
+  function adjustRoomViewport() {
+    room.style.setProperty(
+      "--room-height",
+      viewport.height + "px"
+    );
+
+    room.style.setProperty(
+      "--room-top",
+      viewport.offsetTop + "px"
+    );
+  }
+
+  viewport.addEventListener("resize", adjustRoomViewport);
+  viewport.addEventListener("scroll", adjustRoomViewport);
+  window.addEventListener("resize", adjustRoomViewport);
+
+  adjustRoomViewport();
+})();
