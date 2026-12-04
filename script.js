@@ -507,8 +507,10 @@ if (error) {
   return;
 }
 
-  return await renderRoomMessages(
-  (data || []).reverse(),
+  roomMessagesCache = (data || []).reverse();
+
+return await renderRoomMessages(
+  roomMessagesCache,
   roomId,
   generation
 );
