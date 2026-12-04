@@ -694,7 +694,11 @@ bubble.appendChild(time);
     area.appendChild(bubble);
   }
 
+  if (wasNearBottom) {
   area.scrollTop = area.scrollHeight;
+} else {
+  area.scrollTop = previousScrollTop;
+}
 }
 /* 会話ルームのメッセージ送信 */
 const roomInput = document.getElementById("roomMessageInput");
