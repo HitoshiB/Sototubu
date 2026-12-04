@@ -520,7 +520,10 @@ if (error) {
       .select("user_id,name,country")
       .in("user_id", userIds);
 
-    if (currentRoomId !== roomId) return;
+    if (
+  currentRoomId !== roomId ||
+  roomLoadGeneration !== generation
+  ) return;
 
     if (profileError) {
       console.error(profileError);
