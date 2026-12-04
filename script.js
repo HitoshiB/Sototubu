@@ -558,6 +558,8 @@ async function loadRoomMessages() {
 
   area.appendChild(originalBubble);
 }
+  let previousUserId = null;
+  let previousMessageDate = null;
   for (const message of messages) {
     const bubble = document.createElement("div");
     bubble.className = "chatMessage";
