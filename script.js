@@ -495,7 +495,8 @@ async function loadRoomMessages() {
   .select("id,user_id,content,created_at")
   .eq("post_id", roomId)
   .order("created_at", { ascending: false })
-  .order("id", { ascending: false });
+  .order("id", { ascending: false })
+  .limit(ROOM_PAGE_SIZE);
 
 if (
   currentRoomId !== roomId ||
