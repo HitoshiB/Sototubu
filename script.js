@@ -507,7 +507,7 @@ if (error) {
   return;
 }
 
-  const messages = data || [];
+  const messages = (data || []).reverse();
   const userIds = [...new Set(
     messages.map(message => message.user_id)
   )];
