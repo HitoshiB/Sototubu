@@ -488,20 +488,24 @@ async function loadRoomMessages() {
   if (currentRoomId === null) return;
 
   const roomId = currentRoomId;
+  const generation = roomLoadGeneration;
 
   const { data, error } = await db
-    .from("messages")
-    .select("id,user_id,content,created_at")
-    .eq("post_id", roomId)
-    .order("created_at", { ascending: true })
-    .order("id", { ascending: true });
+  .from("messages")
+  .select("id,user_id,content,created_at")
+  .eq("post_id", roomId)
+  .order("created_at", { ascending: true })
+  .order("id", { ascending: true });
 
-  if (currentRoomId !== roomId) return;
+if (
+  currentRoomId !== roomId ||
+  roomLoadGeneration !== generation
+) return;
 
-  if (error) {
-    console.error(error);
-    return;
-  }
+if (error) {
+  console.error(error);
+  return;
+}
 
   const messages = data || [];
   const userIds = [...new Set(
