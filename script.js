@@ -778,6 +778,10 @@ bubble.appendChild(time);
 }
 /* 過去のメッセージを30件取得する */
 async function loadOlderRoomMessages() {
+  return queueRoomMessageTask(loadOlderRoomMessagesInternal);
+}
+
+async function loadOlderRoomMessagesInternal() {
   if (
     currentRoomId === null ||
     roomLoadingOlder ||
