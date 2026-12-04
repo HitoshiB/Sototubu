@@ -614,6 +614,18 @@ async function renderRoomMessages(messages, roomId, generation) {
   const wasNearBottom =
   area.scrollHeight - area.scrollTop - area.clientHeight <= 80;
   area.replaceChildren();
+  if (roomHasMore) {
+  const loadOlderButton = document.createElement("button");
+  loadOlderButton.type = "button";
+  loadOlderButton.className = "loadOlderMessages";
+  loadOlderButton.textContent = "以前のメッセージを読み込む";
+
+  loadOlderButton.addEventListener("click", () => {
+    loadOlderRoomMessages();
+  });
+
+  area.appendChild(loadOlderButton);
+}
   if (currentRoomPost && !roomHasMore) {
   const originalBubble = document.createElement("div");
   originalBubble.className = "chatMessage originalMessage";
