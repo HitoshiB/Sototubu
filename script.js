@@ -515,6 +515,10 @@ async function loadRoomMessages() {
   }
 
   const area = document.getElementById("roomMessages");
+  const previousScrollTop = area.scrollTop;
+
+  const wasNearBottom =
+  area.scrollHeight - area.scrollTop - area.clientHeight <= 80;
   area.replaceChildren();
   if (currentRoomPost) {
   const originalBubble = document.createElement("div");
