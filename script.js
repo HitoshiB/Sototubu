@@ -742,7 +742,10 @@ bubble.appendChild(time);
     area.appendChild(bubble);
   }
 
-  if (wasNearBottom) {
+ if (roomLoadingOlder) {
+  area.scrollTop = previousScrollTop +
+    (area.scrollHeight - previousScrollHeight);
+} else if (wasNearBottom) {
   area.scrollTop = area.scrollHeight;
 } else {
   area.scrollTop = previousScrollTop;
