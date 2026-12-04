@@ -751,6 +751,63 @@ bubble.appendChild(time);
   area.scrollTop = previousScrollTop;
 }
 }
+/* 過去のメッセージを30件取得する */
+async function loadOlderRoomMessages() {
+  if (
+    currentRoomId === null ||
+    roomLoadingOlder ||
+    !roomHasMore ||
+    roomMessagesCache.length === 0
+  ) return;
+
+  const roomId = currentRoomId;
+  const generation = roomLoadGeneration;
+  const oldest = roomMessagesCache[0];
+
+  roomLoadingOlder = true;
+
+  try {
+    const { data, error } = await db
+      .from("messages")
+      .select("id,user_id,content,created_at")
+      .eq("post_id", roomId)
+      .or(
+        `created_at.lt.${oldest.created_at},and(created_at.eq.${oldest.created_at},id.lt.${oldest.id})`
+      )
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(ROOM_PAGE_SIZE);
+
+    if (
+      currentRoomId !== roomId ||
+      roomLoadGeneration !== generation
+    ) return;
+
+    if (error) {
+      console.error(error);
+      return;
+    }
+
+    const olderMessages = (data || []).reverse();
+
+    roomHasMore = olderMessages.length === ROOM_PAGE_SIZE;
+
+    roomMessagesCache = [
+      ...olderMessages,
+      ...roomMessagesCache
+    ];
+
+    await renderRoomMessages(
+      roomMessagesCache,
+      roomId,
+      generation
+    );
+  } finally {
+    if (roomLoadGeneration === generation) {
+      roomLoadingOlder = false;
+    }
+  }
+}
 /* 会話ルームのメッセージ送信 */
 const roomInput = document.getElementById("roomMessageInput");
 const roomSend = document.getElementById("sendRoomMessage");
