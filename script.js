@@ -554,7 +554,7 @@ async function renderRoomMessages(messages, roomId, generation) {
   const wasNearBottom =
   area.scrollHeight - area.scrollTop - area.clientHeight <= 80;
   area.replaceChildren();
-  if (currentRoomPost) {
+  if (currentRoomPost && !roomHasMore) {
   const originalBubble = document.createElement("div");
   originalBubble.className = "chatMessage originalMessage";
 
