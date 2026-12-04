@@ -304,3 +304,18 @@ button {
 #roomOriginalPost {
   display: none;
 }
+/* 過去のメッセージを読み込むボタン */
+#roomMessages .loadOlderMessages {
+  align-self: center;
+  flex-shrink: 0;
+  width: auto;
+  padding: 6px 14px;
+  margin: 4px 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: normal;
+  cursor: pointer;
+}
