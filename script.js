@@ -507,7 +507,19 @@ if (error) {
   return;
 }
 
-  const messages = (data || []).reverse();
+  return await renderRoomMessages(
+  (data || []).reverse(),
+  roomId,
+  generation
+);
+}
+
+/* 会話ルームのメッセージを表示する */
+async function renderRoomMessages(messages, roomId, generation) {
+  if (
+    currentRoomId !== roomId ||
+    roomLoadGeneration !== generation
+  ) return;
   const userIds = [...new Set(
     messages.map(message => message.user_id)
   )];
