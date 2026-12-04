@@ -808,6 +808,20 @@ async function loadOlderRoomMessages() {
     }
   }
 }
+/* 上部までスクロールしたら過去のメッセージを取得 */
+document.getElementById("roomMessages").addEventListener("scroll", () => {
+  const area = document.getElementById("roomMessages");
+
+  if (
+    currentRoomId !== null &&
+    area.scrollTop <= 50 &&
+    area.scrollHeight > area.clientHeight &&
+    roomHasMore &&
+    !roomLoadingOlder
+  ) {
+    loadOlderRoomMessages();
+  }
+});
 /* 会話ルームのメッセージ送信 */
 const roomInput = document.getElementById("roomMessageInput");
 const roomSend = document.getElementById("sendRoomMessage");
