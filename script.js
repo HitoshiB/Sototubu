@@ -72,10 +72,12 @@ let db = null;
 async function registerEmail(email, password) {
   alert("会員登録の処理が始まりました");
   const { data, error } = await db.auth.signUp({
-    email: email,
-    password: password
-  });
-
+  email: email,
+  password: password,
+  options: {
+    emailRedirectTo: "https://hitoshib.github.io/Sototubu/"
+  }
+});
   if (error) {
     alert("登録に失敗しました: " + error.message);
     return;
