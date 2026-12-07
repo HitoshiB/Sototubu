@@ -376,11 +376,13 @@ if (currentUser) {
     profile = {
       name: profileData.name || "",
       country: profileData.country || "",
+      city: profileData.city || "",
       status: profileData.status || "在住"
     };
 
     nicknameInput.value = profile.name;
     countryInput.value = profile.country;
+    document.getElementById("city").value = profile.city || "";
     statusInput.value = profile.status;
   }
 }
