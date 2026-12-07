@@ -366,7 +366,7 @@ async function initialize() {
 if (currentUser) {
   const { data: profileData, error: profileError } = await db
     .from("profiles")
-    .select("name,country,status")
+    .select("name,country,city,status")
     .eq("user_id", currentUser.id)
     .maybeSingle();
 
