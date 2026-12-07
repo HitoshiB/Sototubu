@@ -108,6 +108,7 @@ try {
     profile = {
       name: String(saved.name || "").slice(0, 30),
       country: String(saved.country || ""),
+      city: String(saved.city || "").slice(0, 100),
       status: String(saved.status || "在住")
     };
   }
@@ -117,6 +118,7 @@ try {
 
 nicknameInput.value = profile.name;
 countryInput.value = profile.country;
+document.getElementById("city").value = profile.city || "";
 statusInput.value = profile.status;
 
 
