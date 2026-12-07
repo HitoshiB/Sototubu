@@ -362,7 +362,17 @@ async function initialize() {
     
     updateAuthButtons();
     submitButton.disabled = false;
-    
+    profile = {
+  name: "",
+  country: "",
+  city: "",
+  status: "在住"
+};
+
+nicknameInput.value = "";
+countryInput.value = "";
+document.getElementById("city").value = "";
+statusInput.value = "在住";
 if (currentUser) {
   const { data: profileData, error: profileError } = await db
     .from("profiles")
