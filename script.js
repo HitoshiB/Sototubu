@@ -23,7 +23,8 @@ function updateProfileDisplay() {
 
     document.getElementById("displayCountry").textContent =
       profile.country;
-
+    document.getElementById("displayCity").textContent =
+      profile.city || "未設定";
     document.getElementById("displayStatus").textContent =
       profile.status;
   }
