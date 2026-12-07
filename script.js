@@ -144,20 +144,22 @@ document.getElementById("saveProfile").addEventListener("click", async () => {
   }
 
   const next = {
-    name,
-    country: countryInput.value,
-    status: statusInput.value
-  };
+  name,
+  country: countryInput.value,
+  city: document.getElementById("city").value.trim(),
+  status: statusInput.value
+};
 
-  try {
-    const { error } = await db
-      .from("profiles")
-      .upsert({
-        user_id: currentUser.id,
-        name: next.name,
-        country: next.country,
-        status: next.status
-      }, { onConflict: "user_id" });
+try {
+  const { error } = await db
+    .from("profiles")
+    .upsert({
+      user_id: currentUser.id,
+      name: next.name,
+      country: next.country,
+      city: next.city,
+      status: next.status
+    }, { onConflict: "user_id" });
 
     if (error) throw error;
 
