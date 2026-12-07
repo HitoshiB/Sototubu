@@ -65,7 +65,7 @@ function updateAuthButtons() {
     welcomeMessage.textContent = "";
   }
 }
-let profile = { name: "", country: "", status: "在住" };
+let profile = { name: "", country: "", city: "", status: "在住" };
 let posts = [];
 let currentUser = null;
 let db = null;
