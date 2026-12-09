@@ -1095,3 +1095,10 @@ function startRoomRealtime(roomId) {
 
   adjustRoomViewport();
 })();
+/* 世界のつぶやきボタン */
+document.getElementById("worldMenu").addEventListener("click", () => {
+  document.getElementById("message").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+});
