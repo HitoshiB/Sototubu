@@ -1182,3 +1182,38 @@ document.getElementById("jobsApplyLocation").addEventListener("click", () => {
   document.getElementById("jobsLocation").textContent =
     [country, city].filter(Boolean).join("・");
 });
+/* 国別の仕事探しガイド */
+const jobsGuideData = {
+  "🇬🇧 イギリス": {
+    title: "🇬🇧 イギリスで仕事を探す",
+    items: [
+      "イギリスでの仕事の探し方",
+      "イギリス向けの英文CVの書き方",
+      "求人サイト：Indeed、Reed",
+      "National Insurance Numberについて",
+      "就労資格・最低賃金について"
+    ]
+  },
+
+  "🇦🇺 オーストラリア": {
+    title: "🇦🇺 オーストラリアで仕事を探す",
+    items: [
+      "オーストラリアでの仕事の探し方",
+      "オーストラリア向けの英文Resumeの書き方",
+      "求人サイト：SEEK、Indeed",
+      "Tax File Number（TFN）について",
+      "最低賃金・Superannuationについて"
+    ]
+  },
+
+  "🇳🇿 ニュージーランド": {
+    title: "🇳🇿 ニュージーランドで仕事を探す",
+    items: [
+      "ニュージーランドでの仕事の探し方",
+      "ニュージーランド向けの英文CVの書き方",
+      "求人サイト：SEEK、Trade Me Jobs",
+      "IRD番号について",
+      "雇用契約・最低賃金について"
+    ]
+  }
+};
