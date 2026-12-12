@@ -1262,11 +1262,47 @@ const jobsGuideData = {
   }
 };
 /* 選択した国の仕事探しガイドを表示 */
-function updateJobsGuide(country) {
+async function updateJobsGuide(country) {
   const title = document.getElementById("jobsGuideTitle");
   const content = document.getElementById("jobsGuideContent");
 
-  const guide = jobsGuideData[country];
+  const requestId = (updateJobsGuide.requestId || 0) + 1;
+  updateJobsGuide.requestId = requestId;
+
+  let guide = jobsGuideData[country];
+
+  content.replaceChildren();
+
+  if (country === "🇬🇧 イギリス" && db) {
+    title.textContent = "🇬🇧 イギリスで仕事を探す";
+    content.textContent = "読み込み中...";
+
+    try {
+      const { data, error } = await db
+        .from("guides")
+        .select("id, title, content, sort_order")
+        .eq("country", country)
+        .eq("category", "jobs")
+        .order("sort_order", { ascending: true });
+
+      if (error) throw error;
+
+      if (data && data.length > 0) {
+        guide = {
+          title: "🇬🇧 イギリスで仕事を探す",
+          items: data.map((row) => ({
+            id: row.id,
+            title: row.title,
+            content: row.content.split(/\r?\n/)
+          }))
+        };
+      }
+    } catch (error) {
+      console.error("Guide loading error:", error);
+    }
+  }
+
+  if (requestId !== updateJobsGuide.requestId) return;
 
   content.replaceChildren();
 
@@ -1285,27 +1321,27 @@ function updateJobsGuide(country) {
   title.textContent = guide.title;
 
   guide.items.forEach((item) => {
-  if (typeof item === "string") {
-    const p = document.createElement("p");
-    p.textContent = item;
-    content.appendChild(p);
-    return;
-  }
+    if (typeof item === "string") {
+      const p = document.createElement("p");
+      p.textContent = item;
+      content.appendChild(p);
+      return;
+    }
 
-  const details = document.createElement("details");
-  details.className = "jobsGuideItem";
+    const details = document.createElement("details");
+    details.className = "jobsGuideItem";
 
-  const summary = document.createElement("summary");
-  summary.textContent = item.title;
+    const summary = document.createElement("summary");
+    summary.textContent = item.title;
 
-  details.appendChild(summary);
+    details.appendChild(summary);
 
-  item.content.forEach((paragraph) => {
-    const p = document.createElement("p");
-    p.textContent = paragraph;
-    details.appendChild(p);
+    item.content.forEach((paragraph) => {
+      const p = document.createElement("p");
+      p.textContent = paragraph;
+      details.appendChild(p);
+    });
+
+    content.appendChild(details);
   });
-
-  content.appendChild(details);
-});
 }
