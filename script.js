@@ -1187,17 +1187,58 @@ document.getElementById("jobsApplyLocation").addEventListener("click", () => {
 });
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
-  "🇬🇧 イギリス": {
-    title: "🇬🇧 イギリスで仕事を探す",
-    items: [
-      "イギリスでの仕事の探し方",
-      "イギリス向けの英文CVの書き方",
-      "求人サイト：Indeed、Reed",
-      "National Insurance Numberについて",
-      "就労資格・最低賃金について"
-    ]
-  },
-
+ "🇬🇧 イギリス": {
+  title: "🇬🇧 イギリスで仕事を探す",
+  items: [
+    {
+      title: "1. イギリスの仕事探し事情",
+      content: [
+        "日本人が主に就いている職種",
+        "イギリスでの仕事の探し方",
+        "給与・最低賃金の目安",
+        "英語力と仕事探しの関係"
+      ]
+    },
+    {
+      title: "2. おすすめの求人サイト",
+      content: [
+        "【日本人向け求人サイト】",
+        "MixB",
+        "Centre People",
+        "Neconote",
+        "【現地向け求人サイト】",
+        "Indeed UK",
+        "Reed.co.uk",
+        "JOB TODAY"
+      ]
+    },
+    {
+      title: "3. 英文CVの書き方",
+      content: [
+        "英文CVの基本構成",
+        "書くべき内容と注意点",
+        "英文CVの記入例"
+      ]
+    },
+    {
+      title: "4. NI番号の取得方法",
+      content: [
+        "National Insurance Numberとは",
+        "NI番号の申請方法",
+        "申請に必要な書類"
+      ]
+    },
+    {
+      title: "5. 職種別の資格・講習",
+      content: [
+        "飲食業に関連する資格・講習",
+        "建設業に関連する資格",
+        "警備業に関連する資格",
+        "その他の職種に関連する資格"
+      ]
+    }
+  ]
+},
   "🇦🇺 オーストラリア": {
     title: "🇦🇺 オーストラリアで仕事を探す",
     items: [
