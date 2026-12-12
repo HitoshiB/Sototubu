@@ -1095,13 +1095,14 @@ function startRoomRealtime(roomId) {
 
   adjustRoomViewport();
 })();
-/* ホームと世界のつぶやきの画面切り替え */
+/* ホーム・世界のつぶやき・仕事探しの画面切り替え */
 function showWorldPage() {
   document.getElementById("homeMenu").hidden = true;
   document.getElementById("profileSection").hidden = true;
   document.getElementById("worldHeader").hidden = false;
   document.getElementById("worldPostSection").hidden = false;
   document.getElementById("posts").hidden = false;
+  document.getElementById("jobsSection").hidden = true;
 
   window.scrollTo(0, 0);
 }
@@ -1112,6 +1113,18 @@ function showHomePage() {
   document.getElementById("worldHeader").hidden = true;
   document.getElementById("worldPostSection").hidden = true;
   document.getElementById("posts").hidden = true;
+  document.getElementById("jobsSection").hidden = true;
+
+  window.scrollTo(0, 0);
+}
+
+function showJobsPage() {
+  document.getElementById("homeMenu").hidden = true;
+  document.getElementById("profileSection").hidden = true;
+  document.getElementById("worldHeader").hidden = true;
+  document.getElementById("worldPostSection").hidden = true;
+  document.getElementById("posts").hidden = true;
+  document.getElementById("jobsSection").hidden = false;
 
   window.scrollTo(0, 0);
 }
@@ -1120,6 +1133,8 @@ function showHomePage() {
 function showCurrentPage() {
   if (window.location.hash === "#world") {
     showWorldPage();
+  } else if (window.location.hash === "#jobs") {
+    showJobsPage();
   } else {
     showHomePage();
   }
@@ -1130,6 +1145,14 @@ document.getElementById("worldMenu").addEventListener("click", () => {
 });
 
 document.getElementById("backToHome").addEventListener("click", () => {
+  window.location.hash = "home";
+});
+
+document.getElementById("jobsMenu").addEventListener("click", () => {
+  window.location.hash = "jobs";
+});
+
+document.getElementById("jobsBackToHome").addEventListener("click", () => {
   window.location.hash = "home";
 });
 
