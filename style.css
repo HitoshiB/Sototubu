@@ -108,7 +108,7 @@ button {
 /* プロフィールと投稿欄を左右に並べる */
 .mainLayout {
   display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   align-items: start;
   max-width: 1000px;
