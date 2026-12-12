@@ -27,6 +27,8 @@ document.getElementById("jobsLocation").textContent =
   jobsCountry.value
     ? [jobsCountry.value, jobsCity.value].filter(Boolean).join("・")
     : "国・都市を選択してください";
+  updateJobsGuide(jobsCountry.value);
+  
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
