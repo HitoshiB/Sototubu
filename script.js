@@ -16,11 +16,17 @@ function updateProfileDisplay() {
   profileFields.hidden = completed;
   editProfileButton.hidden = !completed;
   profileDisplay.hidden = !completed;
-    // 仕事探し画面に登録国・都市を反映
-  document.getElementById("jobsLocation").textContent =
-    completed && profile.country
-      ? [profile.country, profile.city].filter(Boolean).join("・")
-      : "国・都市を選択してください";
+   // 仕事探し画面に登録国・都市を反映
+const jobsCountry = document.getElementById("jobsCountry");
+const jobsCity = document.getElementById("jobsCity");
+
+jobsCountry.value = completed ? profile.country || "" : "";
+jobsCity.value = jobsCountry.value ? profile.city || "" : "";
+
+document.getElementById("jobsLocation").textContent =
+  jobsCountry.value
+    ? [jobsCountry.value, jobsCity.value].filter(Boolean).join("・")
+    : "国・都市を選択してください";
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
