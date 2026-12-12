@@ -1116,8 +1116,23 @@ function showHomePage() {
   window.scrollTo(0, 0);
 }
 
-document.getElementById("worldMenu").addEventListener("click", showWorldPage);
+/* URLに応じて画面を表示する */
+function showCurrentPage() {
+  if (window.location.hash === "#world") {
+    showWorldPage();
+  } else {
+    showHomePage();
+  }
+}
 
-document.getElementById("backToHome").addEventListener("click", showHomePage);
+document.getElementById("worldMenu").addEventListener("click", () => {
+  window.location.hash = "world";
+});
 
-showHomePage();
+document.getElementById("backToHome").addEventListener("click", () => {
+  window.location.hash = "home";
+});
+
+window.addEventListener("hashchange", showCurrentPage);
+
+showCurrentPage();
