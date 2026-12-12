@@ -373,3 +373,32 @@ button {
 #homeMenu .menuTile:hover {
   opacity: 0.85;
 }
+
+/* 仕事探しガイドの折りたたみデザイン */
+#jobsGuide .jobsGuideItem {
+  margin: 10px 0;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+#jobsGuide .jobsGuideItem summary {
+  padding: 14px 12px;
+  background: #f5f7fb;
+  color: #3459db;
+  font-size: 15px;
+  font-weight: bold;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+#jobsGuide .jobsGuideItem[open] summary {
+  background: #e8efff;
+  border-bottom: 1px solid #dce1e8;
+}
+
+#jobsGuide .jobsGuideItem p {
+  margin: 12px 14px;
+  font-size: 14px;
+  line-height: 1.8;
+}
