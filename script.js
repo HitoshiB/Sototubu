@@ -1217,3 +1217,32 @@ const jobsGuideData = {
     ]
   }
 };
+/* 選択した国の仕事探しガイドを表示 */
+function updateJobsGuide(country) {
+  const title = document.getElementById("jobsGuideTitle");
+  const content = document.getElementById("jobsGuideContent");
+
+  const guide = jobsGuideData[country];
+
+  content.replaceChildren();
+
+  if (!guide) {
+    title.textContent = "仕事探しガイド";
+
+    const p = document.createElement("p");
+    p.textContent = country
+      ? "この国のガイドは準備中です。"
+      : "国を選択してください。";
+
+    content.appendChild(p);
+    return;
+  }
+
+  title.textContent = guide.title;
+
+  guide.items.forEach((item) => {
+    const p = document.createElement("p");
+    p.textContent = item;
+    content.appendChild(p);
+  });
+}
