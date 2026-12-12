@@ -16,7 +16,11 @@ function updateProfileDisplay() {
   profileFields.hidden = completed;
   editProfileButton.hidden = !completed;
   profileDisplay.hidden = !completed;
-
+    // 仕事探し画面に登録国・都市を反映
+  document.getElementById("jobsLocation").textContent =
+    completed && profile.country
+      ? [profile.country, profile.city].filter(Boolean).join("・")
+      : "国・都市を選択してください";
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
