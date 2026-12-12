@@ -1181,6 +1181,7 @@ document.getElementById("jobsApplyLocation").addEventListener("click", () => {
 
   document.getElementById("jobsLocation").textContent =
     [country, city].filter(Boolean).join("・");
+  updateJobsGuide(country);
 });
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
