@@ -117,10 +117,11 @@ button {
 
 /* 左側のプロフィール */
 .mainLayout #profileSection {
-  width: auto;
+  width: calc(100% - 24px);
   max-width: 360px;
   margin: 0 auto;
   padding: 16px;
+  box-sizing: border-box;
 }
 
 /* プロフィールの文字を小さくする */
