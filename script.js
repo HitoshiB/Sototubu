@@ -1095,10 +1095,29 @@ function startRoomRealtime(roomId) {
 
   adjustRoomViewport();
 })();
-/* 世界のつぶやきボタン */
-document.getElementById("worldMenu").addEventListener("click", () => {
-  document.getElementById("message").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-});
+/* ホームと世界のつぶやきの画面切り替え */
+function showWorldPage() {
+  document.getElementById("homeMenu").hidden = true;
+  document.getElementById("profileSection").hidden = true;
+  document.getElementById("worldHeader").hidden = false;
+  document.getElementById("worldPostSection").hidden = false;
+  document.getElementById("posts").hidden = false;
+
+  window.scrollTo(0, 0);
+}
+
+function showHomePage() {
+  document.getElementById("homeMenu").hidden = false;
+  document.getElementById("profileSection").hidden = false;
+  document.getElementById("worldHeader").hidden = true;
+  document.getElementById("worldPostSection").hidden = true;
+  document.getElementById("posts").hidden = true;
+
+  window.scrollTo(0, 0);
+}
+
+document.getElementById("worldMenu").addEventListener("click", showWorldPage);
+
+document.getElementById("backToHome").addEventListener("click", showHomePage);
+
+showHomePage();
