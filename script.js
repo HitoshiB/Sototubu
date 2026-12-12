@@ -1244,8 +1244,27 @@ function updateJobsGuide(country) {
   title.textContent = guide.title;
 
   guide.items.forEach((item) => {
+  if (typeof item === "string") {
     const p = document.createElement("p");
     p.textContent = item;
     content.appendChild(p);
+    return;
+  }
+
+  const details = document.createElement("details");
+  details.className = "jobsGuideItem";
+
+  const summary = document.createElement("summary");
+  summary.textContent = item.title;
+
+  details.appendChild(summary);
+
+  item.content.forEach((paragraph) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    details.appendChild(p);
   });
+
+  content.appendChild(details);
+});
 }
