@@ -1578,13 +1578,35 @@ async function loadJobListings() {
       return;
     }
 
-    data.forEach(job => {
-      const card = document.createElement("div");
+        data.forEach(job => {
+      const card = document.createElement("details");
       card.className = "jobListingCard";
 
-      const title = document.createElement("h4");
+      const summary = document.createElement("summary");
+      summary.className = "jobListingSummary";
+
+      const title = document.createElement("span");
+      title.className = "jobListingTitle";
       title.textContent = job.title;
-      card.appendChild(title);
+
+      const meta = document.createElement("span");
+      meta.className = "jobListingMeta";
+
+      const date = new Date(job.created_at);
+
+      meta.textContent = [
+        (date.getMonth() + 1) + "/" + date.getDate(),
+        job.country,
+        job.city,
+        job.employment_type
+      ].filter(Boolean).join(" ・ ");
+
+      summary.appendChild(title);
+      summary.appendChild(meta);
+      card.appendChild(summary);
+
+      const detail = document.createElement("div");
+      detail.className = "jobListingDetail";
 
       const fields = [
         ["勤務地", job.country + "・" + job.city],
@@ -1593,16 +1615,17 @@ async function loadJobListings() {
         ["給与", job.salary],
         ["仕事内容・応募条件", job.description],
         ["応募方法", job.application_method],
-        ["掲載日", new Date(job.created_at).toLocaleDateString("ja-JP")]
+        ["掲載日", date.toLocaleDateString("ja-JP")]
       ];
 
       fields.forEach(([label, value]) => {
         const p = document.createElement("p");
         p.textContent = label + "：" + (value || "");
         p.style.whiteSpace = "pre-wrap";
-        card.appendChild(p);
+        detail.appendChild(p);
       });
 
+      card.appendChild(detail);
       area.appendChild(card);
     });
 
