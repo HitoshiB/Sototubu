@@ -459,3 +459,56 @@ button {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* 求人情報一覧のコンパクトなデザイン */
+#jobListingsArea .jobListingCard {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#jobListingsArea .jobListingSummary {
+  display: block;
+  padding: 12px 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+#jobListingsArea .jobListingSummary::-webkit-details-marker {
+  display: none;
+}
+
+#jobListingsArea .jobListingTitle {
+  display: block;
+  font-size: 16px;
+  font-weight: bold;
+  line-height: 1.5;
+  color: #222222;
+  overflow-wrap: anywhere;
+}
+
+#jobListingsArea .jobListingMeta {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #777777;
+  overflow-wrap: anywhere;
+}
+
+#jobListingsArea .jobListingCard[open] .jobListingTitle {
+  color: #3459db;
+}
+
+#jobListingsArea .jobListingDetail {
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  background: #f5f7fb;
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+
+#jobListingsArea .jobListingDetail p {
+  margin: 8px 0;
+  font-size: 14px;
+  line-height: 1.7;
+}
