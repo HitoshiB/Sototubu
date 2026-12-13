@@ -1196,6 +1196,12 @@ document.getElementById("jobsCountry").addEventListener("change", () => {
   document.getElementById("jobsCity").value = "";
 });
 
+/* 仕事探しの対象国・都市の入力欄を開く */
+document.getElementById("jobsChangeLocation").addEventListener("click", () => {
+  document.getElementById("jobsLocationForm").hidden = false;
+  document.getElementById("jobsChangeLocation").hidden = true;
+});
+
 /* 仕事探しの対象国・都市を変更 */
 document.getElementById("jobsApplyLocation").addEventListener("click", () => {
   const country = document.getElementById("jobsCountry").value;
@@ -1208,6 +1214,10 @@ document.getElementById("jobsApplyLocation").addEventListener("click", () => {
 
   document.getElementById("jobsLocation").textContent =
     [country, city].filter(Boolean).join("・");
+
+  document.getElementById("jobsLocationForm").hidden = true;
+  document.getElementById("jobsChangeLocation").hidden = false;
+
   updateJobsGuide(country);
 });
 /* 国別の仕事探しガイド */
