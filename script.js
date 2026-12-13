@@ -1583,7 +1583,9 @@ async function submitJobListing() {
     alert("求人情報の投稿に失敗しました。");
   } finally {
     button.disabled = false;
-    button.textContent = "求人情報を投稿する";
+    button.textContent = editingJobId !== null
+  ? "変更を保存する"
+  : "求人情報を投稿する";
   }
 }
 // 求人投稿ボタンと投稿処理の接続
