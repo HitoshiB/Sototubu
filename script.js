@@ -1570,7 +1570,7 @@ async function loadJobListings() {
   try {
     let query = db
       .from("job_listings")
-      .select("id, title, country, city, company_name, employment_type, salary, description, application_method, created_at")
+      .select("id, user_id, title, country, city, company_name, employment_type, salary, description, application_method, created_at")
       .eq("status", "open");
 
     if (country) {
