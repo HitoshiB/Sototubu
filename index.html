@@ -197,6 +197,62 @@
     <p>就労に関する基本情報</p>
   </div>
 </div>
+<!-- 求人投稿フォーム -->
+<div class="post" id="jobListingPanel">
+  <h3>💼 求人情報を掲載する</h3>
+
+  <label for="jobTitle">求人タイトル</label>
+  <input type="text" id="jobTitle"
+    placeholder="例：日本食レストランのスタッフ募集">
+
+  <label for="jobCountry">国名</label>
+  <select id="jobCountry">
+    <option value="">選択してください</option>
+    <option value="🇯🇵 日本">🇯🇵 日本</option>
+    <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
+    <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
+    <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
+    <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
+    <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
+    <option value="🇫🇷 フランス">🇫🇷 フランス</option>
+    <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
+  </select>
+
+  <label for="jobCity">都市名</label>
+  <input type="text" id="jobCity"
+    placeholder="例：ロンドン">
+
+  <label for="jobCompanyName">会社名・店舗名</label>
+  <input type="text" id="jobCompanyName"
+    placeholder="例：〇〇レストラン">
+
+  <label for="jobEmploymentType">雇用形態</label>
+  <select id="jobEmploymentType">
+    <option value="">選択してください</option>
+    <option value="フルタイム">フルタイム</option>
+    <option value="パートタイム">パートタイム</option>
+    <option value="契約社員">契約社員</option>
+    <option value="派遣">派遣</option>
+    <option value="短期・単発">短期・単発</option>
+    <option value="その他">その他</option>
+  </select>
+
+  <label for="jobSalary">給与</label>
+  <input type="text" id="jobSalary"
+    placeholder="例：時給 £14">
+
+  <label for="jobDescription">仕事内容・応募条件</label>
+  <textarea id="jobDescription" rows="6"
+    placeholder="仕事内容や勤務時間、応募条件など"></textarea>
+
+  <label for="jobApplicationMethod">応募方法</label>
+  <textarea id="jobApplicationMethod" rows="3"
+    placeholder="応募先や連絡方法を記載"></textarea>
+
+  <button id="jobSubmitButton" type="button" disabled>
+    求人情報を投稿する
+  </button>
+</div>
 </section>
   
 </main>
