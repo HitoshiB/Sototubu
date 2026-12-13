@@ -435,6 +435,7 @@ if (currentUser) {
     updateAuthButtons();
     updateProfileDisplay();
     await loadPosts();
+    await loadJobListings();
   } catch (error) {
     console.error(error);
     postsArea.textContent =
