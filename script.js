@@ -1549,3 +1549,64 @@ document.getElementById("jobSubmitButton")
   .addEventListener("click", submitJobListing);
 
 document.getElementById("jobSubmitButton").disabled = false;
+// 求人情報の取得・表示
+async function loadJobListings() {
+  const area = document.getElementById("jobListingsArea");
+  const location = document.getElementById("jobListingsLocation");
+
+  if (!db || !area || !location) return;
+
+  location.textContent = "すべての国の求人情報";
+  area.textContent = "求人情報を読み込んでいます...";
+
+  try {
+    const { data, error } = await db
+      .from("job_listings")
+      .select("id, title, country, city, company_name, employment_type, salary, description, application_method, created_at")
+      .eq("status", "open")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(50);
+
+    if (error) throw error;
+
+    area.replaceChildren();
+
+    if (!data || data.length === 0) {
+      area.textContent = "現在掲載されている求人情報はありません。";
+      return;
+    }
+
+    data.forEach(job => {
+      const card = document.createElement("div");
+      card.className = "jobListingCard";
+
+      const title = document.createElement("h4");
+      title.textContent = job.title;
+      card.appendChild(title);
+
+      const fields = [
+        ["勤務地", job.country + "・" + job.city],
+        ["会社名・店舗名", job.company_name],
+        ["雇用形態", job.employment_type],
+        ["給与", job.salary],
+        ["仕事内容・応募条件", job.description],
+        ["応募方法", job.application_method],
+        ["掲載日", new Date(job.created_at).toLocaleDateString("ja-JP")]
+      ];
+
+      fields.forEach(([label, value]) => {
+        const p = document.createElement("p");
+        p.textContent = label + "：" + (value || "");
+        p.style.whiteSpace = "pre-wrap";
+        card.appendChild(p);
+      });
+
+      area.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Job listings load error:", error);
+    area.textContent = "求人情報の読み込みに失敗しました。";
+  }
+}
