@@ -1717,6 +1717,48 @@ editButton.addEventListener("click", () => {
 });
 
 detail.appendChild(editButton);
+  const closeButton = document.createElement("button");
+closeButton.type = "button";
+closeButton.className = "jobCloseButton";
+closeButton.textContent = "募集を終了する";
+
+closeButton.addEventListener("click", async () => {
+  if (!currentUser || currentUser.id !== job.user_id) return;
+
+  if (editingJobId === job.id) {
+    alert("編集中の求人です。編集を完了またはキャンセルしてください。");
+    return;
+  }
+
+  if (!confirm("この求人の募集を終了しますか？求人一覧から非表示になります。")) return;
+
+  closeButton.disabled = true;
+
+  try {
+    const { data, error } = await db
+      .from("job_listings")
+      .update({ status: "closed" })
+      .eq("id", job.id)
+      .eq("user_id", currentUserId)
+      .eq("status", "open")
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error("募集を終了できませんでした。");
+    }
+
+    await loadJobListings();
+
+  } catch (error) {
+    console.error("Job close error:", error);
+    alert("募集の終了に失敗しました。");
+    closeButton.disabled = false;
+  }
+});
+
+detail.appendChild(closeButton);
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
   deleteButton.className = "jobDeleteButton";
