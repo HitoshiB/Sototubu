@@ -1643,7 +1643,42 @@ async function loadJobListings() {
         p.style.whiteSpace = "pre-wrap";
         detail.appendChild(p);
       });
+      if (currentUserId && job.user_id === currentUserId) {
+  const deleteButton = document.createElement("button");
+  deleteButton.type = "button";
+  deleteButton.className = "jobDeleteButton";
+  deleteButton.textContent = "削除する";
 
+  deleteButton.addEventListener("click", async () => {
+    if (!confirm("この求人情報を削除しますか？")) return;
+
+    deleteButton.disabled = true;
+
+    try {
+      const { data, error } = await db
+        .from("job_listings")
+        .delete()
+        .eq("id", job.id)
+        .eq("user_id", currentUserId)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("削除できませんでした。");
+      }
+
+      await loadJobListings();
+
+    } catch (error) {
+      console.error("Job delete error:", error);
+      alert("求人情報の削除に失敗しました。");
+      deleteButton.disabled = false;
+    }
+  });
+
+  detail.appendChild(deleteButton);
+}
       card.appendChild(detail);
       area.appendChild(card);
     });
