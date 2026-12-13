@@ -27,6 +27,8 @@ document.getElementById("jobsLocation").textContent =
   jobsCountry.value
     ? [jobsCountry.value, jobsCity.value].filter(Boolean).join("・")
     : "国・都市を選択してください";
+  document.getElementById("jobsLocationForm").hidden = !!jobsCountry.value;
+  document.getElementById("jobsChangeLocation").hidden = !jobsCountry.value;
   updateJobsGuide(jobsCountry.value);
   
   if (completed) {
