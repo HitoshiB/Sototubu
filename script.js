@@ -1369,7 +1369,34 @@ async function updateJobsGuide(country) {
       editButton.type = "button";
       editButton.textContent = "編集";
       editButton.className = "guideEditButton";
+      editButton.addEventListener("click", () => {
+        if (details.querySelector(".guideEditForm")) return;
 
+        const form = document.createElement("div");
+        form.className = "guideEditForm";
+
+        const titleLabel = document.createElement("p");
+        titleLabel.textContent = "タイトル";
+
+        const titleInput = document.createElement("input");
+        titleInput.type = "text";
+        titleInput.value = item.title;
+
+        const contentLabel = document.createElement("p");
+        contentLabel.textContent = "本文";
+
+        const contentInput = document.createElement("textarea");
+        contentInput.value = item.content.join("\n");
+        contentInput.rows = 12;
+
+        form.appendChild(titleLabel);
+        form.appendChild(titleInput);
+        form.appendChild(contentLabel);
+        form.appendChild(contentInput);
+
+        details.appendChild(form);
+        editButton.hidden = true;
+      });
       details.appendChild(editButton);
     }
     content.appendChild(details);
