@@ -1803,3 +1803,76 @@ detail.appendChild(closeButton);
     area.textContent = "求人情報の読み込みに失敗しました。";
   }
 }
+let myJobListingsRequestId = 0;
+
+async function loadMyJobListings() {
+  const panel = document.getElementById("myJobListingsPanel");
+  const area = document.getElementById("myJobListingsArea");
+
+  if (!panel || !area) return;
+
+  const requestId = ++myJobListingsRequestId;
+
+  panel.hidden = true;
+  area.replaceChildren();
+
+  if (!db || !currentUser) return;
+
+  const userId = currentUser.id;
+
+  panel.hidden = false;
+  area.textContent = "求人情報を読み込んでいます...";
+
+  try {
+    const { data, error } = await db
+      .from("job_listings")
+      .select("id, title, country, city, status, created_at")
+      .eq("user_id", userId)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(50);
+
+    if (requestId !== myJobListingsRequestId) return;
+    if (!currentUser || currentUser.id !== userId) return;
+
+    if (error) throw error;
+
+    area.replaceChildren();
+
+    if (!data || data.length === 0) {
+      area.textContent = "投稿した求人情報はありません。";
+      return;
+    }
+
+    data.forEach(job => {
+      const card = document.createElement("div");
+      card.className = "myJobListingCard";
+
+      const title = document.createElement("h4");
+      title.textContent = job.title;
+
+      const location = document.createElement("p");
+      location.textContent = [job.country, job.city]
+        .filter(Boolean)
+        .join("・");
+
+      const status = document.createElement("p");
+      status.textContent = job.status === "open"
+        ? "募集中"
+        : "募集終了";
+
+      card.appendChild(title);
+      card.appendChild(location);
+      card.appendChild(status);
+
+      area.appendChild(card);
+    });
+
+  } catch (error) {
+    if (requestId !== myJobListingsRequestId) return;
+    if (!currentUser || currentUser.id !== userId) return;
+
+    console.error("My job listings load error:", error);
+    area.textContent = "求人情報の読み込みに失敗しました。";
+  }
+}
