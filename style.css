@@ -402,3 +402,60 @@ button {
   font-size: 14px;
   line-height: 1.8;
 }
+/* 管理者用ガイド編集画面 */
+#jobsGuide .guideEditForm {
+  margin: 14px;
+  padding: 14px;
+  background: #f5f7fb;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+}
+
+#jobsGuide .guideEditForm p {
+  margin: 12px 0 6px;
+  font-weight: bold;
+}
+
+#jobsGuide .guideEditForm input,
+#jobsGuide .guideEditForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  background: #ffffff;
+  border: 1px solid #cbd2dc;
+  border-radius: 8px;
+}
+
+#jobsGuide .guideEditForm textarea {
+  min-height: 240px;
+  resize: vertical;
+}
+
+#jobsGuide .guideEditButton {
+  margin: 8px 14px 14px;
+}
+
+#jobsGuide .guideSaveButton,
+#jobsGuide .guideCancelButton {
+  width: auto;
+  margin: 14px 8px 0 0;
+  padding: 10px 20px;
+  border-radius: 8px;
+}
+
+#jobsGuide .guideSaveButton {
+  background: #3459db;
+  color: #ffffff;
+}
+
+#jobsGuide .guideCancelButton {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+#jobsGuide .guideEditForm button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
