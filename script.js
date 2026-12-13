@@ -1493,6 +1493,8 @@ form.appendChild(saveButton);
     content.appendChild(details);
   });
 }
+// 求人情報の編集状態
+let editingJobId = null;
 // 求人情報の投稿処理
 async function submitJobListing() {
   if (!db || !currentUser) {
