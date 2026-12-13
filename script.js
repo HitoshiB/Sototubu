@@ -1393,7 +1393,17 @@ async function updateJobsGuide(country) {
         form.appendChild(titleInput);
         form.appendChild(contentLabel);
         form.appendChild(contentInput);
+        const cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.textContent = "キャンセル";
+        cancelButton.className = "guideCancelButton";
 
+        cancelButton.addEventListener("click", () => {
+          form.remove();
+          editButton.hidden = false;
+});
+
+        form.appendChild(cancelButton);
         details.appendChild(form);
         editButton.hidden = true;
       });
