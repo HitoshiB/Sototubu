@@ -1577,7 +1577,7 @@ async function submitJobListing() {
     ).forEach(element => {
       element.value = "";
     });
-
+    await loadJobListings();
   } catch (error) {
     console.error("Job listing error:", error);
     alert("求人情報の投稿に失敗しました。");
