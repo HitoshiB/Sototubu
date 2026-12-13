@@ -1544,3 +1544,8 @@ async function submitJobListing() {
     button.textContent = "求人情報を投稿する";
   }
 }
+// 求人投稿ボタンと投稿処理の接続
+document.getElementById("jobSubmitButton")
+  .addEventListener("click", submitJobListing);
+
+document.getElementById("jobSubmitButton").disabled = false;
