@@ -1491,3 +1491,56 @@ form.appendChild(saveButton);
     content.appendChild(details);
   });
 }
+// 求人情報の投稿処理
+async function submitJobListing() {
+  if (!db || !currentUser) {
+    alert("求人情報を投稿するにはログインしてください。");
+    return;
+  }
+
+  const jobData = {
+    title: document.getElementById("jobTitle").value.trim(),
+    country: document.getElementById("jobCountry").value,
+    city: document.getElementById("jobCity").value.trim(),
+    company_name: document.getElementById("jobCompanyName").value.trim(),
+    employment_type: document.getElementById("jobEmploymentType").value,
+    salary: document.getElementById("jobSalary").value.trim(),
+    description: document.getElementById("jobDescription").value.trim(),
+    application_method: document.getElementById("jobApplicationMethod").value.trim()
+  };
+
+  if (Object.values(jobData).some(value => !value)) {
+    alert("すべての項目を入力してください。");
+    return;
+  }
+
+  const button = document.getElementById("jobSubmitButton");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+  button.textContent = "投稿中...";
+
+  try {
+    const { error } = await db
+      .from("job_listings")
+      .insert(jobData);
+
+    if (error) throw error;
+
+    alert("求人情報を投稿しました。");
+
+    document.querySelectorAll(
+      "#jobListingPanel input, #jobListingPanel select, #jobListingPanel textarea"
+    ).forEach(element => {
+      element.value = "";
+    });
+
+  } catch (error) {
+    console.error("Job listing error:", error);
+    alert("求人情報の投稿に失敗しました。");
+  } finally {
+    button.disabled = false;
+    button.textContent = "求人情報を投稿する";
+  }
+}
