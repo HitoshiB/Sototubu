@@ -154,29 +154,37 @@
   <div class="post">
   <h3>対象国・都市</h3>
 
-  <label for="jobsCountry">国名</label>
-  <select id="jobsCountry">
-    <option value="">選択してください</option>
-    <option value="🇯🇵 日本">🇯🇵 日本</option>
-    <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
-    <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
-    <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
-    <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
-    <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
-    <option value="🇫🇷 フランス">🇫🇷 フランス</option>
-    <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
-  </select>
+  <p id="jobsLocation">国・都市を選択してください</p>
 
-  <label for="jobsCity">都市名（任意）</label>
-  <input type="text" id="jobsCity"
-    maxlength="100"
-    placeholder="例：ロンドン">
-
-  <button id="jobsApplyLocation" type="button">
+  <button id="jobsChangeLocation" type="button" hidden>
     表示先を変更
   </button>
 
-  <p id="jobsLocation">国・都市を選択してください</p>
+  <div id="jobsLocationForm">
+
+    <label for="jobsCountry">国名</label>
+    <select id="jobsCountry">
+      <option value="">選択してください</option>
+      <option value="🇯🇵 日本">🇯🇵 日本</option>
+      <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
+      <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
+      <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
+      <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
+      <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
+      <option value="🇫🇷 フランス">🇫🇷 フランス</option>
+      <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
+    </select>
+
+    <label for="jobsCity">都市名（任意）</label>
+    <input type="text" id="jobsCity"
+      maxlength="100"
+      placeholder="例：ロンドン">
+
+    <button id="jobsApplyLocation" type="button">
+      決定
+    </button>
+
+  </div>
 </div>
 
   <div class="post" id="jobsGuide">
