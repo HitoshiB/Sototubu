@@ -1402,7 +1402,62 @@ async function updateJobsGuide(country) {
           form.remove();
           editButton.hidden = false;
 });
+        const saveButton = document.createElement("button");
+              saveButton.type = "button";
+              saveButton.textContent = "保存";
+              saveButton.className = "guideSaveButton";
 
+              saveButton.addEventListener("click", async () => {
+        const newTitle = titleInput.value.trim();
+        const newContent = contentInput.value.trim();
+
+  if (!newTitle || !newContent) {
+    alert("タイトルと本文を入力してください。");
+    return;
+  }
+
+              saveButton.disabled = true;
+              cancelButton.disabled = true;
+              titleInput.disabled = true;
+              contentInput.disabled = true;
+
+  try {
+    if (!(await checkIsAdmin())) {
+      throw new Error("編集権限がありません。");
+    }
+
+    const { data, error } = await db
+      .from("guides")
+      .update({
+        title: newTitle,
+        content: newContent
+      })
+      .eq("id", item.id)
+      .eq("country", country)
+      .eq("category", "jobs")
+      .select("id")
+      .single();
+
+    if (error) throw error;
+    if (!data) throw new Error("保存できませんでした。");
+
+    alert("保存しました。");
+
+    if (requestId === updateJobsGuide.requestId) {
+      await updateJobsGuide(country);
+    }
+  } catch (error) {
+    console.error("Guide save error:", error);
+    alert("保存に失敗しました: " + error.message);
+  } finally {
+    saveButton.disabled = false;
+    cancelButton.disabled = false;
+    titleInput.disabled = false;
+    contentInput.disabled = false;
+  }
+});
+
+form.appendChild(saveButton);
         form.appendChild(cancelButton);
         details.appendChild(form);
         editButton.hidden = true;
