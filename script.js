@@ -1546,6 +1546,24 @@ async function submitJobListing() {
   button.textContent = "投稿中...";
 
   try {
+  if (editingJobId !== null) {
+    const { data, error } = await db
+      .from("job_listings")
+      .update(jobData)
+      .eq("id", editingJobId)
+      .eq("user_id", currentUser.id)
+      .select("id")
+      .single();
+
+    if (error) throw error;
+    if (!data) throw new Error("求人情報を更新できませんでした。");
+
+    editingJobId = null;
+
+    document.getElementById("jobCancelEditButton").hidden = true;
+
+    alert("求人情報を更新しました。");
+  } else {
     const { error } = await db
       .from("job_listings")
       .insert(jobData);
@@ -1553,7 +1571,7 @@ async function submitJobListing() {
     if (error) throw error;
 
     alert("求人情報を投稿しました。");
-
+  }
     document.querySelectorAll(
       "#jobListingPanel input, #jobListingPanel select, #jobListingPanel textarea"
     ).forEach(element => {
