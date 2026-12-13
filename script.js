@@ -1222,7 +1222,8 @@ document.getElementById("jobsApplyLocation").addEventListener("click", () => {
   document.getElementById("jobsChangeLocation").hidden = false;
 
   updateJobsGuide(country);
-});
+   loadJobListings();
+ });
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
  "🇬🇧 イギリス": {
