@@ -1294,7 +1294,7 @@ async function updateJobsGuide(country) {
   content.replaceChildren();
 
   if (country && db) {
-    title.textContent = "🇬🇧 イギリスで仕事を探す";
+    title.textContent = `${country}で仕事を探す`;
     content.textContent = "読み込み中...";
 
     try {
@@ -1309,7 +1309,7 @@ async function updateJobsGuide(country) {
 
       if (data && data.length > 0) {
         guide = {
-          title: "🇬🇧 イギリスで仕事を探す",
+          title: `${country}で仕事を探す`,
           items: data.map((row) => ({
             id: row.id,
             title: row.title,
@@ -1339,10 +1339,9 @@ async function updateJobsGuide(country) {
   }
 
   title.textContent = guide.title;
-   const canEdit = country === "🇬🇧 イギリス"
-    && await checkIsAdmin();
-
-    if (requestId !== updateJobsGuide.requestId) return;
+  const canEdit = await checkIsAdmin();
+    
+  if (requestId !== updateJobsGuide.requestId) return;
   guide.items.forEach((item) => {
     if (typeof item === "string") {
       const p = document.createElement("p");
