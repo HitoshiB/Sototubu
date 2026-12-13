@@ -1293,7 +1293,7 @@ async function updateJobsGuide(country) {
 
   content.replaceChildren();
 
-  if (country === "🇬🇧 イギリス" && db) {
+  if (country && db) {
     title.textContent = "🇬🇧 イギリスで仕事を探す";
     content.textContent = "読み込み中...";
 
