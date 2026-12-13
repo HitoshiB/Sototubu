@@ -1495,6 +1495,26 @@ form.appendChild(saveButton);
 }
 // 求人情報の編集状態
 let editingJobId = null;
+// 求人情報の編集をキャンセル
+function cancelJobEdit() {
+  if (document.getElementById("jobSubmitButton").disabled) return;
+
+  editingJobId = null;
+
+  document.querySelectorAll(
+    "#jobListingPanel input, #jobListingPanel select, #jobListingPanel textarea"
+  ).forEach(element => {
+    element.value = "";
+  });
+
+  document.getElementById("jobSubmitButton").textContent =
+    "求人情報を投稿する";
+
+  document.getElementById("jobCancelEditButton").hidden = true;
+}
+
+document.getElementById("jobCancelEditButton")
+  .addEventListener("click", cancelJobEdit);
 // 求人情報の投稿処理
 async function submitJobListing() {
   if (!db || !currentUser) {
