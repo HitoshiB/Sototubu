@@ -1293,7 +1293,15 @@ async function updateJobsGuide(country) {
 
   const requestId = (updateJobsGuide.requestId || 0) + 1;
   updateJobsGuide.requestId = requestId;
+    const guideBox = document.getElementById("jobsGuide");
 
+  if (country === "🇯🇵 日本") {
+    guideBox.hidden = true;
+    content.replaceChildren();
+    return;
+  }
+
+  guideBox.hidden = false;
   let guide = jobsGuideData[country];
 
   content.replaceChildren();
