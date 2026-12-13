@@ -1339,7 +1339,10 @@ async function updateJobsGuide(country) {
   }
 
   title.textContent = guide.title;
+   const canEdit = country === "🇬🇧 イギリス"
+    && await checkIsAdmin();
 
+    if (requestId !== updateJobsGuide.requestId) return;
   guide.items.forEach((item) => {
     if (typeof item === "string") {
       const p = document.createElement("p");
