@@ -1557,14 +1557,30 @@ async function loadJobListings() {
 
   if (!db || !area || !location) return;
 
-  location.textContent = "すべての国の求人情報";
+    const country = document.getElementById("jobsCountry").value;
+  const city = document.getElementById("jobsCity").value.trim();
+
+  location.textContent = country
+    ? [country, city].filter(Boolean).join("・") + "の求人情報"
+    : "すべての国の求人情報";
+
   area.textContent = "求人情報を読み込んでいます...";
 
   try {
-    const { data, error } = await db
+    let query = db
       .from("job_listings")
       .select("id, title, country, city, company_name, employment_type, salary, description, application_method, created_at")
-      .eq("status", "open")
+      .eq("status", "open");
+
+    if (country) {
+      query = query.eq("country", country);
+    }
+
+    if (city) {
+      query = query.eq("city", city);
+    }
+
+    const { data, error } = await query
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
       .limit(50);
