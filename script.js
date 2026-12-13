@@ -1191,6 +1191,11 @@ document.getElementById("jobsBackToHome").addEventListener("click", () => {
 window.addEventListener("hashchange", showCurrentPage);
 
 showCurrentPage();
+/* 国を変更した際に都市名をリセット */
+document.getElementById("jobsCountry").addEventListener("change", () => {
+  document.getElementById("jobsCity").value = "";
+});
+
 /* 仕事探しの対象国・都市を変更 */
 document.getElementById("jobsApplyLocation").addEventListener("click", () => {
   const country = document.getElementById("jobsCountry").value;
