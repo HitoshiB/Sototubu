@@ -1364,7 +1364,14 @@ async function updateJobsGuide(country) {
       p.textContent = paragraph;
       details.appendChild(p);
     });
+        if (canEdit && item.id != null) {
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "編集";
+      editButton.className = "guideEditButton";
 
+      details.appendChild(editButton);
+    }
     content.appendChild(details);
   });
 }
