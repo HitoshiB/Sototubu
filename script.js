@@ -82,6 +82,26 @@ let profile = { name: "", country: "", city: "", status: "在住" };
 let posts = [];
 let currentUser = null;
 let db = null;
+async function checkIsAdmin() {
+  if (!db || !currentUser) return false;
+
+  const userId = currentUser.id;
+
+  try {
+    const { data, error } = await db
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    return currentUser?.id === userId && !!data;
+  } catch (error) {
+    console.error("Admin check error:", error);
+    return false;
+  }
+}
 async function registerEmail(email, password) {
   alert("会員登録の処理が始まりました");
   const { data, error } = await db.auth.signUp({
