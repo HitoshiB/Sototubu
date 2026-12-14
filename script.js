@@ -1934,7 +1934,7 @@ async function loadMyJobListings() {
 
           if (!currentUser || currentUser.id !== userId) return;
 
-          await loadMyJobListings();
+          await loadJobListings();
 
         } catch (error) {
           console.error("Job status update error:", error);
