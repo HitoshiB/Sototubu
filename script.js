@@ -1898,7 +1898,53 @@ async function loadMyJobListings() {
         detail.appendChild(heading);
         detail.appendChild(paragraph);
       });
+            const statusButton = document.createElement("button");
+      statusButton.type = "button";
+      statusButton.className = "jobStatusButton";
 
+      const nextStatus = job.status === "open"
+        ? "closed"
+        : "open";
+
+      statusButton.textContent = job.status === "open"
+        ? "募集を終了する"
+        : "募集を再開する";
+
+      statusButton.addEventListener("click", async () => {
+        if (!currentUser || currentUser.id !== userId) return;
+
+        if (!confirm(statusButton.textContent + "ことを確認しますか？")) {
+          return;
+        }
+
+        statusButton.disabled = true;
+
+        try {
+          const { data: updated, error } = await db
+            .from("job_listings")
+            .update({ status: nextStatus })
+            .eq("id", job.id)
+            .eq("user_id", userId)
+            .eq("status", job.status)
+            .select("id")
+            .single();
+
+          if (error) throw error;
+          if (!updated) throw new Error("Update failed");
+
+          if (!currentUser || currentUser.id !== userId) return;
+
+          await loadMyJobListings();
+
+        } catch (error) {
+          console.error("Job status update error:", error);
+          alert("募集状態の変更に失敗しました。");
+        } finally {
+          statusButton.disabled = false;
+        }
+      });
+
+      detail.appendChild(statusButton);
       card.appendChild(detail);
       area.appendChild(card);
     });
