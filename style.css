@@ -575,3 +575,23 @@ button {
   font-size: 14px;
   line-height: 1.7;
 }
+/* 求人情報一覧の見出しと掲載ボタン */
+#jobListingsPanel .jobListingsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#jobListingsPanel .jobListingsHeader h3 {
+  margin: 0;
+}
+
+#jobListingToggleButton {
+  width: auto;
+  margin: 0 0 0 auto;
+  padding: 10px 12px;
+  font-size: 13px;
+}
