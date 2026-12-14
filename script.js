@@ -1834,7 +1834,7 @@ async function loadMyJobListings() {
   try {
     const { data, error } = await db
       .from("job_listings")
-      .select("id, title, country, city, status, created_at")
+      .select("id, title, country, city, status, created_at, company_name, employment_type, salary, description, application_method")
       .eq("user_id", userId)
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
@@ -1852,9 +1852,11 @@ async function loadMyJobListings() {
       return;
     }
 
-    data.forEach(job => {
-      const card = document.createElement("div");
+        data.forEach(job => {
+      const card = document.createElement("details");
       card.className = "myJobListingCard";
+
+      const summary = document.createElement("summary");
 
       const title = document.createElement("h4");
       title.textContent = job.title;
@@ -1869,10 +1871,35 @@ async function loadMyJobListings() {
         ? "募集中"
         : "募集終了";
 
-      card.appendChild(title);
-      card.appendChild(location);
-      card.appendChild(status);
+      summary.appendChild(title);
+      summary.appendChild(location);
+      summary.appendChild(status);
 
+      card.appendChild(summary);
+
+      const detail = document.createElement("div");
+
+      const fields = [
+        ["会社名・店舗名", job.company_name],
+        ["雇用形態", job.employment_type],
+        ["給与", job.salary],
+        ["仕事内容・応募条件", job.description],
+        ["応募方法", job.application_method]
+      ];
+
+      fields.forEach(([label, value]) => {
+        const heading = document.createElement("strong");
+        heading.textContent = label;
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = value || "未記入";
+        paragraph.style.whiteSpace = "pre-wrap";
+
+        detail.appendChild(heading);
+        detail.appendChild(paragraph);
+      });
+
+      card.appendChild(detail);
       area.appendChild(card);
     });
 
