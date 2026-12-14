@@ -515,7 +515,10 @@ button {
 /* 求人情報の操作ボタン共通デザイン */
 #jobListingsArea .jobEditButton,
 #jobListingsArea .jobCloseButton,
-#jobListingsArea .jobDeleteButton {
+#jobListingsArea .jobDeleteButton,
+#myJobListingsArea .jobEditButton,
+#myJobListingsArea .jobCloseButton,
+#myJobListingsArea .jobDeleteButton {
   width: 116px;
   min-height: 36px;
   margin: 12px 6px 0 0;
@@ -529,21 +532,24 @@ button {
 }
 
 /* 編集ボタン */
-#jobListingsArea .jobEditButton {
+#jobListingsArea .jobEditButton,
+#myJobListingsArea .jobEditButton {
   background: #dbeafe;
   color: #1d4ed8;
   border: 1px solid #bfdbfe;
 }
 
-/* 募集終了ボタン */
-#jobListingsArea .jobCloseButton {
+/* 募集終了・再開ボタン */
+#jobListingsArea .jobCloseButton,
+#myJobListingsArea .jobCloseButton {
   background: #fef3c7;
   color: #92400e;
   border: 1px solid #fde68a;
 }
 
 /* 削除ボタン */
-#jobListingsArea .jobDeleteButton {
+#jobListingsArea .jobDeleteButton,
+#myJobListingsArea .jobDeleteButton {
   background: #fee2e2;
   color: #b91c1c;
   border: 1px solid #fecaca;
@@ -552,7 +558,10 @@ button {
 /* 操作できない状態 */
 #jobListingsArea .jobEditButton:disabled,
 #jobListingsArea .jobCloseButton:disabled,
-#jobListingsArea .jobDeleteButton:disabled {
+#jobListingsArea .jobDeleteButton:disabled,
+#myJobListingsArea .jobEditButton:disabled,
+#myJobListingsArea .jobCloseButton:disabled,
+#myJobListingsArea .jobDeleteButton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
