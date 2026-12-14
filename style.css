@@ -512,19 +512,46 @@ button {
   font-size: 14px;
   line-height: 1.7;
 }
-/* 求人情報の削除ボタン */
+/* 求人情報の操作ボタン共通デザイン */
+#jobListingsArea .jobEditButton,
+#jobListingsArea .jobCloseButton,
 #jobListingsArea .jobDeleteButton {
-  width: auto;
-  margin-top: 12px;
-  padding: 8px 16px;
-  background: #fee2e2;
-  color: #b91c1c;
-  border: 1px solid #fecaca;
-  border-radius: 6px;
+  width: 116px;
+  min-height: 36px;
+  margin: 12px 6px 0 0;
+  padding: 8px 6px;
   font-size: 13px;
+  line-height: 1.4;
+  border-radius: 6px;
+  box-sizing: border-box;
+  vertical-align: middle;
   cursor: pointer;
 }
 
+/* 編集ボタン */
+#jobListingsArea .jobEditButton {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* 募集終了ボタン */
+#jobListingsArea .jobCloseButton {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+/* 削除ボタン */
+#jobListingsArea .jobDeleteButton {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+/* 操作できない状態 */
+#jobListingsArea .jobEditButton:disabled,
+#jobListingsArea .jobCloseButton:disabled,
 #jobListingsArea .jobDeleteButton:disabled {
   opacity: 0.5;
   cursor: not-allowed;
