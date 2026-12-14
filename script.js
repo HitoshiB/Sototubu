@@ -1495,6 +1495,29 @@ form.appendChild(saveButton);
 }
 // 求人情報の編集状態
 let editingJobId = null;
+// 求人投稿フォームの開閉
+document.getElementById("jobListingToggleButton")
+  .addEventListener("click", () => {
+    if (!db || !currentUser) return;
+
+    const panel = document.getElementById("jobListingPanel");
+    const button = document.getElementById("jobListingToggleButton");
+
+    if (document.getElementById("jobSubmitButton").disabled) return;
+
+    panel.hidden = !panel.hidden;
+
+    button.textContent = panel.hidden
+      ? "＋ 求人を掲載する"
+      : "× 閉じる";
+
+    if (!panel.hidden) {
+      panel.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
 // 求人情報の編集をキャンセル
 function cancelJobEdit() {
   if (document.getElementById("jobSubmitButton").disabled) return;
@@ -1577,6 +1600,8 @@ async function submitJobListing() {
     ).forEach(element => {
       element.value = "";
     });
+    document.getElementById("jobListingPanel").hidden = true;
+    document.getElementById("jobListingToggleButton").textContent = "+ 求人を掲載する";
     await loadJobListings();
   } catch (error) {
     console.error("Job listing error:", error);
@@ -1725,7 +1750,8 @@ editButton.addEventListener("click", () => {
 
   document.getElementById("jobSubmitButton").textContent = "変更を保存する";
   document.getElementById("jobCancelEditButton").hidden = false;
-
+  document.getElementById("jobListingPanel").hidden = false;
+  document.getElementById("jobListingToggleButton").textContent = "× 閉じる";
   document.getElementById("jobListingPanel").scrollIntoView({
     behavior: "smooth",
     block: "start"
@@ -1831,11 +1857,19 @@ async function loadMyJobListings() {
 
   panel.hidden = true;
   area.replaceChildren();
-    const jobFormPanel = document.getElementById("jobListingPanel");
+  const jobFormPanel = document.getElementById("jobListingPanel");
+const toggleButton = document.getElementById("jobListingToggleButton");
 
-  if (jobFormPanel) {
-    jobFormPanel.hidden = !db || !currentUser;
-  }
+if (jobFormPanel && (!db || !currentUser)) {
+  jobFormPanel.hidden = true;
+}
+
+if (toggleButton) {
+  toggleButton.hidden = !db || !currentUser;
+  toggleButton.textContent = jobFormPanel && !jobFormPanel.hidden
+    ? "× 閉じる"
+    : "＋ 求人を掲載する";
+}
   if (!db || !currentUser) return;
 
   const userId = currentUser.id;
