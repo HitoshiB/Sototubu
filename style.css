@@ -529,3 +529,49 @@ button {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* 自分の求人情報のデザイン */
+#myJobListingsArea .myJobListingCard {
+  margin: 12px 0;
+  border: 1px solid #dce1e8;
+  border-radius: 8px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+#myJobListingsArea .myJobListingCard summary {
+  padding: 14px 12px;
+  background: #f5f7fb;
+  cursor: pointer;
+}
+
+#myJobListingsArea .myJobListingCard summary h4 {
+  display: inline;
+  margin: 0;
+  color: #3459db;
+  font-size: 15px;
+}
+
+#myJobListingsArea .myJobListingCard summary p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#myJobListingsArea .myJobListingCard[open] summary {
+  background: #e8efff;
+  border-bottom: 1px solid #dce1e8;
+}
+
+#myJobListingsArea .myJobListingCard > div {
+  padding: 14px 12px;
+}
+
+#myJobListingsArea .myJobListingCard > div strong {
+  font-size: 14px;
+}
+
+#myJobListingsArea .myJobListingCard > div p {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  line-height: 1.7;
+}
