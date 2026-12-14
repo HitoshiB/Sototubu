@@ -1979,7 +1979,7 @@ editButton.addEventListener("click", () => {
 detail.appendChild(editButton);
       const statusButton = document.createElement("button");
       statusButton.type = "button";
-      statusButton.className = "jobStatusButton";
+      statusButton.className = "jobCloseButton";
 
       const nextStatus = job.status === "open"
         ? "closed"
@@ -2024,6 +2024,51 @@ detail.appendChild(editButton);
       });
 
       detail.appendChild(statusButton);
+      const deleteButton = document.createElement("button");
+deleteButton.type = "button";
+deleteButton.className = "jobDeleteButton";
+deleteButton.textContent = "削除する";
+
+deleteButton.addEventListener("click", async () => {
+  if (!currentUser || currentUser.id !== userId) return;
+
+  if (document.getElementById("jobSubmitButton").disabled) return;
+
+  if (!confirm("この求人情報を削除しますか？")) return;
+
+  deleteButton.disabled = true;
+
+  try {
+    const { data, error } = await db
+      .from("job_listings")
+      .delete()
+      .eq("id", job.id)
+      .eq("user_id", userId)
+      .select("id");
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      throw new Error("削除できませんでした。");
+    }
+
+    if (!currentUser || currentUser.id !== userId) return;
+
+    if (editingJobId === job.id) {
+      cancelJobEdit();
+    }
+
+    await loadJobListings();
+
+  } catch (error) {
+    console.error("My job delete error:", error);
+    alert("求人情報の削除に失敗しました。");
+  } finally {
+    deleteButton.disabled = false;
+  }
+});
+
+detail.appendChild(deleteButton);
       card.appendChild(detail);
       area.appendChild(card);
     });
