@@ -1819,7 +1819,11 @@ async function loadMyJobListings() {
 
   panel.hidden = true;
   area.replaceChildren();
+    const jobFormPanel = document.getElementById("jobListingPanel");
 
+  if (jobFormPanel) {
+    jobFormPanel.hidden = !db || !currentUser;
+  }
   if (!db || !currentUser) return;
 
   const userId = currentUser.id;
