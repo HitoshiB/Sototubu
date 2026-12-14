@@ -1944,7 +1944,40 @@ if (toggleButton) {
         detail.appendChild(heading);
         detail.appendChild(paragraph);
       });
-            const statusButton = document.createElement("button");
+      const editButton = document.createElement("button");
+editButton.type = "button";
+editButton.className = "jobEditButton";
+editButton.textContent = "編集する";
+
+editButton.addEventListener("click", () => {
+  if (!currentUser || currentUser.id !== userId) return;
+
+  if (document.getElementById("jobSubmitButton").disabled) return;
+
+  editingJobId = job.id;
+
+  document.getElementById("jobTitle").value = job.title || "";
+  document.getElementById("jobCountry").value = job.country || "";
+  document.getElementById("jobCity").value = job.city || "";
+  document.getElementById("jobCompanyName").value = job.company_name || "";
+  document.getElementById("jobEmploymentType").value = job.employment_type || "";
+  document.getElementById("jobSalary").value = job.salary || "";
+  document.getElementById("jobDescription").value = job.description || "";
+  document.getElementById("jobApplicationMethod").value = job.application_method || "";
+
+  document.getElementById("jobSubmitButton").textContent = "変更を保存する";
+  document.getElementById("jobCancelEditButton").hidden = false;
+  document.getElementById("jobListingPanel").hidden = false;
+  document.getElementById("jobListingToggleButton").textContent = "× 閉じる";
+
+  document.getElementById("jobListingPanel").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+});
+
+detail.appendChild(editButton);
+      const statusButton = document.createElement("button");
       statusButton.type = "button";
       statusButton.className = "jobStatusButton";
 
