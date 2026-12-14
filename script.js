@@ -1639,9 +1639,21 @@ async function loadJobListings() {
     area.replaceChildren();
 
     if (!data || data.length === 0) {
-      area.textContent = "現在掲載されている求人情報はありません。";
-      return;
-    }
+  if (city) {
+    area.textContent = "指定された都市の求人情報はありません。";
+
+    const hint = document.createElement("p");
+    hint.textContent = "※都市名を空欄にして「決定」を押すと、選択した国のすべての求人情報を検索できます。";
+    hint.style.fontSize = "13px";
+    hint.style.color = "#666";
+    hint.style.lineHeight = "1.6";
+
+    area.appendChild(hint);
+  } else {
+    area.textContent = "現在掲載されている求人情報はありません。";
+  }
+  return;
+}
 
         data.forEach(job => {
       const card = document.createElement("details");
