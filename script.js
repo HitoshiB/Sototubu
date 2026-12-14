@@ -1599,7 +1599,7 @@ async function loadJobListings() {
   const location = document.getElementById("jobListingsLocation");
 
   if (!db || !area || !location) return;
-
+      loadMyJobListings();
     const country = document.getElementById("jobsCountry").value;
   const city = document.getElementById("jobsCity").value.trim();
 
