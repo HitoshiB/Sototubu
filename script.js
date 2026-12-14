@@ -1913,7 +1913,7 @@ async function loadMyJobListings() {
       statusButton.addEventListener("click", async () => {
         if (!currentUser || currentUser.id !== userId) return;
 
-        if (!confirm(statusButton.textContent + "ことを確認しますか？")) {
+        if (!confirm(statusButton.textContent.replace(/する$/, "しますか？"))) {
           return;
         }
 
