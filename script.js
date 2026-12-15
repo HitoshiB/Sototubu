@@ -1362,7 +1362,38 @@ async function loadHousingListings() {
     const title = document.createElement("h3");
     title.textContent = listing.title;
     card.appendChild(title);
+        /* 投稿写真の表示 */
+    const imageArea = document.createElement("div");
 
+    imageArea.style.display = "flex";
+    imageArea.style.flexWrap = "wrap";
+    imageArea.style.gap = "8px";
+    imageArea.style.margin = "12px 0";
+
+    for (const path of listing.image_paths || []) {
+      const signedUrl = signedImageUrls.get(path);
+
+      if (!signedUrl) continue;
+
+      const img = document.createElement("img");
+
+      img.src = signedUrl;
+      img.alt = "部屋の写真";
+      img.loading = "lazy";
+      img.decoding = "async";
+
+      img.style.width = "140px";
+      img.style.maxWidth = "100%";
+      img.style.height = "105px";
+      img.style.objectFit = "cover";
+      img.style.borderRadius = "8px";
+
+      imageArea.appendChild(img);
+    }
+
+    if (imageArea.childElementCount > 0) {
+      card.appendChild(imageArea);
+    }
     const details = [
       ["募集区分", listing.listing_type === "offer"
         ? "貸します" : "探しています"],
