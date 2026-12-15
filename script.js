@@ -1289,7 +1289,7 @@ document.getElementById("housingImages").addEventListener("change", async (event
   const maxFileSize = 10 * 1024 * 1024;
 
   compressedHousingImages = [];
-
+  housingSubmitButton.disabled = true;
   if (files.length === 0) {
     return;
   }
@@ -1343,6 +1343,108 @@ document.getElementById("housingImages").addEventListener("change", async (event
 
   } finally {
     input.disabled = false;
+      housingSubmitButton.disabled =
+      isHousingSubmitting ||
+      compressedHousingImages.length === 0;
+  }
+});
+/* 部屋情報の投稿処理 */
+const housingPostForm = document.getElementById("housingPostForm");
+const housingSubmitButton = document.getElementById("housingSubmitButton");
+let isHousingSubmitting = false;
+housingPostForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+    if (isHousingSubmitting) {
+    return;
+  }
+    isHousingSubmitting = true;
+    housingSubmitButton.disabled = true;
+    const imagePaths = [];
+  try {
+  const { data, error: authError } = await db.auth.getUser();
+
+  if (authError || !data?.user) {
+    alert("ログインが必要です。");
+    return;
+  }
+
+  const user = data.user;
+  if (compressedHousingImages.length === 0) {
+    alert("写真を選択してください。");
+    return;
+  }
+
+  if (compressedHousingImages.length > 5) {
+    alert("写真は最大5枚までです。");
+    return;
+  }
+  const housingData = {
+    user_id: user.id,
+    title: document.getElementById("housingTitle").value.trim(),
+    country: document.getElementById("housingPostCountry").value,
+    city: document.getElementById("housingPostCity").value.trim(),
+    area: document.getElementById("housingArea").value.trim(),
+    listing_type: document.getElementById("housingListingType").value,
+    room_type: document.getElementById("housingRoomType").value.trim(),
+    rent: document.getElementById("housingRent").value.trim(),
+    available_from: document.getElementById("housingAvailableFrom").value || null,
+    description: document.getElementById("housingDescription").value.trim(),
+    contact_method: document.getElementById("housingContactMethod").value.trim(),
+    status: "open"
+  };
+      if (
+    !housingData.title ||
+    !housingData.country ||
+    !housingData.city ||
+    !housingData.listing_type ||
+    !housingData.rent ||
+    !housingData.description ||
+    !housingData.contact_method
+  ) {
+    alert("必須項目をすべて入力してください。");
+    return;
+  }
+   if (document.getElementById("housingImages").disabled) {
+  alert("写真の圧縮が完了するまでお待ちください。");
+  return;
+}
+    for (const file of [...compressedHousingImages]) {
+      const filePath = await uploadListingImage(
+        "housing-images",
+        file
+      );
+
+      imagePaths.push(filePath);
+    }
+
+    housingData.image_paths = imagePaths;
+        const { error: insertError } = await db
+      .from("room_listings")
+      .insert(housingData);
+
+    if (insertError) {
+      throw insertError;
+    }
+
+    imagePaths.length = 0;
+    housingPostForm.reset();
+compressedHousingImages = [];
+    alert("部屋探しの投稿が完了しました。");
+  } catch (error) {
+    console.error(error);
+          for (const filePath of imagePaths) {
+        try {
+          await deleteListingImage("housing-images", filePath);
+        } catch (deleteError) {
+          console.error(deleteError);
+        }
+      }
+    alert("投稿処理に失敗しました。");
+  } finally {
+    isHousingSubmitting = false;
+    housingSubmitButton.disabled =
+  compressedHousingImages.length === 0 ||
+  document.getElementById("housingImages").disabled;
   }
 });
 /* 共通画像圧縮機能 */
