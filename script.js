@@ -2093,6 +2093,9 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
     }
 
   } finally {
+    document.getElementById("housingEditNewImages")
+      .disabled = false;
+
     saveButton.disabled = false;
     cancelButton.disabled = false;
     saveButton.textContent = "変更を保存する";
