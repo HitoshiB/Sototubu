@@ -1941,7 +1941,8 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
     saveButton.disabled = true;
   cancelButton.disabled = true;
   saveButton.textContent = "保存中...";
-
+    document.getElementById("housingEditNewImages")
+    .disabled = true;
   const uploadedImagePaths = [];
   let imageUpdateAttempted = false;
 
