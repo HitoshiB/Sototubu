@@ -1510,11 +1510,13 @@ housingPostForm.addEventListener("submit", async (event) => {
       throw insertError;
     }
 
-    imagePaths.length = 0;
-    housingPostForm.reset();
+      imagePaths.length = 0;
+  housingPostForm.reset();
 compressedHousingImages = [];
-    alert("部屋探しの投稿が完了しました。");
-  } catch (error) {
+  alert("部屋探しの投稿が完了しました。");
+
+  loadHousingListings();
+} catch (error) {
     console.error(error);
           for (const filePath of imagePaths) {
         try {
