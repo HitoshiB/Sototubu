@@ -1325,7 +1325,36 @@ async function loadHousingListings() {
     container.textContent = "現在、部屋情報はありません。";
     return;
   }
+    /* 写真の署名付きURLを一括取得 */
+  const imagePaths = [...new Set(
+    data.flatMap(listing => listing.image_paths || [])
+  )];
 
+  const signedImageUrls = new Map();
+
+  if (imagePaths.length > 0) {
+    const { data: signedImages, error: imageError } = await db
+      .storage
+      .from("housing-images")
+      .createSignedUrls(imagePaths, 3600);
+
+    if (imageError) {
+      console.error("画像URLの取得に失敗しました。", imageError);
+    } else {
+      for (const image of signedImages || []) {
+        if (image.path && image.signedUrl) {
+          signedImageUrls.set(image.path, image.signedUrl);
+        }
+      }
+    }
+  }
+
+  if (
+    country !== document.getElementById("housingCountry").value ||
+    city !== document.getElementById("housingCity").value.trim()
+  ) {
+    return;
+  }
   for (const listing of data) {
     const card = document.createElement("div");
     card.className = "post";
