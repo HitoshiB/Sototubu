@@ -1971,7 +1971,34 @@ document.getElementById("housingEditNewImages")
       }
 
       compressedHousingEditImages = compressedFiles;
+            /* 新しい写真のプレビュー表示 */
+      preview.style.display = "flex";
+      preview.style.flexWrap = "wrap";
+      preview.style.gap = "8px";
+      preview.style.marginTop = "10px";
 
+      for (const file of compressedFiles) {
+        const img = document.createElement("img");
+        const imageUrl = URL.createObjectURL(file);
+
+        img.alt = "追加予定の部屋写真";
+        img.style.width = "120px";
+        img.style.height = "90px";
+        img.style.objectFit = "cover";
+        img.style.borderRadius = "8px";
+
+        img.onload = () => {
+          URL.revokeObjectURL(imageUrl);
+        };
+
+        img.onerror = () => {
+          URL.revokeObjectURL(imageUrl);
+        };
+
+        img.src = imageUrl;
+
+        preview.appendChild(img);
+      }
       countLabel.textContent =
         `現在の写真：${keptPaths.length + compressedFiles.length} / 5枚`;
 
