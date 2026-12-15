@@ -1521,6 +1521,27 @@ async function loadHousingListings() {
         const editForm = document.getElementById("housingEditForm");
 
         editForm.reset();
+                /* 写真編集データの初期化 */
+        compressedHousingEditImages = [];
+
+        document.getElementById(
+          "housingEditNewImages"
+        ).value = "";
+
+        document.getElementById(
+          "housingEditNewPreview"
+        ).replaceChildren();
+
+        document.getElementById(
+          "housingEditExistingImages"
+        ).replaceChildren();
+
+        document.getElementById(
+          "housingEditImageCount"
+        ).textContent = "";
+
+        delete editForm.dataset.originalImagePaths;
+        delete editForm.dataset.keptImagePaths;
         editForm.dataset.listingId = listing.id;
 
         document.getElementById("housingEditTitle").value =
