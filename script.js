@@ -1185,7 +1185,10 @@ function showJobsPage() {
   document.getElementById("jobsSection").hidden = true;
   document.getElementById("housingSection").hidden = false;
 
-  window.scrollTo(0, 0);
+loadHousingListings();
+
+window.scrollTo(0, 0);
+}
 }
 /* URLに応じて画面を表示する */
 function showCurrentPage() {
