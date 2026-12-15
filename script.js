@@ -1486,7 +1486,50 @@ async function loadHousingListings() {
       editButton.type = "button";
       editButton.textContent = "編集";
       editButton.style.marginTop = "10px";
+            editButton.addEventListener("click", () => {
+        const editSection = document.getElementById("housingEditSection");
+        const editForm = document.getElementById("housingEditForm");
 
+        editForm.reset();
+        editForm.dataset.listingId = listing.id;
+
+        document.getElementById("housingEditTitle").value =
+          listing.title || "";
+
+        document.getElementById("housingEditCountry").value =
+          listing.country || "";
+
+        document.getElementById("housingEditCity").value =
+          listing.city || "";
+
+        document.getElementById("housingEditArea").value =
+          listing.area || "";
+
+        document.getElementById("housingEditListingType").value =
+          listing.listing_type || "";
+
+        document.getElementById("housingEditRoomType").value =
+          listing.room_type || "";
+
+        document.getElementById("housingEditRent").value =
+          listing.rent || "";
+
+        document.getElementById("housingEditAvailableFrom").value =
+          listing.available_from || "";
+
+        document.getElementById("housingEditDescription").value =
+          listing.description || "";
+
+        document.getElementById("housingEditContactMethod").value =
+          listing.contact_method || "";
+
+        editSection.hidden = false;
+
+        editSection.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      });
       card.appendChild(editButton);
     }
     container.appendChild(card);
