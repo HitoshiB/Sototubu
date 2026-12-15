@@ -1546,9 +1546,95 @@ document.getElementById("housingEditCancel").addEventListener("click", () => {
   editSection.hidden = true;
 });
 
-/* 保存処理の実装までフォームの送信を防止 */
-document.getElementById("housingEditForm").addEventListener("submit", (event) => {
+/* 部屋情報の編集内容を保存 */
+document.getElementById("housingEditForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+
+  const editForm = event.currentTarget;
+  const editSection = document.getElementById("housingEditSection");
+  const saveButton = document.getElementById("housingEditSave");
+  const cancelButton = document.getElementById("housingEditCancel");
+
+  if (saveButton.disabled) return;
+
+  const listingId = editForm.dataset.listingId;
+
+  if (!listingId || !currentUser) {
+    alert("編集対象を確認できませんでした。");
+    return;
+  }
+
+  const housingData = {
+    title: document.getElementById("housingEditTitle").value.trim(),
+    country: document.getElementById("housingEditCountry").value,
+    city: document.getElementById("housingEditCity").value.trim(),
+    area: document.getElementById("housingEditArea").value.trim(),
+    listing_type: document.getElementById("housingEditListingType").value,
+    room_type: document.getElementById("housingEditRoomType").value.trim(),
+    rent: document.getElementById("housingEditRent").value.trim(),
+    available_from: document.getElementById("housingEditAvailableFrom").value || null,
+    description: document.getElementById("housingEditDescription").value.trim(),
+    contact_method: document.getElementById("housingEditContactMethod").value.trim()
+  };
+
+  if (
+    !housingData.title ||
+    !housingData.country ||
+    !housingData.city ||
+    !housingData.listing_type ||
+    !housingData.rent ||
+    !housingData.description ||
+    !housingData.contact_method
+  ) {
+    alert("必須項目をすべて入力してください。");
+    return;
+  }
+
+  saveButton.disabled = true;
+  cancelButton.disabled = true;
+  saveButton.textContent = "保存中...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await db.auth.getUser();
+
+    if (authError || !user) {
+      throw new Error("ログイン情報を確認できませんでした。");
+    }
+
+    const { data, error } = await db
+      .from("room_listings")
+      .update(housingData)
+      .eq("id", listingId)
+      .eq("user_id", user.id)
+      .select("id")
+      .single();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error("編集対象が見つかりませんでした。");
+    }
+
+    if (editForm.dataset.listingId === listingId) {
+      editForm.reset();
+      delete editForm.dataset.listingId;
+      editSection.hidden = true;
+    }
+
+    alert("部屋情報を更新しました。");
+
+    loadHousingListings();
+
+  } catch (error) {
+    console.error(error);
+    alert("部屋情報の更新に失敗しました。");
+
+  } finally {
+    saveButton.disabled = false;
+    cancelButton.disabled = false;
+    saveButton.textContent = "変更を保存する";
+  }
 });
 /* 部屋探し：写真の枚数・容量制限と圧縮 */
 let compressedHousingImages = [];
