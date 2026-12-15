@@ -1561,6 +1561,79 @@ async function loadHousingListings() {
         });
       });
       card.appendChild(editButton);
+            /* 募集終了・募集再開ボタン */
+      const statusButton = document.createElement("button");
+
+      statusButton.type = "button";
+      statusButton.textContent =
+        listing.status === "open" ? "募集終了" : "募集再開";
+
+      statusButton.style.marginTop = "10px";
+      statusButton.style.marginLeft = "8px";
+
+      statusButton.addEventListener("click", async () => {
+        if (statusButton.disabled) return;
+
+        if (document.getElementById("housingEditSave").disabled) {
+          alert("保存処理が完了するまでお待ちください。");
+          return;
+        }
+
+        const nextStatus =
+          listing.status === "open" ? "closed" : "open";
+
+        const message = nextStatus === "closed"
+          ? "この部屋情報の募集を終了しますか？"
+          : "この部屋情報の募集を再開しますか？";
+
+        if (!confirm(message)) return;
+
+        statusButton.disabled = true;
+        statusButton.textContent = "処理中...";
+
+        try {
+          const { data: { user }, error: authError } =
+            await db.auth.getUser();
+
+          if (authError || !user) {
+            throw new Error("ログイン情報を確認できませんでした。");
+          }
+
+          const { data, error } = await db
+            .from("room_listings")
+            .update({ status: nextStatus })
+            .eq("id", listing.id)
+            .eq("user_id", user.id)
+            .eq("status", listing.status)
+            .select("id")
+            .single();
+
+          if (error) throw error;
+
+          if (!data) {
+            throw new Error("更新対象が見つかりませんでした。");
+          }
+
+          alert(
+            nextStatus === "closed"
+              ? "募集を終了しました。"
+              : "募集を再開しました。"
+          );
+
+          await loadHousingListings();
+
+        } catch (error) {
+          console.error(error);
+          alert("募集状態の変更に失敗しました。");
+
+        } finally {
+          statusButton.disabled = false;
+          statusButton.textContent =
+            listing.status === "open" ? "募集終了" : "募集再開";
+        }
+      });
+
+      card.appendChild(statusButton);
     }
     container.appendChild(card);
   }
