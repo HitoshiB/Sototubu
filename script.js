@@ -1280,6 +1280,82 @@ document.getElementById("housingApplyLocation").addEventListener("click", () => 
   document.getElementById("housingLocationForm").hidden = true;
   document.getElementById("housingChangeLocation").hidden = false;
 });
+/* 部屋情報の一覧取得・表示 */
+async function loadHousingListings() {
+  const container = document.getElementById("housingListings");
+  const country = document.getElementById("housingCountry").value;
+  const city = document.getElementById("housingCity").value.trim();
+
+  container.textContent = "";
+
+  if (!country) {
+    container.textContent = "国を選択してください。";
+    return;
+  }
+
+  container.textContent = "読み込み中...";
+
+  let query = db
+    .from("room_listings")
+    .select("title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at")
+    .eq("country", country)
+    .eq("status", "open")
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  if (city) {
+    query = query.ilike("city", city);
+  }
+
+  const { data, error } = await query;
+
+  container.textContent = "";
+
+  if (error) {
+    console.error(error);
+    container.textContent = "部屋情報の取得に失敗しました。";
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.textContent = "現在、部屋情報はありません。";
+    return;
+  }
+
+  for (const listing of data) {
+    const card = document.createElement("div");
+    card.className = "post";
+
+    const title = document.createElement("h3");
+    title.textContent = listing.title;
+    card.appendChild(title);
+
+    const details = [
+      ["募集区分", listing.listing_type === "offer"
+        ? "貸します" : "探しています"],
+      ["国", listing.country],
+      ["都市", listing.city],
+      ["エリア", listing.area],
+      ["部屋の種類", listing.room_type],
+      ["家賃", listing.rent],
+      ["入居可能日", listing.available_from],
+      ["詳細情報", listing.description],
+      ["連絡方法", listing.contact_method]
+    ];
+
+    for (const [label, value] of details) {
+      if (!value) continue;
+
+      const line = document.createElement("p");
+      line.textContent = label + "：" + value;
+      card.appendChild(line);
+    }
+
+    container.appendChild(card);
+  }
+}
+
+
 /* 部屋探し：写真の枚数・容量制限と圧縮 */
 let compressedHousingImages = [];
 
