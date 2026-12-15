@@ -1480,7 +1480,15 @@ async function loadHousingListings() {
       line.textContent = label + "：" + value;
       card.appendChild(line);
     }
+　　　　    /* 自分の投稿に編集ボタンを表示 */
+    if (currentUser && listing.user_id === currentUser.id) {
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "編集";
+      editButton.style.marginTop = "10px";
 
+      card.appendChild(editButton);
+    }
     container.appendChild(card);
   }
 }
