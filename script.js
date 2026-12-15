@@ -1646,12 +1646,12 @@ async function loadHousingListings() {
             editForm.dataset.keptImagePaths =
               JSON.stringify(updatedPaths);
 
-            imageItem.remove();
+                        imageItem.remove();
 
             document.getElementById(
               "housingEditImageCount"
             ).textContent =
-              `現在の写真：${updatedPaths.length} / 5枚`;
+              `現在の写真：${updatedPaths.length + compressedHousingEditImages.length} / 5枚`;
           });
 
           imageItem.appendChild(removeButton);
