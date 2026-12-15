@@ -1138,7 +1138,7 @@ function showWorldPage() {
   document.getElementById("worldPostSection").hidden = false;
   document.getElementById("posts").hidden = false;
   document.getElementById("jobsSection").hidden = true;
-
+  document.getElementById("housingSection").hidden = true;
   window.scrollTo(0, 0);
 }
 
@@ -1149,7 +1149,7 @@ function showHomePage() {
   document.getElementById("worldPostSection").hidden = true;
   document.getElementById("posts").hidden = true;
   document.getElementById("jobsSection").hidden = true;
-
+  document.getElementById("housingSection").hidden = true;
   window.scrollTo(0, 0);
 }
 
@@ -1160,16 +1160,28 @@ function showJobsPage() {
   document.getElementById("worldPostSection").hidden = true;
   document.getElementById("posts").hidden = true;
   document.getElementById("jobsSection").hidden = false;
+  document.getElementById("housingSection").hidden = true;
+  window.scrollTo(0, 0);
+}
+  function showHousingPage() {
+  document.getElementById("homeMenu").hidden = true;
+  document.getElementById("profileSection").hidden = true;
+  document.getElementById("worldHeader").hidden = true;
+  document.getElementById("worldPostSection").hidden = true;
+  document.getElementById("posts").hidden = true;
+  document.getElementById("jobsSection").hidden = true;
+  document.getElementById("housingSection").hidden = false;
 
   window.scrollTo(0, 0);
 }
-
 /* URLに応じて画面を表示する */
 function showCurrentPage() {
   if (window.location.hash === "#world") {
     showWorldPage();
   } else if (window.location.hash === "#jobs") {
     showJobsPage();
+  } else if (window.location.hash === "#housing") {
+    showHousingPage();
   } else {
     showHomePage();
   }
@@ -1186,11 +1198,15 @@ document.getElementById("backToHome").addEventListener("click", () => {
 document.getElementById("jobsMenu").addEventListener("click", () => {
   window.location.hash = "jobs";
 });
-
+document.getElementById("housingMenu").addEventListener("click", () => {
+  window.location.hash = "housing";
+});
 document.getElementById("jobsBackToHome").addEventListener("click", () => {
   window.location.hash = "home";
 });
-
+document.getElementById("housingBackToHome")?.addEventListener("click", () => {
+  window.location.hash = "home";
+});
 window.addEventListener("hashchange", showCurrentPage);
 
 showCurrentPage();
