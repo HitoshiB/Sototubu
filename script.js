@@ -1552,7 +1552,38 @@ async function loadHousingListings() {
 
         document.getElementById("housingEditContactMethod").value =
           listing.contact_method || "";
+                /* 登録済み写真の表示 */
+        const existingImages = document.getElementById(
+          "housingEditExistingImages"
+        );
 
+        existingImages.replaceChildren();
+        existingImages.style.display = "flex";
+        existingImages.style.flexWrap = "wrap";
+        existingImages.style.gap = "8px";
+
+        const imagePaths = listing.image_paths || [];
+
+        for (const path of imagePaths) {
+          const signedUrl = signedImageUrls.get(path);
+
+          if (!signedUrl) continue;
+
+          const img = document.createElement("img");
+
+          img.src = signedUrl;
+          img.alt = "登録済みの部屋写真";
+          img.style.width = "120px";
+          img.style.height = "90px";
+          img.style.objectFit = "cover";
+          img.style.borderRadius = "8px";
+
+          existingImages.appendChild(img);
+        }
+
+        document.getElementById(
+          "housingEditImageCount"
+        ).textContent = `現在の写真：${imagePaths.length} / 5枚`;
         editSection.hidden = false;
 
         editSection.scrollIntoView({
