@@ -2011,9 +2011,25 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
       }
     }
 
-    if (editForm.dataset.listingId === listingId) {
+        if (editForm.dataset.listingId === listingId) {
       editForm.reset();
+
+      /* 写真編集データの初期化 */
+      compressedHousingEditImages = [];
+
+      document.getElementById("housingEditExistingImages")
+        .replaceChildren();
+
+      document.getElementById("housingEditNewPreview")
+        .replaceChildren();
+
+      document.getElementById("housingEditImageCount")
+        .textContent = "";
+
+      delete editForm.dataset.originalImagePaths;
+      delete editForm.dataset.keptImagePaths;
       delete editForm.dataset.listingId;
+
       editSection.hidden = true;
     }
 
