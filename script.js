@@ -1510,8 +1510,8 @@ async function loadHousingListings() {
     if (currentUser && listing.user_id === currentUser.id) {
       const editButton = document.createElement("button");
       editButton.type = "button";
+      editButton.className = "jobEditButton";
       editButton.textContent = "編集";
-      editButton.style.marginTop = "10px";
             editButton.addEventListener("click", () => {
                 if (document.getElementById("housingEditSave").disabled) {
           alert("保存処理が完了するまでお待ちください。");
@@ -1565,11 +1565,9 @@ async function loadHousingListings() {
       const statusButton = document.createElement("button");
 
       statusButton.type = "button";
+      statusButton.className = "jobCloseButton";
       statusButton.textContent =
         listing.status === "open" ? "募集終了" : "募集再開";
-
-      statusButton.style.marginTop = "10px";
-      statusButton.style.marginLeft = "8px";
 
       statusButton.addEventListener("click", async () => {
         if (statusButton.disabled) return;
@@ -1638,11 +1636,8 @@ async function loadHousingListings() {
       const deleteButton = document.createElement("button");
 
       deleteButton.type = "button";
+      deleteButton.className = "jobDeleteButton";
       deleteButton.textContent = "削除";
-      deleteButton.style.marginTop = "10px";
-      deleteButton.style.marginLeft = "8px";
-      deleteButton.style.backgroundColor = "#c62828";
-      deleteButton.style.color = "#ffffff";
 
       deleteButton.addEventListener("click", async () => {
         if (
