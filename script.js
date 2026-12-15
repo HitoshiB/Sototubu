@@ -1536,7 +1536,20 @@ async function loadHousingListings() {
   }
 }
 
+/* 部屋情報の編集をキャンセル */
+document.getElementById("housingEditCancel").addEventListener("click", () => {
+  const editForm = document.getElementById("housingEditForm");
+  const editSection = document.getElementById("housingEditSection");
 
+  editForm.reset();
+  delete editForm.dataset.listingId;
+  editSection.hidden = true;
+});
+
+/* 保存処理の実装までフォームの送信を防止 */
+document.getElementById("housingEditForm").addEventListener("submit", (event) => {
+  event.preventDefault();
+});
 /* 部屋探し：写真の枚数・容量制限と圧縮 */
 let compressedHousingImages = [];
 
