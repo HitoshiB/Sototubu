@@ -1443,7 +1443,7 @@ compressedHousingImages = [];
           console.error(deleteError);
         }
       }
-    alert("投稿処理に失敗しました。");
+    alert("投稿処理に失敗しました。\n" + (error.message || String(error)));
   } finally {
     isHousingSubmitting = false;
     if (housingImagesLocked) {
