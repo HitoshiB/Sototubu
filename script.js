@@ -1841,8 +1841,31 @@ document.getElementById("housingEditCancel").addEventListener("click", () => {
   const editForm = document.getElementById("housingEditForm");
   const editSection = document.getElementById("housingEditSection");
 
+  if (document.getElementById("housingEditSave").disabled) {
+    return;
+  }
+
   editForm.reset();
+
+  /* 写真編集データの破棄 */
+  compressedHousingEditImages = [];
+
+  document.getElementById(
+    "housingEditExistingImages"
+  ).replaceChildren();
+
+  document.getElementById(
+    "housingEditNewPreview"
+  ).replaceChildren();
+
+  document.getElementById(
+    "housingEditImageCount"
+  ).textContent = "";
+
+  delete editForm.dataset.originalImagePaths;
+  delete editForm.dataset.keptImagePaths;
   delete editForm.dataset.listingId;
+
   editSection.hidden = true;
 });
 
