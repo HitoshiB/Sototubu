@@ -1280,7 +1280,9 @@ document.getElementById("housingApplyLocation").addEventListener("click", () => 
     [country, city].filter(Boolean).join("・");
 
   document.getElementById("housingLocationForm").hidden = true;
-  document.getElementById("housingChangeLocation").hidden = false;
+document.getElementById("housingChangeLocation").hidden = false;
+
+loadHousingListings();
 });
 /* 部屋情報の一覧取得・表示 */
 async function loadHousingListings() {
