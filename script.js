@@ -1634,6 +1634,100 @@ async function loadHousingListings() {
       });
 
       card.appendChild(statusButton);
+            /* 部屋情報の削除ボタン */
+      const deleteButton = document.createElement("button");
+
+      deleteButton.type = "button";
+      deleteButton.textContent = "削除";
+      deleteButton.style.marginTop = "10px";
+      deleteButton.style.marginLeft = "8px";
+      deleteButton.style.backgroundColor = "#c62828";
+      deleteButton.style.color = "#ffffff";
+
+      deleteButton.addEventListener("click", async () => {
+        if (
+          deleteButton.disabled ||
+          statusButton.disabled ||
+          document.getElementById("housingEditSave").disabled
+        ) {
+          return;
+        }
+
+        if (!confirm(
+          "この部屋情報と写真を削除しますか？\n削除すると元に戻せません。"
+        )) {
+          return;
+        }
+
+        deleteButton.disabled = true;
+        editButton.disabled = true;
+        statusButton.disabled = true;
+        deleteButton.textContent = "削除中...";
+
+        try {
+          const { data: { user }, error: authError } =
+            await db.auth.getUser();
+
+          if (authError || !user) {
+            throw new Error("ログイン情報を確認できませんでした。");
+          }
+
+          const { data: deletedListing, error } = await db
+            .from("room_listings")
+            .delete()
+            .eq("id", listing.id)
+            .eq("user_id", user.id)
+            .select("id,image_paths")
+            .single();
+
+          if (error) throw error;
+
+          if (!deletedListing) {
+            throw new Error("削除対象が見つかりませんでした。");
+          }
+
+          const editForm = document.getElementById("housingEditForm");
+
+          if (editForm.dataset.listingId === String(listing.id)) {
+            editForm.reset();
+            delete editForm.dataset.listingId;
+            document.getElementById("housingEditSection").hidden = true;
+          }
+
+          let imageDeleteFailed = false;
+
+          for (const path of deletedListing.image_paths || []) {
+            try {
+              await deleteListingImage("housing-images", path);
+            } catch (imageError) {
+              console.error("写真の削除に失敗しました。", path, imageError);
+              imageDeleteFailed = true;
+            }
+          }
+
+          card.remove();
+
+          if (imageDeleteFailed) {
+            alert("投稿は削除されましたが、一部の写真の削除を確認できませんでした。");
+          } else {
+            alert("部屋情報を削除しました。");
+          }
+
+        } catch (error) {
+          console.error(error);
+          alert("部屋情報の削除に失敗しました。");
+
+        } finally {
+          deleteButton.disabled = false;
+          editButton.disabled = false;
+          statusButton.disabled = false;
+          deleteButton.textContent = "削除";
+        }
+
+        await loadHousingListings();
+      });
+
+      card.appendChild(deleteButton);
     }
     container.appendChild(card);
   }
