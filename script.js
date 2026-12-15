@@ -1972,11 +1972,21 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
       imageUpdateAttempted = true;
     }
 
-    const { data, error } = await db
+        let updateQuery = db
       .from("room_listings")
       .update(housingData)
       .eq("id", listingId)
-      .eq("user_id", user.id)
+      .eq("user_id", user.id);
+
+    /* 写真の同時編集による上書きを防止 */
+    if (hasImageChanges) {
+      updateQuery = updateQuery.eq(
+        "image_paths",
+        "{" + originalImagePaths.join(",") + "}"
+      );
+    }
+
+    const { data, error } = await updateQuery
       .select("id")
       .single();
 
