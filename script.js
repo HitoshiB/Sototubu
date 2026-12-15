@@ -1280,23 +1280,69 @@ document.getElementById("housingApplyLocation").addEventListener("click", () => 
   document.getElementById("housingLocationForm").hidden = true;
   document.getElementById("housingChangeLocation").hidden = false;
 });
-/* 部屋探し：写真の枚数・容量制限 */
-document.getElementById("housingImages").addEventListener("change", (event) => {
-  const files = event.target.files;
+/* 部屋探し：写真の枚数・容量制限と圧縮 */
+let compressedHousingImages = [];
+
+document.getElementById("housingImages").addEventListener("change", async (event) => {
+  const input = event.target;
+  const files = Array.from(input.files);
   const maxFileSize = 10 * 1024 * 1024;
+
+  compressedHousingImages = [];
+
+  if (files.length === 0) {
+    return;
+  }
 
   if (files.length > 5) {
     alert("写真は最大5枚まで選択できます。");
-    event.target.value = "";
+    input.value = "";
     return;
   }
 
   for (const file of files) {
     if (file.size > maxFileSize) {
       alert("写真1枚の容量は10MBまでです。");
-      event.target.value = "";
+      input.value = "";
       return;
     }
+  }
+
+  input.disabled = true;
+
+  try {
+    const compressedFiles = [];
+
+    for (const file of files) {
+      const compressed = await compressImage(file);
+      compressedFiles.push(compressed);
+    }
+
+    compressedHousingImages = compressedFiles;
+
+    const originalSize = files.reduce(
+      (total, file) => total + file.size, 0
+    );
+
+    const compressedSize = compressedFiles.reduce(
+      (total, file) => total + file.size, 0
+    );
+
+    alert(
+      "写真の圧縮が完了しました。\n" +
+      "枚数：" + compressedFiles.length + "枚\n" +
+      "圧縮前：" + Math.round(originalSize / 1024) + "KB\n" +
+      "圧縮後：" + Math.round(compressedSize / 1024) + "KB"
+    );
+
+  } catch (error) {
+    console.error(error);
+    compressedHousingImages = [];
+    input.value = "";
+    alert("写真の圧縮に失敗しました。別の写真を選択してください。");
+
+  } finally {
+    input.disabled = false;
   }
 });
 /* 共通画像圧縮機能 */
