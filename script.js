@@ -1369,7 +1369,26 @@ async function loadHousingListings() {
     const title = document.createElement("h3");
     title.textContent = listing.title;
     card.appendChild(title);
-        /* 投稿写真の表示 */
+        /* 募集状態の表示 */
+    const statusLabel = document.createElement("span");
+
+    statusLabel.textContent =
+      listing.status === "open" ? "募集中" : "募集終了";
+
+    statusLabel.style.display = "inline-block";
+    statusLabel.style.padding = "4px 10px";
+    statusLabel.style.borderRadius = "6px";
+    statusLabel.style.fontSize = "13px";
+    statusLabel.style.fontWeight = "bold";
+
+    statusLabel.style.backgroundColor =
+      listing.status === "open" ? "#e8f5e9" : "#eeeeee";
+
+    statusLabel.style.color =
+      listing.status === "open" ? "#2e7d32" : "#666666";
+
+    card.appendChild(statusLabel);  
+       /* 投稿写真の表示 */
     const imageArea = document.createElement("div");
 
     imageArea.style.display = "flex";
