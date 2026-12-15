@@ -1299,13 +1299,20 @@ async function loadHousingListings() {
 
   container.textContent = "読み込み中...";
 
-  let query = db
+    let query = db
     .from("room_listings")
-    .select("id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at,image_paths")
+    .select("id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at,image_paths,status")
     .eq("country", country)
-    .eq("status", "open")
     .order("created_at", { ascending: false })
     .limit(30);
+
+  if (currentUser) {
+    query = query.or(
+      `status.eq.open,user_id.eq.${currentUser.id}`
+    );
+  } else {
+    query = query.eq("status", "open");
+  }
 
   if (city) {
     query = query.ilike("city", city);
