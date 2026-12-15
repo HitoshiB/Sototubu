@@ -445,10 +445,15 @@ if (currentUser) {
   }
 }
 
-    updateAuthButtons();
+        updateAuthButtons();
     updateProfileDisplay();
     await loadPosts();
     await loadJobListings();
+
+    if (window.location.hash === "#housing") {
+      await loadHousingListings();
+    }
+
   } catch (error) {
     console.error(error);
     postsArea.textContent =
