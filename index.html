@@ -388,6 +388,65 @@
 
   </form>
 </div>
+<div class="post" id="housingEditSection" hidden>
+  <h2>部屋情報を編集する</h2>
+
+  <form id="housingEditForm">
+
+    <label for="housingEditTitle">タイトル（必須）</label>
+    <input type="text" id="housingEditTitle" required>
+
+    <label for="housingEditCountry">国名（必須）</label>
+    <select id="housingEditCountry" required>
+      <option value="">選択してください</option>
+      <option value="🇯🇵 日本">🇯🇵 日本</option>
+      <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
+      <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
+      <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
+      <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
+      <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
+      <option value="🇫🇷 フランス">🇫🇷 フランス</option>
+      <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
+    </select>
+
+    <label for="housingEditCity">都市名（必須）</label>
+    <input type="text" id="housingEditCity" maxlength="100" required>
+
+    <label for="housingEditArea">エリア・最寄り駅（任意）</label>
+    <input type="text" id="housingEditArea">
+
+    <label for="housingEditListingType">募集区分（必須）</label>
+    <select id="housingEditListingType" required>
+      <option value="">選択してください</option>
+      <option value="offer">貸します</option>
+      <option value="wanted">探しています</option>
+    </select>
+
+    <label for="housingEditRoomType">部屋の種類（任意）</label>
+    <input type="text" id="housingEditRoomType">
+
+    <label for="housingEditRent">家賃（必須）</label>
+    <input type="text" id="housingEditRent" required>
+
+    <label for="housingEditAvailableFrom">入居可能日（任意）</label>
+    <input type="date" id="housingEditAvailableFrom">
+
+    <label for="housingEditDescription">詳細情報（必須）</label>
+    <textarea id="housingEditDescription" rows="6" required></textarea>
+
+    <label for="housingEditContactMethod">連絡方法（必須）</label>
+    <input type="text" id="housingEditContactMethod" required>
+
+    <button type="submit" id="housingEditSave">
+      変更を保存する
+    </button>
+
+    <button type="button" id="housingEditCancel">
+      キャンセル
+    </button>
+
+  </form>
+</div>
 <div class="post">
   <h2>部屋情報一覧</h2>
   <div id="housingListings"></div>
