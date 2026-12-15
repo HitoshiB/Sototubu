@@ -30,7 +30,20 @@ document.getElementById("jobsLocation").textContent =
   document.getElementById("jobsLocationForm").hidden = !!jobsCountry.value;
   document.getElementById("jobsChangeLocation").hidden = !jobsCountry.value;
   updateJobsGuide(jobsCountry.value);
-  
+    // 部屋探し画面に登録国・都市を反映
+  const housingCountry = document.getElementById("housingCountry");
+  const housingCity = document.getElementById("housingCity");
+
+  housingCountry.value = completed ? profile.country || "" : "";
+  housingCity.value = housingCountry.value ? profile.city || "" : "";
+
+  document.getElementById("housingLocation").textContent =
+    housingCountry.value
+      ? [housingCountry.value, housingCity.value].filter(Boolean).join("・")
+      : "国・都市を選択してください";
+
+  document.getElementById("housingLocationForm").hidden = !!housingCountry.value;
+  document.getElementById("housingChangeLocation").hidden = !housingCountry.value;
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
