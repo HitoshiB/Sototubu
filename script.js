@@ -1938,9 +1938,12 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
   const hasImageChanges =
     removedImagePaths.length > 0 ||
     newImageFiles.length > 0;
-  saveButton.disabled = true;
+    saveButton.disabled = true;
   cancelButton.disabled = true;
   saveButton.textContent = "保存中...";
+
+  const uploadedImagePaths = [];
+  let imageUpdateAttempted = false;
 
   try {
     const { data: { user }, error: authError } =
@@ -1948,6 +1951,25 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
 
     if (authError || !user) {
       throw new Error("ログイン情報を確認できませんでした。");
+    }
+
+    /* 新しい写真のアップロード */
+    if (hasImageChanges) {
+      for (const file of newImageFiles) {
+        const filePath = await uploadListingImage(
+          "housing-images",
+          file
+        );
+
+        uploadedImagePaths.push(filePath);
+      }
+
+      housingData.image_paths = [
+        ...keptImagePaths,
+        ...uploadedImagePaths
+      ];
+
+      imageUpdateAttempted = true;
     }
 
     const { data, error } = await db
