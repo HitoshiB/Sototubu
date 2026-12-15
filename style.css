@@ -49,7 +49,16 @@ textarea, input, select {
   font: inherit;
   background: white;
 }
-
+/* 部屋探しの日付入力欄の幅を調整 */
+#housingAvailableFrom {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  appearance: none;
+}
 textarea { resize: vertical; }
 
 label {
