@@ -1992,8 +1992,23 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
 
     if (error) throw error;
 
-    if (!data) {
+        if (!data) {
       throw new Error("編集対象が見つかりませんでした。");
+    }
+
+    /* 保存成功後に不要な写真を削除 */
+    let oldImageCleanupFailed = false;
+
+    for (const path of removedImagePaths) {
+      try {
+        await deleteListingImage(
+          "housing-images",
+          path
+        );
+      } catch (cleanupError) {
+        console.error(cleanupError);
+        oldImageCleanupFailed = true;
+      }
     }
 
     if (editForm.dataset.listingId === listingId) {
@@ -2002,7 +2017,14 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
       editSection.hidden = true;
     }
 
-    alert("部屋情報を更新しました。");
+    if (oldImageCleanupFailed) {
+      alert(
+        "部屋情報を更新しました。" +
+        "ただし、一部の不要な写真を削除できませんでした。"
+      );
+    } else {
+      alert("部屋情報を更新しました。");
+    }
 
     loadHousingListings();
 
