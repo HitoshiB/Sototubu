@@ -1912,7 +1912,32 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
     alert("必須項目をすべて入力してください。");
     return;
   }
+    /* 写真編集内容の確認 */
+  const originalImagePaths = JSON.parse(
+    editForm.dataset.originalImagePaths || "[]"
+  );
 
+  const keptImagePaths = JSON.parse(
+    editForm.dataset.keptImagePaths || "[]"
+  );
+
+  const newImageFiles = [...compressedHousingEditImages];
+
+  const totalImageCount =
+    keptImagePaths.length + newImageFiles.length;
+
+  if (totalImageCount < 1 || totalImageCount > 5) {
+    alert("写真は合計1〜5枚まで登録してください。");
+    return;
+  }
+
+  const removedImagePaths = originalImagePaths.filter(
+    path => !keptImagePaths.includes(path)
+  );
+
+  const hasImageChanges =
+    removedImagePaths.length > 0 ||
+    newImageFiles.length > 0;
   saveButton.disabled = true;
   cancelButton.disabled = true;
   saveButton.textContent = "保存中...";
