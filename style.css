@@ -640,3 +640,43 @@ button {
   padding: 10px 12px;
   font-size: 13px;
 }
+/* 部屋探しの管理ボタン */
+#housingListings .jobEditButton,
+#housingListings .jobCloseButton,
+#housingListings .jobDeleteButton {
+  width: 116px;
+  min-height: 36px;
+  margin: 12px 6px 0 0;
+  padding: 8px 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: 6px;
+  box-sizing: border-box;
+  vertical-align: middle;
+  cursor: pointer;
+}
+
+#housingListings .jobEditButton {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+#housingListings .jobCloseButton {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #fde68a;
+}
+
+#housingListings .jobDeleteButton {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+#housingListings .jobEditButton:disabled,
+#housingListings .jobCloseButton:disabled,
+#housingListings .jobDeleteButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
