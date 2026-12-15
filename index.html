@@ -436,7 +436,26 @@
 
     <label for="housingEditContactMethod">連絡方法（必須）</label>
     <input type="text" id="housingEditContactMethod" required>
+        <!-- 部屋情報の写真編集 -->
+    <div id="housingEditPhotoArea" hidden>
+      <h3>写真の編集</h3>
 
+      <p>登録済みの写真</p>
+      <div id="housingEditExistingImages"></div>
+
+      <label for="housingEditNewImages">
+        新しい写真を追加
+      </label>
+
+      <input type="file" id="housingEditNewImages"
+        accept="image/*" multiple>
+
+      <div id="housingEditNewPreview"></div>
+
+      <p id="housingEditImageCount" aria-live="polite"></p>
+
+      <p>写真は合計1〜5枚まで登録できます。</p>
+    </div>
     <button type="submit" id="housingEditSave">
       変更を保存する
     </button>
