@@ -1455,6 +1455,33 @@ async function uploadListingImage(bucketName, file) {
 
   return filePath;
 }
+/* 共通画像削除機能 */
+async function deleteListingImage(bucketName, filePath) {
+  if (!["housing-images", "marketplace-images"].includes(bucketName)) {
+    throw new Error("無効な画像保存先です。");
+  }
+
+  const { data, error: authError } = await db.auth.getUser();
+
+  if (authError || !data?.user) {
+    throw new Error("ログインが必要です。");
+  }
+
+  if (
+    typeof filePath !== "string" ||
+    !filePath.startsWith(data.user.id + "/")
+  ) {
+    throw new Error("この画像を削除する権限がありません。");
+  }
+
+  const { error } = await db.storage
+    .from(bucketName)
+    .remove([filePath]);
+
+  if (error) {
+    throw error;
+  }
+}
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
  "🇬🇧 イギリス": {
