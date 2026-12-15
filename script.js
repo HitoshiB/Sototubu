@@ -1423,6 +1423,38 @@ async function compressImage(file) {
     URL.revokeObjectURL(imageUrl);
   }
 }
+/* 共通画像アップロード機能 */
+async function uploadListingImage(bucketName, file) {
+  if (!["housing-images", "marketplace-images"].includes(bucketName)) {
+    throw new Error("無効な画像保存先です。");
+  }
+
+  const { data, error: authError } = await db.auth.getUser();
+
+  if (authError || !data?.user) {
+    throw new Error("ログインが必要です。");
+  }
+
+  if (file.type !== "image/jpeg" || file.size > 200 * 1024) {
+    throw new Error("画像の形式または容量が不正です。");
+  }
+
+  const filePath =
+    data.user.id + "/" + crypto.randomUUID() + ".jpg";
+
+  const { error } = await db.storage
+    .from(bucketName)
+    .upload(filePath, file, {
+      contentType: "image/jpeg",
+      upsert: false
+    });
+
+  if (error) {
+    throw error;
+  }
+
+  return filePath;
+}
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
  "🇬🇧 イギリス": {
