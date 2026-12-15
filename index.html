@@ -327,7 +327,67 @@
 
     </div>
   </div>
+<div class="post" id="housingPostSection">
+  <h3>部屋情報を投稿する</h3>
 
+  <form id="housingPostForm">
+
+    <label for="housingTitle">タイトル（必須）</label>
+    <input type="text" id="housingTitle" required>
+
+    <label for="housingPostCountry">国名（必須）</label>
+    <select id="housingPostCountry" required>
+      <option value="">選択してください</option>
+      <option value="🇯🇵 日本">🇯🇵 日本</option>
+      <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
+      <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
+      <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
+      <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
+      <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
+      <option value="🇫🇷 フランス">🇫🇷 フランス</option>
+      <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
+    </select>
+
+    <label for="housingPostCity">都市名（必須）</label>
+    <input type="text" id="housingPostCity" maxlength="100" required>
+
+    <label for="housingArea">エリア・最寄り駅（任意）</label>
+    <input type="text" id="housingArea">
+
+    <label for="housingListingType">募集区分（必須）</label>
+    <select id="housingListingType" required>
+      <option value="">選択してください</option>
+      <option value="貸します">貸します</option>
+      <option value="探しています">探しています</option>
+    </select>
+
+    <label for="housingRoomType">部屋の種類（任意）</label>
+    <input type="text" id="housingRoomType"
+      placeholder="例：シングルルーム">
+
+    <label for="housingRent">家賃（必須）</label>
+    <input type="text" id="housingRent"
+      placeholder="例：£600／月" required>
+
+    <label for="housingAvailableFrom">入居可能日（任意）</label>
+    <input type="date" id="housingAvailableFrom">
+
+    <label for="housingDescription">詳細情報（必須）</label>
+    <textarea id="housingDescription" rows="6" required></textarea>
+
+    <label for="housingContactMethod">連絡方法（必須）</label>
+    <input type="text" id="housingContactMethod" required>
+
+    <label for="housingImages">写真（必須・最大5枚）</label>
+    <input type="file" id="housingImages"
+      accept="image/*" multiple required>
+
+    <button id="housingSubmitButton" type="submit" disabled>
+      投稿する
+    </button>
+
+  </form>
+</div>
 </section>  
 </main>
  <section id="roomSection" hidden>
