@@ -1280,6 +1280,15 @@ document.getElementById("housingApplyLocation").addEventListener("click", () => 
   document.getElementById("housingLocationForm").hidden = true;
   document.getElementById("housingChangeLocation").hidden = false;
 });
+/* 部屋探し：写真を最大5枚までに制限 */
+document.getElementById("housingImages").addEventListener("change", (event) => {
+  const files = event.target.files;
+
+  if (files.length > 5) {
+    alert("写真は最大5枚まで選択できます。");
+    event.target.value = "";
+  }
+});
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
  "🇬🇧 イギリス": {
