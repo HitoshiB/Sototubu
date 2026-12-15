@@ -1299,6 +1299,84 @@ document.getElementById("housingImages").addEventListener("change", (event) => {
     }
   }
 });
+/* 共通画像圧縮機能 */
+async function compressImage(file) {
+  const targetSize = 100 * 1024;
+  const maxSize = 200 * 1024;
+  const maxDimension = 1200;
+
+  const image = new Image();
+  const imageUrl = URL.createObjectURL(file);
+
+  try {
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = reject;
+      image.src = imageUrl;
+    });
+
+    const scale = Math.min(
+      1,
+      maxDimension / Math.max(image.width, image.height)
+    );
+
+    const canvas = document.createElement("canvas");
+
+    canvas.width = Math.max(1, Math.round(image.width * scale));
+    canvas.height = Math.max(1, Math.round(image.height * scale));
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      throw new Error("画像処理を開始できませんでした。");
+    }
+
+    let quality = 0.8;
+
+    for (let attempt = 0; attempt < 20; attempt++) {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      const blob = await new Promise((resolve) => {
+        canvas.toBlob(resolve, "image/jpeg", quality);
+      });
+
+      if (!blob) {
+        throw new Error("画像の圧縮に失敗しました。");
+      }
+
+      if (blob.size <= targetSize ||
+          (attempt === 19 && blob.size <= maxSize)) {
+        return new File(
+          [blob],
+          "compressed.jpg",
+          { type: "image/jpeg" }
+        );
+      }
+
+      if (quality > 0.4) {
+        quality = Math.max(0.4, quality - 0.1);
+      } else {
+        canvas.width = Math.max(1, Math.round(canvas.width * 0.8));
+        canvas.height = Math.max(1, Math.round(canvas.height * 0.8));
+        quality = 0.7;
+      }
+    }
+
+    throw new Error("画像を容量上限まで圧縮できませんでした。");
+
+  } finally {
+    URL.revokeObjectURL(imageUrl);
+  }
+}
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
  "🇬🇧 イギリス": {
