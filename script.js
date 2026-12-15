@@ -1915,6 +1915,85 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
     saveButton.textContent = "変更を保存する";
   }
 });
+/* 部屋情報の編集：新しい写真の圧縮 */
+let compressedHousingEditImages = [];
+
+document.getElementById("housingEditNewImages")
+  .addEventListener("change", async (event) => {
+
+    const input = event.target;
+    const files = Array.from(input.files);
+
+    const editForm = document.getElementById("housingEditForm");
+    const saveButton = document.getElementById("housingEditSave");
+    const cancelButton = document.getElementById("housingEditCancel");
+    const countLabel = document.getElementById("housingEditImageCount");
+    const preview = document.getElementById("housingEditNewPreview");
+
+    if (saveButton.disabled) return;
+
+    const keptPaths = JSON.parse(
+      editForm.dataset.keptImagePaths || "[]"
+    );
+
+    compressedHousingEditImages = [];
+    preview.replaceChildren();
+
+    countLabel.textContent =
+      `現在の写真：${keptPaths.length} / 5枚`;
+
+    if (files.length === 0) return;
+
+    if (keptPaths.length + files.length > 5) {
+      alert("登録済みの写真と合わせて最大5枚までです。");
+      input.value = "";
+      return;
+    }
+
+    for (const file of files) {
+      if (file.size > 10 * 1024 * 1024) {
+        alert("写真1枚の容量は10MBまでです。");
+        input.value = "";
+        return;
+      }
+    }
+
+    input.disabled = true;
+    saveButton.disabled = true;
+    cancelButton.disabled = true;
+
+    try {
+      const compressedFiles = [];
+
+      for (const file of files) {
+        const compressed = await compressImage(file);
+        compressedFiles.push(compressed);
+      }
+
+      compressedHousingEditImages = compressedFiles;
+
+      countLabel.textContent =
+        `現在の写真：${keptPaths.length + compressedFiles.length} / 5枚`;
+
+      alert("新しい写真の圧縮が完了しました。");
+
+    } catch (error) {
+      console.error(error);
+
+      compressedHousingEditImages = [];
+      input.value = "";
+
+      countLabel.textContent =
+        `現在の写真：${keptPaths.length} / 5枚`;
+
+      alert("写真の圧縮に失敗しました。");
+
+    } finally {
+      input.disabled = false;
+      saveButton.disabled = false;
+      cancelButton.disabled = false;
+    }
+  });
 /* 部屋探し：写真の枚数・容量制限と圧縮 */
 let compressedHousingImages = [];
 
