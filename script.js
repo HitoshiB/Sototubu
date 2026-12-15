@@ -1360,7 +1360,14 @@ housingPostForm.addEventListener("submit", async (event) => {
     isHousingSubmitting = true;
     housingSubmitButton.disabled = true;
     const imagePaths = [];
+    let housingImagesLocked = false;
   try {
+  if (document.getElementById("housingImages").disabled) {
+  alert("写真の圧縮が完了するまでお待ちください。");
+  return;
+}
+    document.getElementById("housingImages").disabled = true;
+    housingImagesLocked = true;
   const { data, error: authError } = await db.auth.getUser();
 
   if (authError || !data?.user) {
@@ -1404,10 +1411,7 @@ housingPostForm.addEventListener("submit", async (event) => {
     alert("必須項目をすべて入力してください。");
     return;
   }
-   if (document.getElementById("housingImages").disabled) {
-  alert("写真の圧縮が完了するまでお待ちください。");
-  return;
-}
+   
     for (const file of [...compressedHousingImages]) {
       const filePath = await uploadListingImage(
         "housing-images",
@@ -1442,6 +1446,9 @@ compressedHousingImages = [];
     alert("投稿処理に失敗しました。");
   } finally {
     isHousingSubmitting = false;
+    if (housingImagesLocked) {
+  document.getElementById("housingImages").disabled = false;
+}
     housingSubmitButton.disabled =
   compressedHousingImages.length === 0 ||
   document.getElementById("housingImages").disabled;
