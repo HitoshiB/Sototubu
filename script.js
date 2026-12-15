@@ -1280,13 +1280,23 @@ document.getElementById("housingApplyLocation").addEventListener("click", () => 
   document.getElementById("housingLocationForm").hidden = true;
   document.getElementById("housingChangeLocation").hidden = false;
 });
-/* 部屋探し：写真を最大5枚までに制限 */
+/* 部屋探し：写真の枚数・容量制限 */
 document.getElementById("housingImages").addEventListener("change", (event) => {
   const files = event.target.files;
+  const maxFileSize = 10 * 1024 * 1024;
 
   if (files.length > 5) {
     alert("写真は最大5枚まで選択できます。");
     event.target.value = "";
+    return;
+  }
+
+  for (const file of files) {
+    if (file.size > maxFileSize) {
+      alert("写真1枚の容量は10MBまでです。");
+      event.target.value = "";
+      return;
+    }
   }
 });
 /* 国別の仕事探しガイド */
