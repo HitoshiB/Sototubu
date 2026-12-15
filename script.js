@@ -1487,6 +1487,10 @@ async function loadHousingListings() {
       editButton.textContent = "編集";
       editButton.style.marginTop = "10px";
             editButton.addEventListener("click", () => {
+                if (document.getElementById("housingEditSave").disabled) {
+          alert("保存処理が完了するまでお待ちください。");
+          return;
+        }
         const editSection = document.getElementById("housingEditSection");
         const editForm = document.getElementById("housingEditForm");
 
