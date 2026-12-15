@@ -1998,7 +1998,50 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
 
   } catch (error) {
     console.error(error);
-    alert("部屋情報の更新に失敗しました。");
+
+    let imageCleanupFailed = false;
+
+    /* データベース更新前の失敗時のみ新規写真を削除 */
+    if (!imageUpdateAttempted) {
+      for (const path of uploadedImagePaths) {
+        try {
+          await deleteListingImage(
+            "housing-images",
+            path
+          );
+        } catch (cleanupError) {
+          console.error(cleanupError);
+          imageCleanupFailed = true;
+        }
+      }
+    }
+
+    if (imageUpdateAttempted) {
+      alert(
+        "保存結果を確認できませんでした。" +
+        "ページを再読み込みして投稿内容を確認してください。"
+      );
+
+      editForm.reset();
+      compressedHousingEditImages = [];
+
+      delete editForm.dataset.listingId;
+      delete editForm.dataset.originalImagePaths;
+      delete editForm.dataset.keptImagePaths;
+
+      editSection.hidden = true;
+
+      loadHousingListings();
+
+    } else if (imageCleanupFailed) {
+      alert(
+        "部屋情報の更新に失敗しました。" +
+        "一部の新規写真を削除できませんでした。"
+      );
+
+    } else {
+      alert("部屋情報の更新に失敗しました。");
+    }
 
   } finally {
     saveButton.disabled = false;
