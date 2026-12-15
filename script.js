@@ -1562,23 +1562,79 @@ async function loadHousingListings() {
         existingImages.style.flexWrap = "wrap";
         existingImages.style.gap = "8px";
 
-        const imagePaths = listing.image_paths || [];
+                const imagePaths = [...(listing.image_paths || [])];
+
+        editForm.dataset.originalImagePaths =
+          JSON.stringify(imagePaths);
+
+        editForm.dataset.keptImagePaths =
+          JSON.stringify(imagePaths);
 
         for (const path of imagePaths) {
           const signedUrl = signedImageUrls.get(path);
 
-          if (!signedUrl) continue;
+          const imageItem = document.createElement("div");
 
-          const img = document.createElement("img");
+          imageItem.style.display = "flex";
+          imageItem.style.flexDirection = "column";
+          imageItem.style.gap = "4px";
+          imageItem.style.width = "120px";
 
-          img.src = signedUrl;
-          img.alt = "登録済みの部屋写真";
-          img.style.width = "120px";
-          img.style.height = "90px";
-          img.style.objectFit = "cover";
-          img.style.borderRadius = "8px";
+          if (signedUrl) {
+            const img = document.createElement("img");
 
-          existingImages.appendChild(img);
+            img.src = signedUrl;
+            img.alt = "登録済みの部屋写真";
+            img.style.width = "120px";
+            img.style.height = "90px";
+            img.style.objectFit = "cover";
+            img.style.borderRadius = "8px";
+
+            imageItem.appendChild(img);
+          } else {
+            const message = document.createElement("p");
+            message.textContent = "写真を表示できません";
+            imageItem.appendChild(message);
+          }
+
+          const removeButton = document.createElement("button");
+
+          removeButton.type = "button";
+          removeButton.className = "jobDeleteButton";
+          removeButton.textContent = "削除";
+          removeButton.style.width = "100%";
+          removeButton.style.backgroundColor = "#fee2e2";
+          removeButton.style.color = "#b91c1c";
+          removeButton.style.border = "1px solid #fecaca";
+
+          removeButton.addEventListener("click", () => {
+            if (
+              document.getElementById("housingEditSave").disabled
+            ) {
+              return;
+            }
+
+            const keptPaths = JSON.parse(
+              editForm.dataset.keptImagePaths || "[]"
+            );
+
+            const updatedPaths = keptPaths.filter(
+              savedPath => savedPath !== path
+            );
+
+            editForm.dataset.keptImagePaths =
+              JSON.stringify(updatedPaths);
+
+            imageItem.remove();
+
+            document.getElementById(
+              "housingEditImageCount"
+            ).textContent =
+              `現在の写真：${updatedPaths.length} / 5枚`;
+          });
+
+          imageItem.appendChild(removeButton);
+          existingImages.appendChild(imageItem);
         }
 
         document.getElementById(
