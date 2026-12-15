@@ -1240,6 +1240,33 @@ document.getElementById("jobsApplyLocation").addEventListener("click", () => {
   updateJobsGuide(country);
    loadJobListings();
  });
+/* 部屋探し：国を変更した際に都市名をリセット */
+document.getElementById("housingCountry").addEventListener("change", () => {
+  document.getElementById("housingCity").value = "";
+});
+
+/* 部屋探しの対象国・都市の入力欄を開く */
+document.getElementById("housingChangeLocation").addEventListener("click", () => {
+  document.getElementById("housingLocationForm").hidden = false;
+  document.getElementById("housingChangeLocation").hidden = true;
+});
+
+/* 部屋探しの対象国・都市を変更 */
+document.getElementById("housingApplyLocation").addEventListener("click", () => {
+  const country = document.getElementById("housingCountry").value;
+  const city = document.getElementById("housingCity").value.trim();
+
+  if (!country) {
+    alert("国を選択してください。");
+    return;
+  }
+
+  document.getElementById("housingLocation").textContent =
+    [country, city].filter(Boolean).join("・");
+
+  document.getElementById("housingLocationForm").hidden = true;
+  document.getElementById("housingChangeLocation").hidden = false;
+});
 /* 国別の仕事探しガイド */
 const jobsGuideData = {
  "🇬🇧 イギリス": {
