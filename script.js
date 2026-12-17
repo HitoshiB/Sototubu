@@ -1511,7 +1511,61 @@ async function loadHousingListings() {
       line.textContent = label + "：" + value;
       card.appendChild(line);
     }
-　　　　    /* 自分の投稿に編集ボタンを表示 */
+　　　　       /* 部屋情報の折り畳み表示 */
+    const isOffer = listing.listing_type === "offer";
+
+    const extraImages = Array.from(
+      imageArea.children
+    ).slice(1);
+
+    const extraDetails = isOffer
+      ? Array.from(card.querySelectorAll("p")).filter(
+          line => !line.textContent.startsWith("家賃：")
+        )
+      : [];
+
+    const collapsibleItems = [
+      ...extraImages,
+      ...extraDetails
+    ];
+
+    if (collapsibleItems.length > 0) {
+      const detailButton = document.createElement("button");
+
+      detailButton.type = "button";
+      detailButton.textContent = "詳細を見る ▼";
+      detailButton.style.width = "100%";
+      detailButton.style.backgroundColor = "#f3f4f6";
+      detailButton.style.color = "#374151";
+      detailButton.style.marginTop = "8px";
+      detailButton.setAttribute("aria-expanded", "false");
+
+      let expanded = false;
+
+      for (const item of collapsibleItems) {
+        item.style.display = "none";
+      }
+
+      detailButton.addEventListener("click", () => {
+        expanded = !expanded;
+
+        for (const item of collapsibleItems) {
+          item.style.display = expanded ? "" : "none";
+        }
+
+        detailButton.textContent = expanded
+          ? "詳細を閉じる ▲"
+          : "詳細を見る ▼";
+
+        detailButton.setAttribute(
+          "aria-expanded",
+          String(expanded)
+        );
+      });
+
+      card.appendChild(detailButton);
+    }
+         /* 自分の投稿に編集ボタンを表示 */
     if (currentUser && listing.user_id === currentUser.id) {
       const editButton = document.createElement("button");
       editButton.type = "button";
