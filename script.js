@@ -70,6 +70,20 @@ const loginButton = document.getElementById("loginButton");
 const logoutButton = document.getElementById("logoutButton");
 function updateAuthButtons() {
   const loggedIn = !!currentUser;
+    /* 部屋情報投稿ボタンの表示制御 */
+  const housingPanel =
+    document.getElementById("housingPostSection");
+
+  const housingButton =
+    document.getElementById("housingListingToggleButton");
+
+  housingButton.hidden = !loggedIn;
+
+  if (!loggedIn) {
+    housingPanel.hidden = true;
+    housingButton.textContent = "＋ 部屋情報を投稿する";
+    housingButton.setAttribute("aria-expanded", "false");
+  }
   const authTitle = document.getElementById("authTitle");
   authTitle.hidden = loggedIn;
   signUpButton.hidden = loggedIn;
