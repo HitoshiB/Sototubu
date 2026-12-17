@@ -680,3 +680,23 @@ button {
   opacity: 0.5;
   cursor: not-allowed;
 }
+/* 部屋情報一覧の見出しと投稿ボタン */
+#housingListingsPanel .jobListingsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+#housingListingsPanel .jobListingsHeader h2 {
+  margin: 0;
+}
+
+#housingListingToggleButton {
+  width: auto;
+  margin: 0 0 0 auto;
+  padding: 10px 12px;
+  font-size: 13px;
+}
