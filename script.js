@@ -2338,6 +2338,52 @@ document.getElementById("housingImages").addEventListener("change", async (event
 const housingPostForm = document.getElementById("housingPostForm");
 const housingSubmitButton = document.getElementById("housingSubmitButton");
 let isHousingSubmitting = false;
+/* 部屋情報投稿フォームの開閉 */
+const housingPostPanel =
+  document.getElementById("housingPostSection");
+
+const housingToggleButton =
+  document.getElementById("housingListingToggleButton");
+
+housingToggleButton.setAttribute(
+  "aria-controls",
+  "housingPostSection"
+);
+
+housingToggleButton.setAttribute(
+  "aria-expanded",
+  "false"
+);
+
+housingToggleButton.addEventListener("click", () => {
+  if (!db || !currentUser) return;
+
+  if (
+    isHousingSubmitting ||
+    document.getElementById("housingImages").disabled
+  ) {
+    alert("写真の処理が完了するまでお待ちください。");
+    return;
+  }
+
+  housingPostPanel.hidden = !housingPostPanel.hidden;
+
+  housingToggleButton.textContent = housingPostPanel.hidden
+    ? "＋ 部屋情報を投稿する"
+    : "× 閉じる";
+
+  housingToggleButton.setAttribute(
+    "aria-expanded",
+    String(!housingPostPanel.hidden)
+  );
+
+  if (!housingPostPanel.hidden) {
+    housingPostPanel.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
+});
 housingPostForm.addEventListener("submit", async (event) => {
   event.preventDefault();
     if (isHousingSubmitting) {
