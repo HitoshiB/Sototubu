@@ -2479,6 +2479,10 @@ housingPostForm.addEventListener("submit", async (event) => {
       imagePaths.length = 0;
   housingPostForm.reset();
 compressedHousingImages = [];
+    /* 投稿成功後にフォームを閉じる */
+  housingPostPanel.hidden = true;
+  housingToggleButton.textContent = "＋ 部屋情報を投稿する";
+  housingToggleButton.setAttribute("aria-expanded", "false");
   alert("部屋探しの投稿が完了しました。");
 
   loadHousingListings();
