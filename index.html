@@ -485,7 +485,47 @@
   </button>
 
   <h1>売買</h1>
+    <div class="post">
+    <h3>対象国・都市</h3>
 
+    <p id="marketLocation">
+      国・都市を選択してください
+    </p>
+
+    <button id="marketChangeLocation" type="button" hidden>
+      表示先を変更
+    </button>
+
+    <div id="marketLocationForm">
+
+      <label for="marketCountry">国名</label>
+      <select id="marketCountry">
+        <option value="">選択してください</option>
+        <option value="🇯🇵 日本">🇯🇵 日本</option>
+        <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
+        <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
+        <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
+        <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
+        <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
+        <option value="🇫🇷 フランス">🇫🇷 フランス</option>
+        <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
+      </select>
+
+      <label for="marketCity">都市名（任意）</label>
+      <input type="text" id="marketCity"
+        maxlength="100"
+        placeholder="例：ロンドン">
+
+      <p style="font-size: 13px; color: #666; line-height: 1.6;">
+        ※都市名を空欄にすると、選択した国のすべての商品情報が表示されます。
+      </p>
+
+      <button id="marketApplyLocation" type="button">
+        表示する
+      </button>
+
+    </div>
+  </div>
   <div class="post" id="marketListingsPanel">
 
     <div class="jobListingsHeader">
