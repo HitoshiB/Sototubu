@@ -1330,6 +1330,33 @@ document.getElementById("housingChangeLocation").hidden = false;
 
 loadHousingListings();
 });
+/* 売買：国を変更した際に都市名をリセット */
+document.getElementById("marketCountry").addEventListener("change", () => {
+  document.getElementById("marketCity").value = "";
+});
+
+/* 売買の対象国・都市の入力欄を開く */
+document.getElementById("marketChangeLocation").addEventListener("click", () => {
+  document.getElementById("marketLocationForm").hidden = false;
+  document.getElementById("marketChangeLocation").hidden = true;
+});
+
+/* 売買の対象国・都市を変更 */
+document.getElementById("marketApplyLocation").addEventListener("click", () => {
+  const country = document.getElementById("marketCountry").value;
+  const city = document.getElementById("marketCity").value.trim();
+
+  if (!country) {
+    alert("国を選択してください。");
+    return;
+  }
+
+  document.getElementById("marketLocation").textContent =
+    [country, city].filter(Boolean).join("・");
+
+  document.getElementById("marketLocationForm").hidden = true;
+  document.getElementById("marketChangeLocation").hidden = false;
+});
 /* 部屋情報の一覧取得・表示 */
 async function loadHousingListings() {
   const container = document.getElementById("housingListings");
