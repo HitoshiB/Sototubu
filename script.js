@@ -1208,18 +1208,45 @@ loadHousingListings();
 
 window.scrollTo(0, 0);
 }
+/* 売買ページの表示 */
+function showMarketPage() {
+  document.getElementById("homeMenu").hidden = true;
+  document.getElementById("profileSection").hidden = true;
+  document.getElementById("worldHeader").hidden = true;
+  document.getElementById("worldPostSection").hidden = true;
+  document.getElementById("posts").hidden = true;
+  document.getElementById("jobsSection").hidden = true;
+  document.getElementById("housingSection").hidden = true;
+  document.getElementById("marketSection").hidden = false;
+
+  window.scrollTo(0, 0);
+}
+
 /* URLに応じて画面を表示する */
 function showCurrentPage() {
+  document.getElementById("marketSection").hidden = true;
+
   if (window.location.hash === "#world") {
     showWorldPage();
   } else if (window.location.hash === "#jobs") {
     showJobsPage();
   } else if (window.location.hash === "#housing") {
     showHousingPage();
+  } else if (window.location.hash === "#market") {
+    showMarketPage();
   } else {
     showHomePage();
   }
 }
+
+/* 売買ページの画面切り替えボタン */
+document.getElementById("marketMenu").addEventListener("click", () => {
+  window.location.hash = "market";
+});
+
+document.getElementById("marketBackToHome").addEventListener("click", () => {
+  window.location.hash = "home";
+});
 
 document.getElementById("worldMenu").addEventListener("click", () => {
   window.location.hash = "world";
