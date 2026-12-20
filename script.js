@@ -1709,6 +1709,106 @@ async function loadMarketListings() {
     }
   }
 }
+/* 売買：商品編集のキャンセル */
+document.getElementById("marketEditCancel").addEventListener("click", () => {
+  const editForm = document.getElementById("marketEditForm");
+
+  if (document.getElementById("marketEditSave").disabled) return;
+
+  editForm.reset();
+  delete editForm.dataset.listingId;
+
+  document.getElementById("marketEditSection").hidden = true;
+});
+
+/* 売買：商品編集の保存 */
+document.getElementById("marketEditForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const editForm = event.currentTarget;
+  const saveButton = document.getElementById("marketEditSave");
+  const cancelButton = document.getElementById("marketEditCancel");
+
+  if (saveButton.disabled) return;
+
+  const listingId = editForm.dataset.listingId;
+
+  if (!currentUser || !listingId) {
+    alert("編集対象を確認できませんでした。");
+    return;
+  }
+
+  const expectedUserId = currentUser.id;
+
+  const marketData = {
+    title: document.getElementById("marketEditTitle").value.trim(),
+    country: document.getElementById("marketEditCountry").value,
+    city: document.getElementById("marketEditCity").value.trim(),
+    price: document.getElementById("marketEditPrice").value.trim(),
+    description: document.getElementById("marketEditDescription").value.trim()
+  };
+
+  if (!marketData.title ||
+      !marketData.country ||
+      !marketData.city ||
+      !marketData.price ||
+      !marketData.description) {
+    alert("必須項目をすべて入力してください。");
+    return;
+  }
+
+  saveButton.disabled = true;
+  cancelButton.disabled = true;
+  saveButton.textContent = "保存中...";
+
+  const fields = editForm.querySelectorAll("input, select, textarea");
+
+  fields.forEach(field => {
+    field.disabled = true;
+  });
+
+  try {
+    const {
+      data: { user },
+      error: authError
+    } = await db.auth.getUser();
+
+    if (authError || !user || user.id !== expectedUserId) {
+      throw new Error("ログイン情報を確認できませんでした。");
+    }
+
+    const { error } = await db
+      .from("marketplace_listings")
+      .update(marketData)
+      .eq("id", listingId)
+      .eq("user_id", user.id)
+      .select("id")
+      .single();
+
+    if (error) throw error;
+
+    editForm.reset();
+    delete editForm.dataset.listingId;
+
+    document.getElementById("marketEditSection").hidden = true;
+
+    alert("商品情報を更新しました。");
+
+    await loadMarketListings();
+
+  } catch (error) {
+    console.error(error);
+    alert("商品情報の更新結果を確認できませんでした。");
+  } finally {
+    saveButton.disabled = false;
+    cancelButton.disabled = false;
+    saveButton.textContent = "保存する";
+
+    fields.forEach(field => {
+      field.disabled = false;
+    });
+  }
+});
 /* 部屋情報の一覧取得・表示 */
 async function loadHousingListings() {
   const container = document.getElementById("housingListings");
