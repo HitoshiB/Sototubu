@@ -2246,7 +2246,12 @@ messages.appendChild(originalListing);
    /* 売買チャット：既存コメントを読み込む */
   const generation = marketRoomGeneration;
   const expectedUserId = currentUser.id;
-
+    /* 売買チャット：管理者権限の確認 */
+  const marketRoomAdminCheck = checkIsAdmin()
+    .catch(error => {
+      console.error(error);
+      return false;
+    });
   const isCurrentMarketRoom = () =>
     marketRoomGeneration === generation &&
     currentMarketRoomListing?.id === listing.id &&
