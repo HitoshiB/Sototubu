@@ -2698,7 +2698,7 @@ document.getElementById("marketPostForm").addEventListener("submit", async (even
     resetMarketPostForm();
 
     alert("商品を投稿しました。");
-
+　　 loadMarketListings(); 
   } catch (error) {
     console.error(error);
 
