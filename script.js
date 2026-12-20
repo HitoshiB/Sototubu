@@ -1606,10 +1606,93 @@ async function loadMarketComments(listingId, container) {
           }
         });
 
-        replyForm.addEventListener("submit", (event) => {
-          event.preventDefault();
-        });
+                let isSubmittingReply = false;
 
+        function updateReplyForm() {
+          replyCount.textContent =
+            replyInput.value.length + " / 280文字";
+
+          replySubmitButton.disabled =
+            isSubmittingReply ||
+            !currentUser ||
+            !replyInput.value.trim() ||
+            replyInput.value.length > 280;
+        }
+
+        replyInput.addEventListener("input", updateReplyForm);
+
+        replyForm.addEventListener("submit", async (event) => {
+          event.preventDefault();
+
+          if (isSubmittingReply || !currentUser) {
+            return;
+          }
+
+          const content = replyInput.value.trim();
+
+          if (!content || replyInput.value.length > 280) {
+            alert("返信は1文字以上280文字以内で入力してください。");
+            return;
+          }
+
+          const expectedUserId = currentUser.id;
+
+          isSubmittingReply = true;
+          replyInput.disabled = true;
+          replyButton.disabled = true;
+          replySubmitButton.disabled = true;
+          replySubmitButton.textContent = "投稿中...";
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (authError ||
+                !user ||
+                user.id !== expectedUserId) {
+              throw new Error("ログイン情報を確認できませんでした。");
+            }
+
+            const { error } = await db
+              .from("marketplace_comments")
+              .insert({
+                listing_id: listingId,
+                parent_comment_id: comment.id,
+                content: content
+              });
+
+            if (error) throw error;
+
+            replyInput.value = "";
+
+            await loadMarketComments(
+              listingId,
+              container
+            );
+
+          } catch (error) {
+            console.error(error);
+
+            alert(
+              "返信の投稿結果を確認できませんでした。再投稿する前にコメント一覧を確認してください。"
+            );
+
+            await loadMarketComments(
+              listingId,
+              container
+            );
+
+          } finally {
+            isSubmittingReply = false;
+            replyInput.disabled = false;
+            replyButton.disabled = false;
+            replySubmitButton.textContent = "返信を投稿する";
+
+            updateReplyForm();
+          }
+        });
         replyForm.appendChild(replyInput);
         replyForm.appendChild(replyCount);
         replyForm.appendChild(replySubmitButton);
