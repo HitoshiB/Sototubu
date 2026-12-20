@@ -1545,7 +1545,11 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
       commentCard.appendChild(date);
       commentCard.appendChild(content);
 　　　　      /* 売買：返信入力フォーム */
-      if (currentUser && comment.parent_comment_id === null) {
+            if (
+        currentUser &&
+        listingStatus === "available" &&
+        comment.parent_comment_id === null
+      ) {
 
         const replyButton = document.createElement("button");
         replyButton.type = "button";
