@@ -1403,9 +1403,18 @@ document.getElementById("marketListingToggleButton").addEventListener("click", (
   section.scrollIntoView({ behavior: "smooth" });
 });
 
-/* 売買：表示先変更時に投稿フォームを閉じる */
+/* 売買：表示先変更時に投稿データを初期化 */
 document.getElementById("marketChangeLocation").addEventListener("click", () => {
-  document.getElementById("marketPostSection").hidden = true;
+  if (isMarketImageCompressing) {
+    document.getElementById("marketLocationForm").hidden = true;
+    document.getElementById("marketChangeLocation").hidden = false;
+
+    alert("写真の圧縮が終わるまでお待ちください。");
+    return;
+  }
+
+  resetMarketPostForm();
+
   document.getElementById("marketListingToggleButton").hidden = true;
 });
 /* 部屋情報の一覧取得・表示 */
