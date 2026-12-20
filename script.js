@@ -2153,6 +2153,59 @@ if (currentUser && currentUser.id !== comment.user_id) {
       "コメントの取得に失敗しました。";
   }
 }
+/* 売買：商品チャットルームの画面切り替え */
+let currentMarketRoomListing = null;
+let marketRoomGeneration = 0;
+
+function openMarketRoom(listing) {
+  if (!currentUser || !listing || !listing.id) {
+    return;
+  }
+
+  marketRoomGeneration++;
+  currentMarketRoomListing = listing;
+
+  const room = document.getElementById("marketRoomSection");
+  const messages = document.getElementById("marketRoomMessages");
+  const input = document.getElementById("marketRoomMessageInput");
+  const sendButton = document.getElementById("sendMarketRoomMessage");
+
+  messages.replaceChildren();
+  input.value = "";
+  input.disabled = true;
+  sendButton.disabled = true;
+
+  document.getElementById("marketRoomOriginalListing").textContent =
+    listing.title;
+
+  document.querySelector(".mainLayout").hidden = true;
+
+  room.hidden = false;
+}
+
+function closeMarketRoom() {
+  marketRoomGeneration++;
+  currentMarketRoomListing = null;
+
+  document.getElementById("marketRoomSection").hidden = true;
+
+  document.getElementById("marketRoomMessages").replaceChildren();
+
+  document.getElementById("marketRoomMessageInput").value = "";
+
+  document.getElementById("sendMarketRoomMessage").disabled = true;
+
+  document.querySelector(".mainLayout").hidden = false;
+}
+
+document.getElementById("backToMarketListings")
+  .addEventListener("click", closeMarketRoom);
+
+window.addEventListener("hashchange", () => {
+  if (currentMarketRoomListing !== null) {
+    closeMarketRoom();
+  }
+});
 /* 売買：商品一覧の取得・表示 */
 let marketLoadRequestId = 0;
 
