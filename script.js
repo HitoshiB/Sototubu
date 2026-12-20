@@ -709,7 +709,7 @@ logoutButton.addEventListener("click", async () => {
     alert("ログアウトに失敗しました: " + error.message);
     return;
   }
-
+  stopMarketRoomRealtime();
 localStorage.removeItem(profileKey);
 alert("ログアウトしました。");
 location.reload();
