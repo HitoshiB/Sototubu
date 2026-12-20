@@ -2009,7 +2009,14 @@ async function loadMarketListings() {
     }
 
     if (!isCurrentRequest()) return;
+        /* 売買：商品管理者権限の確認 */
+    const marketListingAdminUserId = currentUser?.id;
+    const canModerateMarketListings = await checkIsAdmin();
 
+    if (
+      !isCurrentRequest() ||
+      currentUser?.id !== marketListingAdminUserId
+    ) return;
     container.replaceChildren();
 
     for (const listing of data) {
