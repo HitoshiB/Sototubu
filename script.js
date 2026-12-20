@@ -2583,10 +2583,83 @@ messages.appendChild(originalListing);
           replyButton.className = "marketReplyButton";
           replyButton.textContent = "返信";
 
-          replyButton.addEventListener("click", event => {
+                   replyButton.addEventListener("click", async event => {
             event.stopPropagation();
-          });
 
+            if (replyButton.disabled ||
+                isMarketRoomSending ||
+                !isCurrentMarketRoom() ||
+                listing.status !== "available") {
+              return;
+            }
+
+            const result = prompt(
+              "返信を入力してください（280文字以内）"
+            );
+
+            if (result === null) return;
+
+            const content = result.trim();
+
+            if (!content || content.length > 280) {
+              alert("返信は1文字以上280文字以内で入力してください。");
+              return;
+            }
+
+            replyButton.disabled = true;
+            isMarketRoomSending = true;
+            updateMarketRoomSendButton();
+
+            try {
+              const {
+                data: { user },
+                error: authError
+              } = await db.auth.getUser();
+
+              if (!isCurrentMarketRoom()) return;
+
+              if (authError ||
+                  !user ||
+                  user.id !== expectedUserId) {
+                throw new Error("ログイン情報を確認できませんでした。");
+              }
+
+              const { error } = await db
+                .from("marketplace_comments")
+                .insert({
+                  listing_id: listing.id,
+                  parent_comment_id: comment.id,
+                  content: content
+                });
+
+              if (error) throw error;
+
+              if (isCurrentMarketRoom()) {
+                await loadMarketRoomMessages();
+
+                if (isCurrentMarketRoom()) {
+                  messages.scrollTop = messages.scrollHeight;
+                }
+              }
+
+            } catch (error) {
+              console.error(error);
+
+              if (isCurrentMarketRoom()) {
+                alert("返信の送信結果を確認できませんでした。再送信する前にメッセージを確認してください。");
+
+                await loadMarketRoomMessages();
+              }
+
+            } finally {
+              replyButton.disabled = false;
+              isMarketRoomSending = false;
+
+              if (isCurrentMarketRoom()) {
+                updateMarketRoomSendButton();
+              }
+            }
+          });
           replyMenu.prepend(replyButton);
         });
         fragment.appendChild(bubble);
