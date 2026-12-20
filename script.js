@@ -1419,7 +1419,7 @@ document.getElementById("marketChangeLocation").addEventListener("click", () => 
   document.getElementById("marketListingToggleButton").hidden = true;
 });
 /* 売買：コメント一覧の取得・表示 */
-async function loadMarketComments(listingId, container) {
+async function loadMarketComments(listingId, container, listingStatus = null) {
   container.textContent = "コメントを読み込み中...";
 
   try {
