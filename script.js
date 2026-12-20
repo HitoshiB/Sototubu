@@ -1835,7 +1835,7 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
 
             alert("削除結果を確認できませんでした。最新のコメントを確認してください。");
 
-            await loadMarketComments(listingId, container);
+            await loadMarketComments(listingId, container, listingStatus);
 
           } finally {
             deleteCommentButton.disabled = false;
