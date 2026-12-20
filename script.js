@@ -2483,7 +2483,46 @@ messages.appendChild(originalListing);
   sendButton.textContent = "送信";
   updateMarketRoomSendButton();
 
+    /* 売買チャット：リアルタイム受信 */
+  const refreshMarketRoomMessages = async () => {
+    if (!isCurrentMarketRoom()) return;
 
+    await loadMarketRoomMessages();
+
+    if (isCurrentMarketRoom()) {
+      messages.scrollTop = messages.scrollHeight;
+    }
+  };
+
+  marketRoomChannel = db
+    .channel(
+      "market-room-" + listing.id + "-" + crypto.randomUUID()
+    )
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "marketplace_comments",
+        filter: "listing_id=eq." + listing.id
+      },
+      refreshMarketRoomMessages
+    )
+    .on(
+      "postgres_changes",
+      {
+        event: "UPDATE",
+        schema: "public",
+        table: "marketplace_comments",
+        filter: "listing_id=eq." + listing.id
+      },
+      refreshMarketRoomMessages
+    )
+    .subscribe((status) => {
+      if (status === "SUBSCRIBED") {
+        refreshMarketRoomMessages();
+      }
+    });
   return loadMarketRoomMessages();
 }
 
