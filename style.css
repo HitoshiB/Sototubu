@@ -700,3 +700,120 @@ button {
   padding: 10px 12px;
   font-size: 13px;
 }
+/* 売買：商品チャットルーム */
+#marketRoomSection:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  height: var(--room-height, 100dvh);
+  top: var(--room-top, 0px);
+  bottom: auto;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background: #eef3f8;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.roomHeader #backToMarketListings {
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 13px;
+  padding: 10px 4px;
+  margin: 0;
+  width: auto;
+  cursor: pointer;
+}
+
+#marketRoomOriginalListing {
+  display: none;
+}
+
+#marketRoomMessages {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #eef3f8;
+  padding: 12px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#marketRoomInputArea {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  background: #ffffff;
+  border-top: 1px solid #dddddd;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+#marketRoomMessageInput {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+#sendMarketRoomMessage {
+  flex-shrink: 0;
+}
+
+#marketRoomMessages .chatMessage {
+  align-self: flex-start;
+  max-width: 80%;
+  padding: 10px 14px;
+  background: #ffffff;
+  color: #222222;
+  border-radius: 14px 14px 14px 4px;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#marketRoomMessages .chatMessage.myMessage {
+  align-self: flex-end;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 14px 14px 4px 14px;
+}
+
+#marketRoomMessages .chatTime {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 5px;
+  text-align: right;
+}
+
+#marketRoomMessages .myMessage .chatTime {
+  color: #dce5ff;
+}
+
+#marketRoomMessages .loadOlderMessages {
+  align-self: center;
+  flex-shrink: 0;
+  width: auto;
+  padding: 6px 14px;
+  margin: 4px 0 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 20px;
+  background: #f3f4f6;
+  color: #6b7280;
+  font-size: 12px;
+  font-weight: normal;
+  cursor: pointer;
+}
