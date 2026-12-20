@@ -2179,9 +2179,11 @@ async function loadMarketListings() {
 
           commentInput.value = "";
 
-          await loadMarketComments(
+                    await loadMarketComments(
             listing.id,
-            commentList
+            commentList,
+            listing.status
+        
           );
 
         } catch (error) {
