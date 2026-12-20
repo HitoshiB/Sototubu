@@ -2385,6 +2385,76 @@ document.getElementById("housingEditNewImages")
       cancelButton.disabled = false;
     }
   });
+/* 売買：商品写真の圧縮・プレビュー */
+let compressedMarketImage = null;
+let isMarketImageCompressing = false;
+
+document.getElementById("marketImage").addEventListener("change", async (event) => {
+  const input = event.target;
+  const submitButton = document.getElementById("marketSubmitButton");
+  const preview = document.getElementById("marketImagePreview");
+
+  if (isMarketImageCompressing) return;
+
+  compressedMarketImage = null;
+  submitButton.disabled = true;
+  preview.replaceChildren();
+
+  const file = input.files[0];
+
+  if (!file) return;
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert("写真の容量は10MBまでです。");
+    input.value = "";
+    return;
+  }
+
+  isMarketImageCompressing = true;
+  input.disabled = true;
+
+  try {
+    const compressed = await compressImage(file);
+
+    const img = document.createElement("img");
+    const imageUrl = URL.createObjectURL(compressed);
+
+    img.alt = "商品写真のプレビュー";
+    img.style.width = "180px";
+    img.style.maxWidth = "100%";
+    img.style.height = "auto";
+    img.style.borderRadius = "8px";
+    img.style.marginTop = "10px";
+
+    img.onload = () => URL.revokeObjectURL(imageUrl);
+    img.onerror = () => URL.revokeObjectURL(imageUrl);
+    img.src = imageUrl;
+
+    preview.appendChild(img);
+
+    const sizeInfo = document.createElement("p");
+    sizeInfo.style.fontSize = "13px";
+    sizeInfo.textContent =
+      "圧縮前：" + Math.round(file.size / 1024) + "KB" +
+      " → 圧縮後：" + Math.round(compressed.size / 1024) + "KB";
+
+    preview.appendChild(sizeInfo);
+
+    compressedMarketImage = compressed;
+
+  } catch (error) {
+    console.error(error);
+    compressedMarketImage = null;
+    input.value = "";
+    preview.replaceChildren();
+    alert("写真の圧縮に失敗しました。");
+
+  } finally {
+    isMarketImageCompressing = false;
+    input.disabled = false;
+    submitButton.disabled = true;
+  }
+});
 /* 部屋探し：写真の枚数・容量制限と圧縮 */
 let compressedHousingImages = [];
 
