@@ -2388,7 +2388,21 @@ document.getElementById("housingEditNewImages")
 /* 売買：商品写真の圧縮・プレビュー */
 let compressedMarketImage = null;
 let isMarketImageCompressing = false;
+/* 売買：商品投稿データの初期化 */
+function resetMarketPostForm() {
+  document.getElementById("marketPostForm").reset();
 
+  compressedMarketImage = null;
+
+  document.getElementById("marketImagePreview").replaceChildren();
+  document.getElementById("marketPostLocation").textContent = "";
+  document.getElementById("marketSubmitButton").disabled = true;
+
+  document.getElementById("marketPostSection").hidden = true;
+
+  document.getElementById("marketListingToggleButton").textContent =
+    "＋ 商品を投稿する";
+}
 document.getElementById("marketImage").addEventListener("change", async (event) => {
   const input = event.target;
   const submitButton = document.getElementById("marketSubmitButton");
