@@ -2193,11 +2193,11 @@ async function loadMarketListings() {
             "コメントの投稿結果を確認できませんでした。再投稿する前にコメント一覧を確認してください。"
           );
 
-          await loadMarketComments(
+            await loadMarketComments(
             listing.id,
-            commentList
+            commentList,
+            listing.status
           );
-
         } finally {
           isSubmittingComment = false;
           commentInput.disabled = false;
