@@ -1858,12 +1858,15 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
   const editForm = event.currentTarget;
   const saveButton = document.getElementById("marketEditSave");
   const cancelButton = document.getElementById("marketEditCancel");
+  const resetButton = document.getElementById("marketEditImageReset");
 
   if (saveButton.disabled) return;
 
   const listingId = editForm.dataset.listingId;
+  const originalImagePath = editForm.dataset.originalImagePath;
+  const newImageFile = compressedMarketEditImage;
 
-  if (!currentUser || !listingId) {
+  if (!currentUser || !listingId || !originalImagePath) {
     alert("編集対象を確認できませんでした。");
     return;
   }
@@ -1889,6 +1892,7 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
 
   saveButton.disabled = true;
   cancelButton.disabled = true;
+  resetButton.disabled = true;
   saveButton.textContent = "保存中...";
 
   const fields = editForm.querySelectorAll("input, select, textarea");
@@ -1896,6 +1900,9 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
   fields.forEach(field => {
     field.disabled = true;
   });
+
+  let uploadedImagePath = null;
+  let updateAttempted = false;
 
   try {
     const {
@@ -1907,31 +1914,108 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
       throw new Error("ログイン情報を確認できませんでした。");
     }
 
-    const { error } = await db
+    if (newImageFile) {
+      uploadedImagePath = await uploadListingImage(
+        "marketplace-images",
+        newImageFile
+      );
+
+      if (!uploadedImagePath.startsWith(expectedUserId + "/")) {
+        throw new Error("投稿者情報が変更されました。");
+      }
+
+      marketData.image_path = uploadedImagePath;
+    }
+
+    let query = db
       .from("marketplace_listings")
       .update(marketData)
       .eq("id", listingId)
-      .eq("user_id", user.id)
+      .eq("user_id", user.id);
+
+    if (newImageFile) {
+      query = query.eq("image_path", originalImagePath);
+    }
+
+    updateAttempted = true;
+
+    const { error } = await query
       .select("id")
       .single();
 
     if (error) throw error;
 
+    let imageDeleteFailed = false;
+
+    if (uploadedImagePath) {
+      try {
+        await deleteListingImage(
+          "marketplace-images",
+          originalImagePath
+        );
+      } catch (cleanupError) {
+        console.error(cleanupError);
+        imageDeleteFailed = true;
+      }
+    }
+
     editForm.reset();
+    resetMarketEditImage();
+
     delete editForm.dataset.listingId;
+    delete editForm.dataset.originalImagePath;
+
+    document.getElementById("marketEditCurrentImage")
+      .replaceChildren();
 
     document.getElementById("marketEditSection").hidden = true;
 
-    alert("商品情報を更新しました。");
+    if (imageDeleteFailed) {
+      alert("商品情報を更新しましたが、古い写真の削除を確認できませんでした。");
+    } else {
+      alert("商品情報を更新しました。");
+    }
 
     await loadMarketListings();
 
   } catch (error) {
     console.error(error);
-    alert("商品情報の更新結果を確認できませんでした。");
+
+    if (uploadedImagePath && !updateAttempted) {
+      try {
+        await deleteListingImage(
+          "marketplace-images",
+          uploadedImagePath
+        );
+      } catch (cleanupError) {
+        console.error(cleanupError);
+      }
+    }
+
+    if (updateAttempted && newImageFile) {
+      editForm.reset();
+      resetMarketEditImage();
+
+      delete editForm.dataset.listingId;
+      delete editForm.dataset.originalImagePath;
+
+      document.getElementById("marketEditCurrentImage")
+        .replaceChildren();
+
+      document.getElementById("marketEditSection").hidden = true;
+
+      alert("更新結果を確認できませんでした。再編集する前に商品情報を確認してください。");
+
+      await loadMarketListings();
+
+    } else {
+      alert("商品情報の更新結果を確認できませんでした。");
+    }
+
   } finally {
     saveButton.disabled = false;
     cancelButton.disabled = false;
+    resetButton.disabled = false;
     saveButton.textContent = "保存する";
 
     fields.forEach(field => {
