@@ -1425,7 +1425,7 @@ async function loadMarketComments(listingId, container) {
   try {
     const { data, error } = await db
       .from("marketplace_comments")
-      .select("id,listing_id,user_id,content,created_at,updated_at")
+            .select("id,listing_id,user_id,content,created_at,updated_at,parent_comment_id")
       .eq("listing_id", listingId)
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
