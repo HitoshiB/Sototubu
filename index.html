@@ -676,6 +676,34 @@
   </div>
 
 </section>
+<!-- 売買：商品チャットルーム -->
+<section id="marketRoomSection" hidden>
+
+  <div class="roomHeader">
+    <button id="backToMarketListings" type="button">
+      ← 商品一覧
+    </button>
+  </div>
+
+  <div id="marketRoomOriginalListing"></div>
+
+  <div id="marketRoomMessages"></div>
+
+  <div id="marketRoomInputArea">
+
+    <textarea id="marketRoomMessageInput"
+      rows="2"
+      maxlength="280"
+      placeholder="メッセージを入力"></textarea>
+
+    <button id="sendMarketRoomMessage"
+      type="button" disabled>
+      送信
+    </button>
+
+  </div>
+
+</section>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 </body>
