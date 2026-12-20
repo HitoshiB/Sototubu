@@ -3417,8 +3417,7 @@ card.appendChild(marketRoomButton);
         }
       });
 
-      card.appendChild(commentButton);
-      card.appendChild(commentSection);
+      
         /* 売買：投稿者本人の商品編集ボタン */
       if (currentUser && listing.user_id === currentUser.id) {
 
