@@ -1368,6 +1368,7 @@ document.getElementById("marketApplyLocation").addEventListener("click", () => {
   document.getElementById("marketPostSection").hidden = true;
   document.getElementById("marketListingToggleButton").textContent =
     "＋ 商品を投稿する";
+    loadMarketListings();
 });
 
 /* 売買：商品投稿フォームの開閉 */
