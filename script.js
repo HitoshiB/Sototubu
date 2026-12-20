@@ -2358,6 +2358,113 @@ messages.appendChild(originalListing);
       }
     }
   }
+  
+  /* 売買チャット：メッセージ送信 */
+  let isMarketRoomSending = false;
+
+  input.maxLength = 280;
+
+  function updateMarketRoomSendButton() {
+    input.disabled =
+      isMarketRoomSending ||
+      !isCurrentMarketRoom() ||
+      listing.status !== "available";
+
+    sendButton.disabled =
+      input.disabled ||
+      !input.value.trim() ||
+      input.value.length > 280;
+  }
+
+  input.oninput = updateMarketRoomSendButton;
+
+  sendButton.onclick = async (event) => {
+    event.preventDefault();
+
+    if (
+      isMarketRoomSending ||
+      !isCurrentMarketRoom() ||
+      listing.status !== "available"
+    ) {
+      return;
+    }
+
+    const content = input.value.trim();
+
+    if (!content || content.length > 280) {
+      return;
+    }
+
+    isMarketRoomSending = true;
+    updateMarketRoomSendButton();
+
+    sendButton.textContent = "送信中...";
+
+    try {
+      const {
+        data: { user },
+        error: authError
+      } = await db.auth.getUser();
+
+      if (!isCurrentMarketRoom()) return;
+
+      if (
+        authError ||
+        !user ||
+        user.id !== expectedUserId
+      ) {
+        throw new Error(
+          "ログイン情報を確認できませんでした。"
+        );
+      }
+
+      const { error } = await db
+        .from("marketplace_comments")
+        .insert({
+          listing_id: listing.id,
+          content: content
+        });
+
+      if (error) throw error;
+
+      if (!isCurrentMarketRoom()) return;
+
+      input.value = "";
+
+      messages.replaceChildren(originalListing);
+
+      await loadMarketRoomMessages();
+
+      if (isCurrentMarketRoom()) {
+        messages.scrollTop = messages.scrollHeight;
+      }
+
+    } catch (error) {
+      console.error(error);
+
+      if (isCurrentMarketRoom()) {
+        alert(
+          "送信結果を確認できませんでした。再送信する前にメッセージを確認してください。"
+        );
+
+        messages.replaceChildren(originalListing);
+
+        await loadMarketRoomMessages();
+      }
+
+    } finally {
+      isMarketRoomSending = false;
+
+      if (isCurrentMarketRoom()) {
+        sendButton.textContent = "送信";
+        updateMarketRoomSendButton();
+      }
+    }
+  };
+
+  sendButton.textContent = "送信";
+  updateMarketRoomSendButton();
+
 
   return loadMarketRoomMessages();
 }
