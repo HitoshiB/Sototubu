@@ -1544,7 +1544,80 @@ async function loadMarketComments(listingId, container) {
       commentCard.appendChild(nickname);
       commentCard.appendChild(date);
       commentCard.appendChild(content);
-　　　　      /* 売買：コメント編集機能 */
+　　　　      /* 売買：返信入力フォーム */
+      if (currentUser && comment.parent_comment_id === null) {
+
+        const replyButton = document.createElement("button");
+        replyButton.type = "button";
+        replyButton.textContent = "返信する";
+        replyButton.style.backgroundColor = "#dbeafe";
+        replyButton.style.color = "#1d4ed8";
+        replyButton.style.border = "1px solid #bfdbfe";
+        replyButton.style.borderRadius = "6px";
+        replyButton.style.padding = "6px 12px";
+        replyButton.style.marginTop = "8px";
+        replyButton.setAttribute("aria-expanded", "false");
+
+        const replyForm = document.createElement("form");
+        replyForm.hidden = true;
+        replyForm.style.marginTop = "10px";
+
+        const replyInput = document.createElement("textarea");
+        replyInput.placeholder = "返信を入力してください";
+        replyInput.setAttribute("aria-label", "返信本文");
+        replyInput.maxLength = 280;
+        replyInput.rows = 3;
+        replyInput.required = true;
+        replyInput.style.width = "100%";
+        replyInput.style.boxSizing = "border-box";
+
+        const replyCount = document.createElement("p");
+        replyCount.textContent = "0 / 280文字";
+        replyCount.style.fontSize = "12px";
+        replyCount.style.color = "#666";
+        replyCount.style.textAlign = "right";
+
+        const replySubmitButton = document.createElement("button");
+        replySubmitButton.type = "submit";
+        replySubmitButton.textContent = "返信を投稿する";
+        replySubmitButton.disabled = true;
+
+        replyInput.addEventListener("input", () => {
+          replyCount.textContent =
+            replyInput.value.length + " / 280文字";
+        });
+
+        replyButton.addEventListener("click", () => {
+          const expanded = replyForm.hidden;
+
+          replyForm.hidden = !expanded;
+
+          replyButton.textContent = expanded
+            ? "返信を閉じる"
+            : "返信する";
+
+          replyButton.setAttribute(
+            "aria-expanded",
+            String(expanded)
+          );
+
+          if (expanded) {
+            replyInput.focus();
+          }
+        });
+
+        replyForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+        });
+
+        replyForm.appendChild(replyInput);
+        replyForm.appendChild(replyCount);
+        replyForm.appendChild(replySubmitButton);
+
+        commentCard.appendChild(replyButton);
+        commentCard.appendChild(replyForm);
+      }
+          /* 売買：コメント編集機能 */
       if (currentUser && comment.user_id === currentUser.id) {
 
         const editCommentButton = document.createElement("button");
