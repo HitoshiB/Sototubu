@@ -1801,6 +1801,102 @@ async function loadMarketListings() {
         });
 
         card.appendChild(statusButton);
+              /* 売買：商品削除ボタン */
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "jobDeleteButton";
+        deleteButton.textContent = "削除";
+
+        deleteButton.style.backgroundColor = "#fee2e2";
+        deleteButton.style.color = "#b91c1c";
+        deleteButton.style.border = "1px solid #fecaca";
+        deleteButton.style.width = "116px";
+        deleteButton.style.marginTop = "12px";
+        deleteButton.style.marginLeft = "6px";
+
+        deleteButton.addEventListener("click", async () => {
+          if (deleteButton.disabled ||
+              statusButton.disabled ||
+              !currentUser ||
+              listing.user_id !== currentUser.id ||
+              document.getElementById("marketEditSave").disabled ||
+              !document.getElementById("marketEditSection").hidden) {
+            return;
+          }
+
+          if (!confirm(
+            "この商品を削除しますか？\n写真や関連するコメントも削除されます。\n削除後は元に戻せません。"
+          )) {
+            return;
+          }
+
+          deleteButton.disabled = true;
+          editButton.disabled = true;
+          statusButton.disabled = true;
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (authError ||
+                !user ||
+                user.id !== listing.user_id) {
+              throw new Error("ログイン情報を確認できませんでした。");
+            }
+
+            const {
+              data: deletedListing,
+              error
+            } = await db
+              .from("marketplace_listings")
+              .delete()
+              .eq("id", listing.id)
+              .eq("user_id", user.id)
+              .select("id,image_path")
+              .single();
+
+            if (error) throw error;
+
+            let imageDeleteFailed = false;
+
+            if (deletedListing.image_path) {
+              try {
+                await deleteListingImage(
+                  "marketplace-images",
+                  deletedListing.image_path
+                );
+              } catch (cleanupError) {
+                console.error(cleanupError);
+                imageDeleteFailed = true;
+              }
+            }
+
+            card.remove();
+
+            if (imageDeleteFailed) {
+              alert("商品を削除しましたが、写真の削除を確認できませんでした。");
+            } else {
+              alert("商品を削除しました。");
+            }
+
+            await loadMarketListings();
+
+          } catch (error) {
+            console.error(error);
+            alert("商品の削除結果を確認できませんでした。");
+
+            await loadMarketListings();
+
+          } finally {
+            deleteButton.disabled = false;
+            editButton.disabled = false;
+            statusButton.disabled = false;
+          }
+        });
+
+        card.appendChild(deleteButton);
       }
       container.appendChild(card);
     }
