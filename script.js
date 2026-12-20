@@ -1463,11 +1463,64 @@ async function loadMarketComments(listingId, container) {
       }
     }
 
-    for (const comment of [...data].reverse()) {
+        /* 売買：コメントと返信の表示順を整理 */
+    const chronologicalComments = [...data].reverse();
+
+    const commentIds = new Set(
+      chronologicalComments.map(comment => comment.id)
+    );
+
+    const repliesByParent = new Map();
+    const rootComments = [];
+
+    for (const comment of chronologicalComments) {
+      if (
+        comment.parent_comment_id !== null &&
+        commentIds.has(comment.parent_comment_id)
+      ) {
+        if (!repliesByParent.has(comment.parent_comment_id)) {
+          repliesByParent.set(comment.parent_comment_id, []);
+        }
+
+        repliesByParent
+          .get(comment.parent_comment_id)
+          .push(comment);
+      } else {
+        rootComments.push(comment);
+      }
+    }
+
+    const orderedComments = [];
+
+    for (const root of rootComments) {
+      orderedComments.push(root);
+
+      const replies = repliesByParent.get(root.id) || [];
+      orderedComments.push(...replies);
+    }
+
+    for (const comment of orderedComments) {
       const commentCard = document.createElement("div");
 
       commentCard.style.borderBottom = "1px solid #ddd";
       commentCard.style.padding = "10px 0";
+
+      if (comment.parent_comment_id !== null) {
+        commentCard.style.marginLeft = "18px";
+        commentCard.style.paddingLeft = "12px";
+        commentCard.style.borderLeft = "2px solid #d1d5db";
+
+        const replyLabel = document.createElement("p");
+        replyLabel.style.fontSize = "12px";
+        replyLabel.style.color = "#666";
+
+        replyLabel.textContent =
+          commentIds.has(comment.parent_comment_id)
+            ? "↳ 返信"
+            : "↳ 返信（返信元は表示範囲外）";
+
+        commentCard.appendChild(replyLabel);
+      }
 
       const nickname = document.createElement("p");
       nickname.style.fontWeight = "bold";
