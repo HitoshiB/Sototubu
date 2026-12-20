@@ -1586,11 +1586,6 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
         replySubmitButton.textContent = "返信を投稿する";
         replySubmitButton.disabled = true;
 
-        replyInput.addEventListener("input", () => {
-          replyCount.textContent =
-            replyInput.value.length + " / 280文字";
-        });
-
         replyButton.addEventListener("click", () => {
           const expanded = replyForm.hidden;
 
