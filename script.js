@@ -2253,6 +2253,9 @@ messages.appendChild(originalListing);
     !room.hidden;
 
   async function loadMarketRoomMessages() {
+        if (!isCurrentMarketRoom()) return;
+
+    messages.replaceChildren(originalListing);
     const loading = document.createElement("p");
     loading.textContent = "メッセージを読み込み中...";
     loading.style.flexShrink = "0";
