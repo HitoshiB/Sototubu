@@ -2481,7 +2481,7 @@ messages.appendChild(originalListing);
 function closeMarketRoom() {
   marketRoomGeneration++;
   currentMarketRoomListing = null;
-
+    stopMarketRoomRealtime();
   document.getElementById("marketRoomSection").hidden = true;
 
   document.getElementById("marketRoomMessages").replaceChildren();
