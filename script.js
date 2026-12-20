@@ -2292,7 +2292,7 @@ messages.appendChild(originalListing);
         .select("user_id,name,country")
         .in("user_id", userIds);
 
-      if (!isCurrentMarketRoom()) return;
+         if (!isLatestMarketMessageLoad()) return;
 
       const profileMap = new Map();
 
