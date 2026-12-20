@@ -2331,12 +2331,39 @@ messages.appendChild(originalListing);
 
         bubble.appendChild(name);
 
-        if (comment.parent_comment_id !== null) {
+                if (comment.parent_comment_id !== null) {
           const reply = document.createElement("div");
           reply.className = "chatName";
-          reply.textContent = commentIds.has(comment.parent_comment_id)
-            ? "↳ 返信"
-            : "↳ 返信（返信元は表示範囲外）";
+
+          const parentComment = comments.find(
+            item => item.id === comment.parent_comment_id
+          );
+
+          if (parentComment) {
+            const parentProfile =
+              profileMap.get(parentComment.user_id);
+
+            const parentName =
+              parentProfile?.name || "ユーザー";
+
+            const parentContent =
+              parentComment.content.length > 80
+                ? parentComment.content.slice(0, 80) + "…"
+                : parentComment.content;
+
+            reply.textContent =
+              "↳ " + parentName + "：" + parentContent;
+
+          } else {
+            reply.textContent =
+              "↳ 返信（返信元は表示範囲外または削除済み）";
+          }
+
+          reply.style.borderLeft = "3px solid #94a3b8";
+          reply.style.paddingLeft = "8px";
+          reply.style.marginBottom = "6px";
+          reply.style.overflowWrap = "anywhere";
+
           bubble.appendChild(reply);
         }
 
