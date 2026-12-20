@@ -1439,7 +1439,9 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
       container.textContent = "まだコメントはありません。";
       return;
     }
-
+　　 /* 売買：コメント管理者権限の確認 */
+    const marketCommentAdminUserId = currentUser?.id;
+    const canModerateMarketComments = await checkIsAdmin();
     /* コメント投稿者のニックネームを一括取得 */
     const userIds = [
       ...new Set(data.map(comment => comment.user_id))
