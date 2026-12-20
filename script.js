@@ -1606,7 +1606,38 @@ async function loadMarketListings() {
       description.style.whiteSpace = "pre-wrap";
       description.style.overflowWrap = "anywhere";
       card.appendChild(description);
+　　　　      /* 売買：商品詳細の折り畳み表示 */
+      location.hidden = true;
+      description.hidden = true;
 
+      const detailButton = document.createElement("button");
+      detailButton.type = "button";
+      detailButton.textContent = "詳細を見る ▼";
+      detailButton.style.width = "100%";
+      detailButton.style.backgroundColor = "#f3f4f6";
+      detailButton.style.color = "#374151";
+      detailButton.style.marginTop = "8px";
+      detailButton.setAttribute("aria-expanded", "false");
+
+      let expanded = false;
+
+      detailButton.addEventListener("click", () => {
+        expanded = !expanded;
+
+        location.hidden = !expanded;
+        description.hidden = !expanded;
+
+        detailButton.textContent = expanded
+          ? "詳細を閉じる ▲"
+          : "詳細を見る ▼";
+
+        detailButton.setAttribute(
+          "aria-expanded",
+          String(expanded)
+        );
+      });
+
+      card.appendChild(detailButton);
       container.appendChild(card);
     }
 
