@@ -2472,10 +2472,11 @@ document.getElementById("marketImage").addEventListener("change", async (event) 
     preview.replaceChildren();
     alert("写真の圧縮に失敗しました。");
 
-  } finally {
+   } finally {
     isMarketImageCompressing = false;
     input.disabled = false;
-    submitButton.disabled = true;
+    submitButton.disabled =
+      !compressedMarketImage || isMarketSubmitting;
   }
 });
 /* 売買：商品情報の投稿・保存 */
