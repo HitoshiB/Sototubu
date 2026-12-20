@@ -526,6 +526,47 @@
 
     </div>
   </div>
+  <!-- 売買：商品投稿フォーム -->
+<div class="post" id="marketPostSection" hidden>
+
+  <h3>商品を投稿する</h3>
+
+  <form id="marketPostForm">
+
+    <p id="marketPostLocation"></p>
+
+    <label for="marketTitle">タイトル（必須）</label>
+    <input type="text" id="marketTitle"
+      maxlength="100" required>
+
+    <label for="marketPrice">値段（必須）</label>
+    <input type="text" id="marketPrice"
+      maxlength="50"
+      placeholder="例：£20、無料" required>
+
+    <label for="marketDescription">詳細（必須）</label>
+    <textarea id="marketDescription"
+      rows="6"
+      maxlength="2000" required></textarea>
+
+    <label for="marketImage">写真（必須・1枚）</label>
+    <input type="file" id="marketImage"
+      accept="image/*" required>
+
+    <div id="marketImagePreview"></div>
+
+    <p style="font-size: 13px; color: #666;">
+      ※写真は自動的に圧縮されます。
+    </p>
+
+    <button id="marketSubmitButton"
+      type="submit" disabled>
+      投稿する
+    </button>
+
+  </form>
+
+</div>
   <div class="post" id="marketListingsPanel">
 
     <div class="jobListingsHeader">
