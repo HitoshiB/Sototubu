@@ -1638,6 +1638,66 @@ async function loadMarketListings() {
       });
 
       card.appendChild(detailButton);
+            /* 売買：投稿者本人の商品編集ボタン */
+      if (currentUser && listing.user_id === currentUser.id) {
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "編集";
+        editButton.className = "jobEditButton";
+
+        editButton.style.backgroundColor = "#dbeafe";
+        editButton.style.color = "#1d4ed8";
+        editButton.style.border = "1px solid #bfdbfe";
+        editButton.style.width = "116px";
+        editButton.style.marginTop = "12px";
+
+        editButton.addEventListener("click", () => {
+          if (!currentUser ||
+              listing.user_id !== currentUser.id ||
+              document.getElementById("marketEditSave").disabled) {
+            return;
+          }
+
+          const editForm = document.getElementById("marketEditForm");
+          const editSection = document.getElementById("marketEditSection");
+          const editCountry = document.getElementById("marketEditCountry");
+
+          editForm.reset();
+
+          editCountry.replaceChildren(
+            ...Array.from(
+              document.getElementById("marketCountry").options,
+              option => option.cloneNode(true)
+            )
+          );
+
+          editForm.dataset.listingId = String(listing.id);
+
+          document.getElementById("marketEditTitle").value =
+            listing.title;
+
+          editCountry.value = listing.country;
+
+          document.getElementById("marketEditCity").value =
+            listing.city;
+
+          document.getElementById("marketEditPrice").value =
+            listing.price;
+
+          document.getElementById("marketEditDescription").value =
+            listing.description;
+
+          editSection.hidden = false;
+
+          editSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+          });
+        });
+
+        card.appendChild(editButton);
+      }
       container.appendChild(card);
     }
 
