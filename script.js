@@ -1673,7 +1673,36 @@ async function loadMarketListings() {
           );
 
           editForm.dataset.listingId = String(listing.id);
+                    /* 売買：現在の商品写真の表示 */
+          editForm.dataset.originalImagePath = listing.image_path;
 
+          const currentImageArea =
+            document.getElementById("marketEditCurrentImage");
+
+          currentImageArea.replaceChildren();
+
+          document.getElementById("marketEditImage").value = "";
+
+          document.getElementById("marketEditImagePreview")
+            .replaceChildren();
+
+          document.getElementById("marketEditImageReset").hidden = true;
+
+          if (imageUrl) {
+            const currentImage = document.createElement("img");
+
+            currentImage.src = imageUrl;
+            currentImage.alt = "現在の商品写真";
+            currentImage.style.width = "180px";
+            currentImage.style.maxWidth = "100%";
+            currentImage.style.height = "auto";
+            currentImage.style.borderRadius = "8px";
+
+            currentImageArea.appendChild(currentImage);
+          } else {
+            currentImageArea.textContent =
+              "現在の写真を表示できませんでした。";
+          }
           document.getElementById("marketEditTitle").value =
             listing.title;
 
