@@ -1862,6 +1862,7 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
         adminDeleteButton.style.color = "#b91c1c";
         adminDeleteButton.style.border = "1px solid #fecaca";
         adminDeleteButton.style.width = "116px";
+        adminDeleteButton.style.whiteSpace = "nowrap";
         adminDeleteButton.style.marginLeft = "6px";
 
         adminDeleteButton.addEventListener("click", async () => {
