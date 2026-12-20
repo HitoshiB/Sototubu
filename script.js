@@ -1418,6 +1418,57 @@ document.getElementById("marketChangeLocation").addEventListener("click", () => 
 
   document.getElementById("marketListingToggleButton").hidden = true;
 });
+/* 売買：コメント一覧の取得・表示 */
+async function loadMarketComments(listingId, container) {
+  container.textContent = "コメントを読み込み中...";
+
+  try {
+    const { data, error } = await db
+      .from("marketplace_comments")
+      .select("id,listing_id,user_id,content,created_at,updated_at")
+      .eq("listing_id", listingId)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(30);
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = "まだコメントはありません。";
+      return;
+    }
+
+    for (const comment of [...data].reverse()) {
+      const commentCard = document.createElement("div");
+
+      commentCard.style.borderBottom = "1px solid #ddd";
+      commentCard.style.padding = "10px 0";
+
+      const date = document.createElement("p");
+      date.style.fontSize = "12px";
+      date.style.color = "#666";
+      date.textContent =
+        new Date(comment.created_at).toLocaleString("ja-JP");
+
+      const content = document.createElement("p");
+      content.style.whiteSpace = "pre-wrap";
+      content.style.overflowWrap = "anywhere";
+      content.textContent = comment.content;
+
+      commentCard.appendChild(date);
+      commentCard.appendChild(content);
+
+      container.appendChild(commentCard);
+    }
+
+  } catch (error) {
+    console.error(error);
+    container.textContent =
+      "コメントの取得に失敗しました。";
+  }
+}
 /* 売買：商品一覧の取得・表示 */
 let marketLoadRequestId = 0;
 
