@@ -1681,7 +1681,8 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
 
             await loadMarketComments(
               listingId,
-              container
+              container,
+              listingStatus
             );
 
           } finally {
