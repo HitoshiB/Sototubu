@@ -2552,6 +2552,43 @@ messages.appendChild(originalListing);
             bubble.appendChild(menu);
           });
         }
+                /* 売買チャット：返信ボタン */
+        bubble.addEventListener("click", () => {
+          if (!isCurrentMarketRoom() ||
+              listing.status !== "available") {
+            return;
+          }
+
+          let replyMenu =
+            bubble.querySelector(".chatActions");
+
+          if (!replyMenu) {
+            if (comment.user_id === expectedUserId) {
+              return;
+            }
+
+            replyMenu = document.createElement("div");
+            replyMenu.className = "chatActions";
+            bubble.appendChild(replyMenu);
+
+          } else if (replyMenu.querySelector(".marketReplyButton")) {
+            replyMenu.remove();
+            return;
+          }
+
+          const replyButton =
+            document.createElement("button");
+
+          replyButton.type = "button";
+          replyButton.className = "marketReplyButton";
+          replyButton.textContent = "返信";
+
+          replyButton.addEventListener("click", event => {
+            event.stopPropagation();
+          });
+
+          replyMenu.prepend(replyButton);
+        });
         fragment.appendChild(bubble);
       }
 
