@@ -1834,18 +1834,23 @@ document.getElementById("marketEditImageReset").addEventListener("click", () => 
 
   resetMarketEditImage();
 });
-/* 売買：商品編集のキャンセル */
+//* 売買：商品編集のキャンセル */
 document.getElementById("marketEditCancel").addEventListener("click", () => {
   const editForm = document.getElementById("marketEditForm");
 
   if (document.getElementById("marketEditSave").disabled) return;
 
   editForm.reset();
+  resetMarketEditImage();
+
   delete editForm.dataset.listingId;
+  delete editForm.dataset.originalImagePath;
+
+  document.getElementById("marketEditCurrentImage")
+    .replaceChildren();
 
   document.getElementById("marketEditSection").hidden = true;
 });
-
 /* 売買：商品編集の保存 */
 document.getElementById("marketEditForm").addEventListener("submit", async (event) => {
   event.preventDefault();
