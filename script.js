@@ -2235,7 +2235,11 @@ async function loadMarketListings() {
           updateCommentForm();
 
           try {
-            await loadMarketComments(listing.id, commentList);
+                       await loadMarketComments(
+              listing.id,
+              commentList,
+              listing.status
+            );
           } finally {
             isLoadingComments = false;
             updateCommentForm();
