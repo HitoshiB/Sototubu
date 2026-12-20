@@ -1566,6 +1566,73 @@ async function loadMarketComments(listingId, container) {
         });
 
         commentCard.appendChild(editCommentButton);
+        
+        /* 売買：コメント削除機能 */
+        const deleteCommentButton = document.createElement("button");
+        deleteCommentButton.type = "button";
+        deleteCommentButton.textContent = "削除";
+        deleteCommentButton.className = "jobDeleteButton";
+        deleteCommentButton.style.backgroundColor = "#fee2e2";
+        deleteCommentButton.style.color = "#b91c1c";
+        deleteCommentButton.style.border = "1px solid #fecaca";
+        deleteCommentButton.style.width = "80px";
+        deleteCommentButton.style.marginLeft = "6px";
+
+        deleteCommentButton.addEventListener("click", async () => {
+          if (deleteCommentButton.disabled ||
+              editCommentButton.disabled ||
+              !currentUser ||
+              currentUser.id !== comment.user_id) {
+            return;
+          }
+
+          if (!confirm("このコメントを削除しますか？")) {
+            return;
+          }
+
+          deleteCommentButton.disabled = true;
+          editCommentButton.disabled = true;
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (authError ||
+                !user ||
+                user.id !== comment.user_id) {
+              throw new Error("ログイン情報を確認できませんでした。");
+            }
+
+            const { error } = await db
+              .from("marketplace_comments")
+              .delete()
+              .eq("id", comment.id)
+              .eq("listing_id", listingId)
+              .eq("user_id", user.id)
+              .eq("updated_at", comment.updated_at)
+              .select("id")
+              .single();
+
+            if (error) throw error;
+
+            await loadMarketComments(listingId, container);
+
+          } catch (error) {
+            console.error(error);
+
+            alert("削除結果を確認できませんでした。最新のコメントを確認してください。");
+
+            await loadMarketComments(listingId, container);
+
+          } finally {
+            deleteCommentButton.disabled = false;
+            editCommentButton.disabled = false;
+          }
+        });
+
+        commentCard.appendChild(deleteCommentButton);
       }
       container.appendChild(commentCard);
     }
