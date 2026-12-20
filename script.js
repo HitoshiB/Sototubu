@@ -1721,6 +1721,86 @@ async function loadMarketListings() {
         });
 
         card.appendChild(editButton);
+              /* 売買：売却済み・販売再開ボタン */
+        const statusButton = document.createElement("button");
+        statusButton.type = "button";
+        statusButton.className = "jobCloseButton";
+
+        const nextStatus =
+          listing.status === "available" ? "sold" : "available";
+
+        statusButton.textContent =
+          nextStatus === "sold" ? "売却済みにする" : "販売再開";
+
+        statusButton.style.backgroundColor = "#fef3c7";
+        statusButton.style.color = "#92400e";
+        statusButton.style.border = "1px solid #fde68a";
+        statusButton.style.width = "116px";
+        statusButton.style.marginTop = "12px";
+        statusButton.style.marginLeft = "6px";
+
+        statusButton.addEventListener("click", async () => {
+          if (statusButton.disabled ||
+              !currentUser ||
+              listing.user_id !== currentUser.id ||
+              document.getElementById("marketEditSave").disabled ||
+              !document.getElementById("marketEditSection").hidden) {
+            return;
+          }
+
+          const message = nextStatus === "sold"
+            ? "この商品を売却済みにしますか？"
+            : "この商品の販売を再開しますか？";
+
+          if (!confirm(message)) return;
+
+          statusButton.disabled = true;
+          editButton.disabled = true;
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (authError ||
+                !user ||
+                user.id !== listing.user_id) {
+              throw new Error("ログイン情報を確認できませんでした。");
+            }
+
+            const { error } = await db
+              .from("marketplace_listings")
+              .update({ status: nextStatus })
+              .eq("id", listing.id)
+              .eq("user_id", user.id)
+              .eq("status", listing.status)
+              .select("id")
+              .single();
+
+            if (error) throw error;
+
+            alert(
+              nextStatus === "sold"
+                ? "売却済みに変更しました。"
+                : "販売を再開しました。"
+            );
+
+            await loadMarketListings();
+
+          } catch (error) {
+            console.error(error);
+            alert("販売状況の更新結果を確認できませんでした。");
+
+            await loadMarketListings();
+
+          } finally {
+            statusButton.disabled = false;
+            editButton.disabled = false;
+          }
+        });
+
+        card.appendChild(statusButton);
       }
       container.appendChild(card);
     }
