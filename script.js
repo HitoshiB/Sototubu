@@ -2552,10 +2552,9 @@ messages.appendChild(originalListing);
             bubble.appendChild(menu);
           });
         }
-                /* 売買チャット：返信ボタン */
+                 /* 売買チャット：返信・通報ボタン */
         bubble.addEventListener("click", () => {
-          if (!isCurrentMarketRoom() ||
-              listing.status !== "available") {
+          if (!isCurrentMarketRoom()) {
             return;
           }
 
@@ -2571,8 +2570,48 @@ messages.appendChild(originalListing);
             replyMenu.className = "chatActions";
             bubble.appendChild(replyMenu);
 
-          } else if (replyMenu.querySelector(".marketReplyButton")) {
+          } else if (
+            replyMenu.querySelector(".marketReplyButton") ||
+            replyMenu.querySelector(".marketReportButton")
+          ) {
             replyMenu.remove();
+            return;
+          }
+
+          if (comment.user_id !== expectedUserId) {
+            const reportButton =
+              document.createElement("button");
+
+            reportButton.type = "button";
+            reportButton.className = "marketReportButton";
+            reportButton.textContent = "通報";
+            reportButton.style.color = "#dc2626";
+
+            reportButton.addEventListener("click", async event => {
+              event.stopPropagation();
+
+              if (!isCurrentMarketRoom() ||
+                  currentUser.id === comment.user_id ||
+                  reportButton.disabled) {
+                return;
+              }
+
+              reportButton.disabled = true;
+
+              try {
+                await reportContent(
+                  "marketplace_comments",
+                  comment.id
+                );
+              } finally {
+                reportButton.disabled = false;
+              }
+            });
+
+            replyMenu.appendChild(reportButton);
+          }
+
+          if (listing.status !== "available") {
             return;
           }
 
