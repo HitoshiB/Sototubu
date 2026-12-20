@@ -2604,6 +2604,124 @@ async function loadMarketListings() {
 
         card.appendChild(deleteButton);
       }
+            /* 売買：管理者専用商品削除機能 */
+      if (
+        canModerateMarketListings &&
+        currentUser &&
+        currentUser.id === marketListingAdminUserId &&
+        listing.user_id !== currentUser.id
+      ) {
+        const adminDeleteButton = document.createElement("button");
+
+        adminDeleteButton.type = "button";
+        adminDeleteButton.textContent = "管理者削除";
+        adminDeleteButton.className = "jobDeleteButton";
+        adminDeleteButton.style.backgroundColor = "#fee2e2";
+        adminDeleteButton.style.color = "#b91c1c";
+        adminDeleteButton.style.border = "1px solid #fecaca";
+        adminDeleteButton.style.width = "116px";
+        adminDeleteButton.style.whiteSpace = "nowrap";
+        adminDeleteButton.style.marginTop = "12px";
+
+        adminDeleteButton.addEventListener("click", async () => {
+          if (
+            adminDeleteButton.disabled ||
+            !currentUser ||
+            currentUser.id !== marketListingAdminUserId
+          ) {
+            return;
+          }
+
+          if (!confirm(
+            "管理者権限でこの商品を削除しますか？\n写真や関連するコメント・返信も削除されます。\n削除後は元に戻せません。"
+          )) {
+            return;
+          }
+
+          adminDeleteButton.disabled = true;
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (
+              authError ||
+              !user ||
+              user.id !== marketListingAdminUserId ||
+              !(await checkIsAdmin()) ||
+              currentUser?.id !== user.id
+            ) {
+              throw new Error("管理者権限を確認できませんでした。");
+            }
+
+            const {
+              data: deletedListing,
+              error
+            } = await db
+              .from("marketplace_listings")
+              .delete()
+              .eq("id", listing.id)
+              .eq("user_id", listing.user_id)
+              .select("id,image_path")
+              .single();
+
+            if (error) throw error;
+
+            let imageDeleteFailed = false;
+
+            if (deletedListing.image_path) {
+              try {
+                if (
+                  currentUser?.id !== user.id ||
+                  !(await checkIsAdmin()) ||
+                  !deletedListing.image_path.startsWith(
+                    listing.user_id + "/"
+                  )
+                ) {
+                  throw new Error("写真の削除権限を確認できませんでした。");
+                }
+
+                const {
+                  data: removedImages,
+                  error: imageError
+                } = await db.storage
+                  .from("marketplace-images")
+                  .remove([deletedListing.image_path]);
+
+                if (imageError) throw imageError;
+
+                if (!removedImages || removedImages.length === 0) {
+                  throw new Error("写真の削除を確認できませんでした。");
+                }
+
+              } catch (cleanupError) {
+                console.error(cleanupError);
+                imageDeleteFailed = true;
+              }
+            }
+
+            card.remove();
+
+            if (imageDeleteFailed) {
+              alert("商品を削除しましたが、写真の削除を確認できませんでした。");
+            } else {
+              alert("管理者権限で商品を削除しました。");
+            }
+
+          } catch (error) {
+            console.error(error);
+            alert("管理者による商品の削除結果を確認できませんでした。");
+
+          } finally {
+            adminDeleteButton.disabled = false;
+            await loadMarketListings();
+          }
+        });
+
+        card.appendChild(adminDeleteButton);
+      }
       container.appendChild(card);
     }
 
