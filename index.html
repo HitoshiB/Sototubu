@@ -606,7 +606,33 @@
         <textarea id="marketEditDescription"
           rows="6"
           maxlength="2000" required></textarea>
+　　　　　          <!-- 売買：商品写真の差し替え -->
+        <div id="marketEditPhotoArea">
 
+          <p><strong>現在の商品写真</strong></p>
+
+          <div id="marketEditCurrentImage"></div>
+
+          <label for="marketEditImage">
+            新しい写真（任意・1枚）
+          </label>
+
+          <input type="file" id="marketEditImage"
+            accept="image/*">
+
+          <div id="marketEditImagePreview"></div>
+
+          <p style="font-size: 13px; color: #666; line-height: 1.6;">
+            ※新しい写真を選択しない場合は、現在の写真が維持されます。
+            写真は自動的に圧縮されます。
+          </p>
+
+          <button id="marketEditImageReset"
+            type="button" hidden>
+            写真の変更を取り消す
+          </button>
+
+        </div>
         <button id="marketEditSave" type="submit">
           保存する
         </button>
