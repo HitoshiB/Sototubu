@@ -2157,7 +2157,7 @@ if (currentUser && currentUser.id !== comment.user_id) {
 let currentMarketRoomListing = null;
 let marketRoomGeneration = 0;
 
-function openMarketRoom(listing) {
+function openMarketRoom(listing, imageUrl) {
   if (!currentUser || !listing || !listing.id) {
     return;
   }
@@ -2210,7 +2210,25 @@ originalListing.append(
   listingDescription,
   listingStatus
 );
+/* 売買チャット：商品写真の表示 */
+if (imageUrl) {
+  const listingImage = document.createElement("img");
 
+  listingImage.src = imageUrl;
+  listingImage.alt = "商品写真";
+  listingImage.decoding = "async";
+  listingImage.style.display = "block";
+  listingImage.style.width = "180px";
+  listingImage.style.maxWidth = "100%";
+  listingImage.style.height = "auto";
+  listingImage.style.borderRadius = "8px";
+  listingImage.style.marginTop = "10px";
+
+  originalListing.insertBefore(
+    listingImage,
+    listingPrice
+  );
+}
 messages.appendChild(originalListing);
   document.querySelector(".mainLayout").hidden = true;
 
@@ -2494,7 +2512,7 @@ marketRoomButton.textContent = "チャットルームを開く";
 marketRoomButton.style.marginTop = "10px";
 
 marketRoomButton.addEventListener("click", () => {
-  openMarketRoom(listing);
+  openMarketRoom(listing, imageUrl);
 });
 
 card.appendChild(marketRoomButton);
