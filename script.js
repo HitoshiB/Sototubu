@@ -1689,7 +1689,53 @@ async function loadMarketListings() {
       });
 
       card.appendChild(detailButton);
-            /* 売買：投稿者本人の商品編集ボタン */
+              /* 売買：コメント表示ボタン */
+      const commentButton = document.createElement("button");
+      commentButton.type = "button";
+      commentButton.textContent = "コメントを見る ▼";
+      commentButton.style.marginTop = "10px";
+      commentButton.setAttribute("aria-expanded", "false");
+
+      const commentSection = document.createElement("div");
+      commentSection.hidden = true;
+      commentSection.style.marginTop = "12px";
+      commentSection.style.padding = "10px";
+      commentSection.style.border = "1px solid #ddd";
+      commentSection.style.borderRadius = "8px";
+
+      const commentList = document.createElement("div");
+      commentSection.appendChild(commentList);
+
+      let isLoadingComments = false;
+
+      commentButton.addEventListener("click", async () => {
+        const expanded = commentSection.hidden;
+
+        commentSection.hidden = !expanded;
+
+        commentButton.textContent = expanded
+          ? "コメントを閉じる ▲"
+          : "コメントを見る ▼";
+
+        commentButton.setAttribute(
+          "aria-expanded",
+          String(expanded)
+        );
+
+        if (expanded && !isLoadingComments) {
+          isLoadingComments = true;
+
+          try {
+            await loadMarketComments(listing.id, commentList);
+          } finally {
+            isLoadingComments = false;
+          }
+        }
+      });
+
+      card.appendChild(commentButton);
+      card.appendChild(commentSection);
+        /* 売買：投稿者本人の商品編集ボタン */
       if (currentUser && listing.user_id === currentUser.id) {
 
         const editButton = document.createElement("button");
