@@ -2370,7 +2370,7 @@ messages.appendChild(originalListing);
     } catch (error) {
       console.error(error);
 
-      if (isCurrentMarketRoom()) {
+        if (isLatestMarketMessageLoad()) {
         loading.textContent = "メッセージの取得に失敗しました。";
       }
     }
