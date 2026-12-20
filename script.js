@@ -2379,8 +2379,75 @@ messages.appendChild(originalListing);
             editButton.type = "button";
             editButton.textContent = "編集";
 
-            editButton.addEventListener("click", event => {
+                        editButton.addEventListener("click", async event => {
               event.stopPropagation();
+
+              if (editButton.disabled ||
+                  !isCurrentMarketRoom() ||
+                  currentUser.id !== comment.user_id) {
+                return;
+              }
+
+              const result = prompt(
+                "メッセージを編集してください（280文字以内）",
+                comment.content
+              );
+
+              if (result === null) return;
+
+              const newContent = result.trim();
+
+              if (!newContent || newContent.length > 280) {
+                alert("メッセージは1文字以上280文字以内で入力してください。");
+                return;
+              }
+
+              if (newContent === comment.content) return;
+
+              editButton.disabled = true;
+
+              try {
+                const {
+                  data: { user },
+                  error: authError
+                } = await db.auth.getUser();
+
+                if (!isCurrentMarketRoom()) return;
+
+                if (authError ||
+                    !user ||
+                    user.id !== comment.user_id) {
+                  throw new Error("ログイン情報を確認できませんでした。");
+                }
+
+                const { error } = await db
+                  .from("marketplace_comments")
+                  .update({ content: newContent })
+                  .eq("id", comment.id)
+                  .eq("listing_id", listing.id)
+                  .eq("user_id", user.id)
+                  .eq("updated_at", comment.updated_at)
+                  .select("id")
+                  .single();
+
+                if (error) throw error;
+
+                if (isCurrentMarketRoom()) {
+                  await loadMarketRoomMessages();
+                }
+
+              } catch (error) {
+                console.error(error);
+
+                if (isCurrentMarketRoom()) {
+                  alert("編集結果を確認できませんでした。最新のメッセージを確認してください。");
+
+                  await loadMarketRoomMessages();
+                }
+
+              } finally {
+                editButton.disabled = false;
+              }
             });
 
             menu.appendChild(editButton);
