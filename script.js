@@ -2275,7 +2275,7 @@ messages.appendChild(originalListing);
         .order("id", { ascending: false })
         .limit(30);
 
-      if (!isCurrentMarketRoom()) return;
+      if (!isLatestMarketMessageLoad()) return;
       if (error) throw error;
 
       if (!data || data.length === 0) {
