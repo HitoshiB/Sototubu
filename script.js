@@ -1846,6 +1846,88 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
 
         commentCard.appendChild(deleteCommentButton);
       }
+            /* 売買：管理者専用コメント削除機能 */
+      if (
+        canModerateMarketComments &&
+        currentUser &&
+        currentUser.id === marketCommentAdminUserId &&
+        comment.user_id !== currentUser.id
+      ) {
+        const adminDeleteButton = document.createElement("button");
+
+        adminDeleteButton.type = "button";
+        adminDeleteButton.textContent = "管理者削除";
+        adminDeleteButton.className = "jobDeleteButton";
+        adminDeleteButton.style.backgroundColor = "#fee2e2";
+        adminDeleteButton.style.color = "#b91c1c";
+        adminDeleteButton.style.border = "1px solid #fecaca";
+        adminDeleteButton.style.width = "116px";
+        adminDeleteButton.style.marginLeft = "6px";
+
+        adminDeleteButton.addEventListener("click", async () => {
+          if (
+            adminDeleteButton.disabled ||
+            !currentUser ||
+            currentUser.id !== marketCommentAdminUserId
+          ) {
+            return;
+          }
+
+          if (!confirm("管理者権限でこのコメントを削除しますか？")) {
+            return;
+          }
+
+          adminDeleteButton.disabled = true;
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (
+              authError ||
+              !user ||
+              user.id !== marketCommentAdminUserId ||
+              !(await checkIsAdmin())
+            ) {
+              throw new Error("管理者権限を確認できませんでした。");
+            }
+
+            const { error } = await db
+              .from("marketplace_comments")
+              .delete()
+              .eq("id", comment.id)
+              .eq("listing_id", listingId)
+              .eq("updated_at", comment.updated_at)
+              .select("id")
+              .single();
+
+            if (error) throw error;
+
+            await loadMarketComments(
+              listingId,
+              container,
+              listingStatus
+            );
+
+          } catch (error) {
+            console.error(error);
+            alert("管理者削除の結果を確認できませんでした。");
+
+            await loadMarketComments(
+              listingId,
+              container,
+              listingStatus
+            );
+
+          } finally {
+            adminDeleteButton.disabled = false;
+          }
+        });
+
+        commentCard.appendChild(adminDeleteButton);
+      }
       container.appendChild(commentCard);
     }
 
