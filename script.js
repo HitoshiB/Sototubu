@@ -2122,6 +2122,28 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
 
         commentCard.appendChild(adminDeleteButton);
       }
+      /* 売買：コメント・返信の通報ボタン */
+if (currentUser && currentUser.id !== comment.user_id) {
+  const reportCommentButton = document.createElement("button");
+
+  reportCommentButton.type = "button";
+  reportCommentButton.textContent = "通報する";
+  reportCommentButton.style.backgroundColor = "#f3f4f6";
+  reportCommentButton.style.color = "#6b7280";
+  reportCommentButton.style.border = "1px solid #d1d5db";
+  reportCommentButton.style.fontSize = "13px";
+  reportCommentButton.style.marginTop = "8px";
+  reportCommentButton.style.marginLeft = "6px";
+
+  reportCommentButton.addEventListener("click", async () => {
+    await reportContent(
+      "marketplace_comments",
+      comment.id
+    );
+  });
+
+  commentCard.appendChild(reportCommentButton);
+}
       container.appendChild(commentCard);
     }
 
