@@ -2156,7 +2156,16 @@ if (currentUser && currentUser.id !== comment.user_id) {
 /* 売買：商品チャットルームの画面切り替え */
 let currentMarketRoomListing = null;
 let marketRoomGeneration = 0;
+/* 売買：リアルタイム通信の管理 */
+let marketRoomChannel = null;
 
+function stopMarketRoomRealtime() {
+  if (marketRoomChannel) {
+    const channel = marketRoomChannel;
+    marketRoomChannel = null;
+    db.removeChannel(channel);
+  }
+}
 function openMarketRoom(listing, imageUrl) {
   if (!currentUser || !listing || !listing.id) {
     return;
