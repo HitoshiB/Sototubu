@@ -1512,6 +1512,76 @@ async function loadMarketListings() {
         img.style.maxWidth = "100%";
         img.style.height = "auto";
         img.style.borderRadius = "8px";
+                /* 商品写真の拡大表示 */
+        img.style.cursor = "zoom-in";
+        img.tabIndex = 0;
+        img.setAttribute("role", "button");
+        img.setAttribute("aria-label", "商品写真を拡大");
+
+        const openImage = () => {
+          if (document.getElementById("marketImageOverlay")) return;
+
+          const overlay = document.createElement("div");
+          overlay.id = "marketImageOverlay";
+
+          overlay.style.cssText = `
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+          `;
+
+          const enlargedImage = document.createElement("img");
+          enlargedImage.src = imageUrl;
+          enlargedImage.alt = "商品の拡大写真";
+          enlargedImage.style.maxWidth = "95vw";
+          enlargedImage.style.maxHeight = "90vh";
+          enlargedImage.style.objectFit = "contain";
+
+          const closeButton = document.createElement("button");
+          closeButton.type = "button";
+          closeButton.textContent = "閉じる ×";
+          closeButton.style.cssText = `
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            z-index: 1;
+          `;
+
+          const closeImage = () => {
+            overlay.remove();
+            document.removeEventListener("keydown", handleEscape);
+            img.focus();
+          };
+
+          const handleEscape = (event) => {
+            if (event.key === "Escape") closeImage();
+          };
+
+          closeButton.addEventListener("click", closeImage);
+
+          overlay.addEventListener("click", (event) => {
+            if (event.target === overlay) closeImage();
+          });
+
+          overlay.appendChild(enlargedImage);
+          overlay.appendChild(closeButton);
+          document.body.appendChild(overlay);
+          document.addEventListener("keydown", handleEscape);
+          closeButton.focus();
+        };
+
+        img.addEventListener("click", openImage);
+
+        img.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            openImage();
+          }
+        });
         card.appendChild(img);
       }
 
