@@ -1705,7 +1705,46 @@ async function loadMarketListings() {
 
       const commentList = document.createElement("div");
       commentSection.appendChild(commentList);
+            /* 売買：コメント投稿フォーム */
+      const commentForm = document.createElement("form");
+      commentForm.style.marginTop = "12px";
 
+      const commentInput = document.createElement("textarea");
+      commentInput.placeholder = "コメントを入力してください";
+      commentInput.setAttribute("aria-label", "コメント本文");
+      commentInput.maxLength = 280;
+      commentInput.rows = 3;
+      commentInput.required = true;
+      commentInput.style.width = "100%";
+      commentInput.style.boxSizing = "border-box";
+
+      const commentCount = document.createElement("p");
+      commentCount.textContent = "0 / 280文字";
+      commentCount.style.fontSize = "12px";
+      commentCount.style.color = "#666";
+      commentCount.style.textAlign = "right";
+
+      const commentSubmitButton = document.createElement("button");
+      commentSubmitButton.type = "submit";
+      commentSubmitButton.textContent = "コメントを投稿する";
+      commentSubmitButton.disabled = true;
+
+      commentInput.addEventListener("input", () => {
+        commentCount.textContent =
+          commentInput.value.length + " / 280文字";
+      });
+
+      commentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+      });
+
+      commentForm.appendChild(commentInput);
+      commentForm.appendChild(commentCount);
+      commentForm.appendChild(commentSubmitButton);
+
+      if (currentUser && listing.status === "available") {
+        commentSection.appendChild(commentForm);
+      }
       let isLoadingComments = false;
 
       commentButton.addEventListener("click", async () => {
