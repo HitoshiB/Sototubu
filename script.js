@@ -1847,13 +1847,15 @@ async function loadMarketListings() {
           String(expanded)
         );
 
-        if (expanded && !isLoadingComments) {
+                if (expanded && !isLoadingComments) {
           isLoadingComments = true;
+          updateCommentForm();
 
           try {
             await loadMarketComments(listing.id, commentList);
           } finally {
             isLoadingComments = false;
+            updateCommentForm();
           }
         }
       });
