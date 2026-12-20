@@ -2614,6 +2614,81 @@ messages.appendChild(originalListing);
             });
 
             replyMenu.appendChild(reportButton);
+                        /* 売買チャット：管理者専用削除 */
+            marketRoomAdminCheck.then(canModerate => {
+              if (!canModerate ||
+                  !isCurrentMarketRoom() ||
+                  !replyMenu.isConnected ||
+                  comment.user_id === expectedUserId) {
+                return;
+              }
+
+              const adminDeleteButton =
+                document.createElement("button");
+
+              adminDeleteButton.type = "button";
+              adminDeleteButton.textContent = "管理者削除";
+              adminDeleteButton.style.color = "#b91c1c";
+
+              adminDeleteButton.addEventListener("click", async event => {
+                event.stopPropagation();
+
+                if (adminDeleteButton.disabled ||
+                    !isCurrentMarketRoom()) {
+                  return;
+                }
+
+                if (!confirm("管理者権限でこのメッセージを削除しますか？")) {
+                  return;
+                }
+
+                adminDeleteButton.disabled = true;
+
+                try {
+                  const {
+                    data: { user },
+                    error: authError
+                  } = await db.auth.getUser();
+
+                  if (authError ||
+                      !user ||
+                      user.id !== expectedUserId ||
+                      !(await checkIsAdmin()) ||
+                      !isCurrentMarketRoom()) {
+                    throw new Error("管理者権限を確認できませんでした。");
+                  }
+
+                  const { error } = await db
+                    .from("marketplace_comments")
+                    .delete()
+                    .eq("id", comment.id)
+                    .eq("listing_id", listing.id)
+                    .eq("updated_at", comment.updated_at)
+                    .select("id")
+                    .single();
+
+                  if (error) throw error;
+
+                  if (isCurrentMarketRoom()) {
+                    await loadMarketRoomMessages();
+                  }
+
+                } catch (error) {
+                  console.error(error);
+
+                  if (isCurrentMarketRoom()) {
+                    alert("管理者削除の結果を確認できませんでした。");
+
+                    await loadMarketRoomMessages();
+                  }
+
+                } finally {
+                  adminDeleteButton.disabled = false;
+                }
+              });
+
+              replyMenu.appendChild(adminDeleteButton);
+            });
           }
 
           if (listing.status !== "available") {
