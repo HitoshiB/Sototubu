@@ -1667,11 +1667,11 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
 
             replyInput.value = "";
 
-            await loadMarketComments(
+              await loadMarketComments(
               listingId,
-              container
+              container,
+              listingStatus
             );
-
           } catch (error) {
             console.error(error);
 
