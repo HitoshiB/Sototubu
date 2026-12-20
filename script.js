@@ -2358,7 +2358,27 @@ async function loadMarketListings() {
       });
 
       card.appendChild(detailButton);
-              /* 売買：コメント表示ボタン */
+      /* 売買：商品通報ボタン */
+if (currentUser && currentUser.id !== listing.user_id) {
+  const reportButton = document.createElement("button");
+  reportButton.type = "button";
+  reportButton.textContent = "通報する";
+  reportButton.style.marginTop = "10px";
+  reportButton.style.backgroundColor = "#f3f4f6";
+  reportButton.style.color = "#6b7280";
+  reportButton.style.border = "1px solid #d1d5db";
+  reportButton.style.fontSize = "13px";
+
+  reportButton.addEventListener("click", async () => {
+    await reportContent(
+      "marketplace_listings",
+      listing.id
+    );
+  });
+
+  card.appendChild(reportButton);
+}    
+           /* 売買：コメント表示ボタン */
       const commentButton = document.createElement("button");
       commentButton.type = "button";
       commentButton.textContent = "コメントを見る ▼";
