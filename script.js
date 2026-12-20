@@ -2686,6 +2686,15 @@ messages.appendChild(originalListing);
       },
       refreshMarketRoomMessages
     )
+        .on(
+      "postgres_changes",
+      {
+        event: "DELETE",
+        schema: "public",
+        table: "marketplace_comments"
+      },
+      refreshMarketRoomMessages
+    )
     .subscribe((status) => {
       if (status === "SUBSCRIBED") {
         refreshMarketRoomMessages();
