@@ -1681,13 +1681,8 @@ async function loadMarketListings() {
 
           currentImageArea.replaceChildren();
 
-          document.getElementById("marketEditImage").value = "";
-
-          document.getElementById("marketEditImagePreview")
-            .replaceChildren();
-
-          document.getElementById("marketEditImageReset").hidden = true;
-
+                    resetMarketEditImage();
+          
           if (imageUrl) {
             const currentImage = document.createElement("img");
 
