@@ -2255,7 +2255,11 @@ messages.appendChild(originalListing);
   let marketMessageLoadId = 0;
   async function loadMarketRoomMessages() {
         if (!isCurrentMarketRoom()) return;
+        const loadId = ++marketMessageLoadId;
 
+    const isLatestMarketMessageLoad = () =>
+      isCurrentMarketRoom() &&
+      loadId === marketMessageLoadId;
     messages.replaceChildren(originalListing);
     const loading = document.createElement("p");
     loading.textContent = "メッセージを読み込み中...";
