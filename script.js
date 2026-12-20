@@ -2172,6 +2172,7 @@ function openMarketRoom(listing, imageUrl) {
   }
 
   marketRoomGeneration++;
+    stopMarketRoomRealtime();
   currentMarketRoomListing = listing;
 
   const room = document.getElementById("marketRoomSection");
