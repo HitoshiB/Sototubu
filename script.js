@@ -1762,7 +1762,7 @@ async function loadMarketComments(listingId, container, listingStatus = null) {
 
             if (error) throw error;
 
-            await loadMarketComments(listingId, container);
+                        await loadMarketComments(listingId, container, listingStatus);
 
           } catch (error) {
             console.error(error);
