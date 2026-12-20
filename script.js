@@ -2357,6 +2357,36 @@ messages.appendChild(originalListing);
           });
 
         bubble.append(content, time);
+                /* 売買チャット：本人の操作メニュー */
+        if (comment.user_id === expectedUserId) {
+          bubble.addEventListener("click", () => {
+            if (!isCurrentMarketRoom()) return;
+
+            const existingMenu =
+              bubble.querySelector(".chatActions");
+
+            if (existingMenu) {
+              existingMenu.remove();
+              return;
+            }
+
+            const menu = document.createElement("div");
+            menu.className = "chatActions";
+
+            const editButton =
+              document.createElement("button");
+
+            editButton.type = "button";
+            editButton.textContent = "編集";
+
+            editButton.addEventListener("click", event => {
+              event.stopPropagation();
+            });
+
+            menu.appendChild(editButton);
+            bubble.appendChild(menu);
+          });
+        }
         fragment.appendChild(bubble);
       }
 
