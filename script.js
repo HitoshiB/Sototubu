@@ -111,6 +111,199 @@ let profile = { name: "", country: "", city: "", status: "在住" };
 let posts = [];
 let currentUser = null;
 let db = null;
+/* 共通：投稿の通報処理 */
+
+let isReportSubmitting = false;
+
+async function reportContent(targetTable, targetId) {
+
+  if (isReportSubmitting) return;
+
+  if (!db || !currentUser) {
+
+    alert("通報するにはログインしてください。");
+
+    return;
+
+  }
+
+  const expectedUserId = currentUser.id;
+
+  const reasons = {
+
+    "1": "spam",
+
+    "2": "fraud",
+
+    "3": "harassment",
+
+    "4": "inappropriate",
+
+    "5": "other"
+
+  };
+
+  const choice = prompt(
+
+    "通報理由を番号で選択してください。\n\n" +
+
+    "1：スパム・迷惑投稿\n" +
+
+    "2：詐欺・虚偽情報\n" +
+
+    "3：誹謗中傷・嫌がらせ\n" +
+
+    "4：不適切な内容\n" +
+
+    "5：その他"
+
+  );
+
+  if (choice === null) return;
+
+  const reason = reasons[choice.trim()];
+
+  if (!Object.values(reasons).includes(reason)) {
+
+    alert("1〜5の番号を入力してください。");
+
+    return;
+
+  }
+
+  const details = prompt(
+
+    "補足説明を入力してください。\n" +
+
+    "最大500文字・入力は任意です。",
+
+    ""
+
+  );
+
+  if (details === null) return;
+
+  if (Array.from(details).length > 500) {
+
+    alert("補足説明は500文字以内にしてください。");
+
+    return;
+
+  }
+
+  if (!confirm("この投稿を通報しますか？")) {
+
+    return;
+
+  }
+
+  isReportSubmitting = true;
+
+  try {
+
+    const {
+
+      data: { user },
+
+      error: authError
+
+    } = await db.auth.getUser();
+
+    if (
+
+      authError ||
+
+      !user ||
+
+      user.id !== expectedUserId ||
+
+      currentUser?.id !== expectedUserId
+
+    ) {
+
+      throw new Error("Login required");
+
+    }
+
+    const { error } = await db
+
+      .from("reports")
+
+      .insert({
+
+        target_table: targetTable,
+
+        target_id: targetId,
+
+        reason: reason,
+
+        details: details.trim()
+
+      });
+
+    if (error) throw error;
+
+    alert(
+
+      "通報を受け付けました。\n" +
+
+      "管理者が内容を確認します。"
+
+    );
+
+  } catch (error) {
+
+    console.error("Report error:", error);
+
+    if (error.code === "23505") {
+
+      alert("この投稿は既に通報しています。");
+
+    } else if (
+
+      error.message === "Hourly report limit reached"
+
+    ) {
+
+      alert("1時間あたりの通報上限に達しました。");
+
+    } else if (
+
+      error.message === "Daily report limit reached"
+
+    ) {
+
+      alert("24時間あたりの通報上限に達しました。");
+
+    } else if (
+
+      error.message === "Cannot report your own post"
+
+    ) {
+
+      alert("自分の投稿は通報できません。");
+
+    } else if (
+
+      error.message === "Invalid report target"
+
+    ) {
+
+      alert("通報対象の投稿を確認できません。");
+
+    } else {
+
+      alert("通報結果を確認できませんでした。");
+
+    }
+
+  } finally {
+
+    isReportSubmitting = false;
+
+  }
+
+}
 async function checkIsAdmin() {
   if (!db || !currentUser) return false;
 
