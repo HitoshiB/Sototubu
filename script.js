@@ -1417,6 +1417,136 @@ document.getElementById("marketChangeLocation").addEventListener("click", () => 
 
   document.getElementById("marketListingToggleButton").hidden = true;
 });
+/* 売買：商品一覧の取得・表示 */
+let marketLoadRequestId = 0;
+
+async function loadMarketListings() {
+  const requestId = ++marketLoadRequestId;
+  const container = document.getElementById("marketListings");
+  const country = document.getElementById("marketCountry").value;
+  const city = document.getElementById("marketCity").value.trim();
+
+  container.replaceChildren();
+
+  if (!country) {
+    container.textContent = "国を選択してください。";
+    return;
+  }
+
+  container.textContent = "商品情報を読み込み中...";
+
+  const isCurrentRequest = () =>
+    requestId === marketLoadRequestId &&
+    country === document.getElementById("marketCountry").value &&
+    city === document.getElementById("marketCity").value.trim() &&
+    document.getElementById("marketLocationForm").hidden;
+
+  try {
+    let query = db
+      .from("marketplace_listings")
+      .select("id,user_id,title,price,description,country,city,image_path,status,created_at")
+      .eq("country", country)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(30);
+
+    if (city) {
+      query = query.eq("city", city);
+    }
+
+    const { data, error } = await query;
+
+    if (!isCurrentRequest()) return;
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.textContent = "まだ商品情報がありません。";
+      return;
+    }
+
+    const imagePaths = [...new Set(
+      data.map(item => item.image_path).filter(Boolean)
+    )];
+
+    const signedImageUrls = new Map();
+
+    if (imagePaths.length > 0) {
+      const { data: images, error: imageError } = await db.storage
+        .from("marketplace-images")
+        .createSignedUrls(imagePaths, 3600);
+
+      if (imageError) {
+        console.error(imageError);
+      }
+
+      for (const image of images || []) {
+        if (image.path && image.signedUrl) {
+          signedImageUrls.set(image.path, image.signedUrl);
+        }
+      }
+    }
+
+    if (!isCurrentRequest()) return;
+
+    container.replaceChildren();
+
+    for (const listing of data) {
+      const card = document.createElement("div");
+      card.className = "post";
+
+      const title = document.createElement("h3");
+      title.textContent = listing.title;
+      card.appendChild(title);
+
+      const imageUrl = signedImageUrls.get(listing.image_path);
+
+      if (imageUrl) {
+        const img = document.createElement("img");
+        img.src = imageUrl;
+        img.alt = "商品写真";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.style.width = "180px";
+        img.style.maxWidth = "100%";
+        img.style.height = "auto";
+        img.style.borderRadius = "8px";
+        card.appendChild(img);
+      }
+
+      const price = document.createElement("p");
+      price.textContent = "値段：" + listing.price;
+      price.style.fontWeight = "bold";
+      card.appendChild(price);
+
+      const status = document.createElement("p");
+      status.textContent =
+        listing.status === "available" ? "販売中" : "売却済み";
+      status.style.color =
+        listing.status === "available" ? "#15803d" : "#6b7280";
+      card.appendChild(status);
+
+      const location = document.createElement("p");
+      location.textContent = listing.country + " / " + listing.city;
+      card.appendChild(location);
+
+      const description = document.createElement("p");
+      description.textContent = listing.description;
+      description.style.whiteSpace = "pre-wrap";
+      description.style.overflowWrap = "anywhere";
+      card.appendChild(description);
+
+      container.appendChild(card);
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    if (isCurrentRequest()) {
+      container.textContent = "商品情報の取得に失敗しました。";
+    }
+  }
+}
 /* 部屋情報の一覧取得・表示 */
 async function loadHousingListings() {
   const container = document.getElementById("housingListings");
