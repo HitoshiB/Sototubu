@@ -2251,7 +2251,8 @@ messages.appendChild(originalListing);
     currentMarketRoomListing?.id === listing.id &&
     currentUser?.id === expectedUserId &&
     !room.hidden;
-
+       /* 売買チャット：読み込み番号の管理 */
+  let marketMessageLoadId = 0;
   async function loadMarketRoomMessages() {
         if (!isCurrentMarketRoom()) return;
 
