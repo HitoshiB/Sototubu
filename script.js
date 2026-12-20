@@ -2478,6 +2478,131 @@ document.getElementById("marketImage").addEventListener("change", async (event) 
     submitButton.disabled = true;
   }
 });
+/* 売買：商品情報の投稿・保存 */
+let isMarketSubmitting = false;
+
+document.getElementById("marketPostForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (isMarketSubmitting || isMarketImageCompressing) return;
+
+  if (!currentUser) {
+    alert("ログインしてください。");
+    return;
+  }
+
+  const country = document.getElementById("marketCountry").value;
+  const city = document.getElementById("marketCity").value.trim();
+
+  const marketData = {
+    title: document.getElementById("marketTitle").value.trim(),
+    price: document.getElementById("marketPrice").value.trim(),
+    description: document.getElementById("marketDescription").value.trim(),
+    country: country,
+    city: city
+  };
+
+  if (!marketData.title ||
+      !marketData.price ||
+      !marketData.description ||
+      !country || !city ||
+      !document.getElementById("marketLocationForm").hidden ||
+      document.getElementById("marketPostSection").hidden) {
+    alert("必須項目をすべて入力してください。");
+    return;
+  }
+
+  if (!compressedMarketImage) {
+    alert("商品写真を選択してください。");
+    return;
+  }
+
+  const imageFile = compressedMarketImage;
+  const expectedUserId = currentUser.id;
+
+  const submitButton = document.getElementById("marketSubmitButton");
+  const imageInput = document.getElementById("marketImage");
+  const changeButton = document.getElementById("marketChangeLocation");
+  const toggleButton = document.getElementById("marketListingToggleButton");
+
+  isMarketSubmitting = true;
+
+  submitButton.disabled = true;
+  submitButton.textContent = "投稿中...";
+  imageInput.disabled = true;
+  changeButton.disabled = true;
+  toggleButton.disabled = true;
+
+  let uploadedImagePath = null;
+  let insertAttempted = false;
+
+  try {
+    const { data: { user }, error: authError } =
+      await db.auth.getUser();
+
+    if (authError || !user || user.id !== expectedUserId) {
+      throw new Error("ログイン情報を確認できませんでした。");
+    }
+
+    uploadedImagePath = await uploadListingImage(
+      "marketplace-images",
+      imageFile
+    );
+
+    if (!uploadedImagePath.startsWith(expectedUserId + "/")) {
+      throw new Error("投稿者情報が変更されました。");
+    }
+
+    marketData.image_path = uploadedImagePath;
+
+    insertAttempted = true;
+
+    const { error } = await db
+      .from("marketplace_listings")
+      .insert(marketData);
+
+    if (error) throw error;
+
+    resetMarketPostForm();
+
+    alert("商品を投稿しました。");
+
+  } catch (error) {
+    console.error(error);
+
+    if (insertAttempted) {
+      resetMarketPostForm();
+
+      alert(
+        "投稿結果を確認できませんでした。" +
+        "再投稿する前に登録状況を確認してください。"
+      );
+
+    } else {
+      if (uploadedImagePath) {
+        try {
+          await deleteListingImage(
+            "marketplace-images",
+            uploadedImagePath
+          );
+        } catch (cleanupError) {
+          console.error(cleanupError);
+        }
+      }
+
+      alert("商品の投稿に失敗しました。");
+    }
+
+  } finally {
+    isMarketSubmitting = false;
+
+    submitButton.textContent = "投稿する";
+    submitButton.disabled = true;
+    imageInput.disabled = false;
+    changeButton.disabled = false;
+    toggleButton.disabled = false;
+  }
+});
 /* 部屋探し：写真の枚数・容量制限と圧縮 */
 let compressedHousingImages = [];
 
