@@ -1738,6 +1738,89 @@ async function loadMarketListings() {
     }
   }
 }
+/* 売買：差し替え写真の圧縮・プレビュー */
+let compressedMarketEditImage = null;
+
+document.getElementById("marketEditImage").addEventListener("change", async (event) => {
+  const input = event.target;
+  const preview = document.getElementById("marketEditImagePreview");
+  const saveButton = document.getElementById("marketEditSave");
+  const cancelButton = document.getElementById("marketEditCancel");
+  const resetButton = document.getElementById("marketEditImageReset");
+
+  if (saveButton.disabled) return;
+
+  compressedMarketEditImage = null;
+  preview.replaceChildren();
+  resetButton.hidden = true;
+
+  const file = input.files[0];
+
+  if (!file) return;
+
+  if (file.size > 10 * 1024 * 1024) {
+    alert("写真の容量は10MBまでです。");
+    input.value = "";
+    return;
+  }
+
+  input.disabled = true;
+  saveButton.disabled = true;
+  cancelButton.disabled = true;
+  resetButton.disabled = true;
+
+  try {
+    const compressed = await compressImage(file);
+
+    if (compressed.size > 200 * 1024) {
+      throw new Error("写真の容量が上限を超えています。");
+    }
+
+    const img = document.createElement("img");
+    const imageUrl = URL.createObjectURL(compressed);
+
+    img.alt = "差し替え写真のプレビュー";
+    img.style.width = "180px";
+    img.style.maxWidth = "100%";
+    img.style.height = "auto";
+    img.style.borderRadius = "8px";
+    img.style.marginTop = "10px";
+
+    img.onload = () => URL.revokeObjectURL(imageUrl);
+    img.onerror = () => URL.revokeObjectURL(imageUrl);
+    img.src = imageUrl;
+
+    preview.appendChild(img);
+
+    const sizeInfo = document.createElement("p");
+    sizeInfo.style.fontSize = "13px";
+
+    sizeInfo.textContent =
+      "圧縮前：" + Math.round(file.size / 1024) + "KB" +
+      " → 圧縮後：" + Math.round(compressed.size / 1024) + "KB";
+
+    preview.appendChild(sizeInfo);
+
+    compressedMarketEditImage = compressed;
+    resetButton.hidden = false;
+
+  } catch (error) {
+    console.error(error);
+
+    compressedMarketEditImage = null;
+    input.value = "";
+    preview.replaceChildren();
+    resetButton.hidden = true;
+
+    alert("写真の圧縮に失敗しました。");
+
+  } finally {
+    input.disabled = false;
+    saveButton.disabled = false;
+    cancelButton.disabled = false;
+    resetButton.disabled = false;
+  }
+});
 /* 売買：商品編集のキャンセル */
 document.getElementById("marketEditCancel").addEventListener("click", () => {
   const editForm = document.getElementById("marketEditForm");
