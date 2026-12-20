@@ -1357,6 +1357,57 @@ document.getElementById("marketApplyLocation").addEventListener("click", () => {
   document.getElementById("marketLocationForm").hidden = true;
   document.getElementById("marketChangeLocation").hidden = false;
 });
+/* 売買：商品投稿ボタンの表示 */
+document.getElementById("marketApplyLocation").addEventListener("click", () => {
+  const country = document.getElementById("marketCountry").value;
+  const city = document.getElementById("marketCity").value.trim();
+
+  if (!country) return;
+
+  document.getElementById("marketListingToggleButton").hidden = false;
+  document.getElementById("marketPostSection").hidden = true;
+  document.getElementById("marketListingToggleButton").textContent =
+    "＋ 商品を投稿する";
+});
+
+/* 売買：商品投稿フォームの開閉 */
+document.getElementById("marketListingToggleButton").addEventListener("click", () => {
+  if (!currentUser) {
+    alert("商品を投稿するにはログインしてください。");
+    return;
+  }
+
+  const country = document.getElementById("marketCountry").value;
+  const city = document.getElementById("marketCity").value.trim();
+  const section = document.getElementById("marketPostSection");
+  const button = document.getElementById("marketListingToggleButton");
+
+  if (!section.hidden) {
+    section.hidden = true;
+    button.textContent = "＋ 商品を投稿する";
+    return;
+  }
+
+  if (!country || !city ||
+      !document.getElementById("marketLocationForm").hidden) {
+    alert("投稿する国・都市を指定し、表示するボタンを押してください。");
+    return;
+  }
+
+  document.getElementById("marketPostLocation").textContent =
+    [country, city].join("・");
+
+  section.hidden = false;
+  button.textContent = "投稿フォームを閉じる";
+
+  section.scrollIntoView({ behavior: "smooth" });
+});
+
+/* 売買：表示先変更時に投稿フォームを閉じる */
+document.getElementById("marketChangeLocation").addEventListener("click", () => {
+  document.getElementById("marketPostSection").hidden = true;
+  document.getElementById("marketListingToggleButton").hidden = true;
+});
 /* 部屋情報の一覧取得・表示 */
 async function loadHousingListings() {
   const container = document.getElementById("housingListings");
