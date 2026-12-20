@@ -1440,11 +1440,42 @@ async function loadMarketComments(listingId, container) {
       return;
     }
 
+    /* コメント投稿者のニックネームを一括取得 */
+    const userIds = [
+      ...new Set(data.map(comment => comment.user_id))
+    ];
+
+    const profileMap = new Map();
+
+    const {
+      data: commentProfiles,
+      error: profileError
+    } = await db
+      .from("profiles")
+      .select("user_id,name")
+      .in("user_id", userIds);
+
+    if (profileError) {
+      console.error(profileError);
+    } else {
+      for (const item of commentProfiles || []) {
+        profileMap.set(item.user_id, item.name);
+      }
+    }
+
     for (const comment of [...data].reverse()) {
       const commentCard = document.createElement("div");
 
       commentCard.style.borderBottom = "1px solid #ddd";
       commentCard.style.padding = "10px 0";
+
+      const nickname = document.createElement("p");
+      nickname.style.fontWeight = "bold";
+      nickname.style.marginBottom = "4px";
+
+      nickname.textContent =
+        profileMap.get(comment.user_id) ||
+        "ユーザー";
 
       const date = document.createElement("p");
       date.style.fontSize = "12px";
@@ -1457,6 +1488,7 @@ async function loadMarketComments(listingId, container) {
       content.style.overflowWrap = "anywhere";
       content.textContent = comment.content;
 
+      commentCard.appendChild(nickname);
       commentCard.appendChild(date);
       commentCard.appendChild(content);
 
