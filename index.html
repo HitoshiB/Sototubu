@@ -577,7 +577,47 @@
         ＋ 商品を投稿する
       </button>
     </div>
+        <!-- 売買：商品編集フォーム -->
+    <div class="post" id="marketEditSection" hidden>
 
+      <h3>商品情報を編集する</h3>
+
+      <form id="marketEditForm">
+
+        <label for="marketEditTitle">タイトル（必須）</label>
+        <input type="text" id="marketEditTitle"
+          maxlength="100" required>
+
+        <label for="marketEditCountry">国（必須）</label>
+        <select id="marketEditCountry" required>
+          <option value="">国を選択してください</option>
+        </select>
+
+        <label for="marketEditCity">都市名（必須）</label>
+        <input type="text" id="marketEditCity"
+          maxlength="100" required>
+
+        <label for="marketEditPrice">値段（必須）</label>
+        <input type="text" id="marketEditPrice"
+          maxlength="50"
+          placeholder="例：£20、無料" required>
+
+        <label for="marketEditDescription">詳細（必須）</label>
+        <textarea id="marketEditDescription"
+          rows="6"
+          maxlength="2000" required></textarea>
+
+        <button id="marketEditSave" type="submit">
+          保存する
+        </button>
+
+        <button id="marketEditCancel" type="button">
+          キャンセル
+        </button>
+
+      </form>
+
+    </div>
     <div id="marketListings"></div>
 
   </div>
