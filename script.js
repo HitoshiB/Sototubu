@@ -2177,7 +2177,41 @@ function openMarketRoom(listing) {
 
   document.getElementById("marketRoomOriginalListing").textContent =
     listing.title;
+  /* 売買チャット：元の商品情報 */
+const originalListing = document.createElement("div");
+originalListing.className = "chatMessage";
+originalListing.style.flexShrink = "0";
 
+const listingLabel = document.createElement("div");
+listingLabel.className = "chatName";
+listingLabel.textContent = "商品情報";
+
+const listingTitle = document.createElement("strong");
+listingTitle.textContent = listing.title;
+
+const listingPrice = document.createElement("p");
+listingPrice.textContent = "値段：" + listing.price;
+listingPrice.style.fontWeight = "bold";
+
+const listingDescription = document.createElement("div");
+listingDescription.textContent = listing.description;
+
+const listingStatus = document.createElement("p");
+listingStatus.textContent =
+  listing.status === "available" ? "販売中" : "売却済み";
+
+listingStatus.style.color =
+  listing.status === "available" ? "#15803d" : "#64748b";
+
+originalListing.append(
+  listingLabel,
+  listingTitle,
+  listingPrice,
+  listingDescription,
+  listingStatus
+);
+
+messages.appendChild(originalListing);
   document.querySelector(".mainLayout").hidden = true;
 
   room.hidden = false;
