@@ -2451,6 +2451,77 @@ messages.appendChild(originalListing);
             });
 
             menu.appendChild(editButton);
+                        /* 売買チャット：メッセージ削除 */
+            const deleteButton =
+              document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.textContent = "削除";
+            deleteButton.style.color = "#dc2626";
+
+            deleteButton.addEventListener("click", async event => {
+              event.stopPropagation();
+
+              if (deleteButton.disabled ||
+                  editButton.disabled ||
+                  !isCurrentMarketRoom() ||
+                  currentUser.id !== comment.user_id) {
+                return;
+              }
+
+              if (!confirm("このメッセージを削除しますか？")) {
+                return;
+              }
+
+              deleteButton.disabled = true;
+              editButton.disabled = true;
+
+              try {
+                const {
+                  data: { user },
+                  error: authError
+                } = await db.auth.getUser();
+
+                if (!isCurrentMarketRoom()) return;
+
+                if (authError ||
+                    !user ||
+                    user.id !== comment.user_id) {
+                  throw new Error("ログイン情報を確認できませんでした。");
+                }
+
+                const { error } = await db
+                  .from("marketplace_comments")
+                  .delete()
+                  .eq("id", comment.id)
+                  .eq("listing_id", listing.id)
+                  .eq("user_id", user.id)
+                  .eq("updated_at", comment.updated_at)
+                  .select("id")
+                  .single();
+
+                if (error) throw error;
+
+                if (isCurrentMarketRoom()) {
+                  await loadMarketRoomMessages();
+                }
+
+              } catch (error) {
+                console.error(error);
+
+                if (isCurrentMarketRoom()) {
+                  alert("削除結果を確認できませんでした。最新のメッセージを確認してください。");
+
+                  await loadMarketRoomMessages();
+                }
+
+              } finally {
+                deleteButton.disabled = false;
+                editButton.disabled = false;
+              }
+            });
+
+            menu.appendChild(deleteButton);
             bubble.appendChild(menu);
           });
         }
