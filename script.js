@@ -2233,6 +2233,133 @@ messages.appendChild(originalListing);
   document.querySelector(".mainLayout").hidden = true;
 
   room.hidden = false;
+   /* 売買チャット：既存コメントを読み込む */
+  const generation = marketRoomGeneration;
+  const expectedUserId = currentUser.id;
+
+  const isCurrentMarketRoom = () =>
+    marketRoomGeneration === generation &&
+    currentMarketRoomListing?.id === listing.id &&
+    currentUser?.id === expectedUserId &&
+    !room.hidden;
+
+  async function loadMarketRoomMessages() {
+    const loading = document.createElement("p");
+    loading.textContent = "メッセージを読み込み中...";
+    loading.style.flexShrink = "0";
+    messages.appendChild(loading);
+
+    try {
+      const { data, error } = await db
+        .from("marketplace_comments")
+        .select("id,listing_id,user_id,content,created_at,updated_at,parent_comment_id")
+        .eq("listing_id", listing.id)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false })
+        .limit(30);
+
+      if (!isCurrentMarketRoom()) return;
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        loading.textContent = "まだメッセージはありません。";
+        return;
+      }
+
+      const userIds = [...new Set(
+        data.map(comment => comment.user_id)
+      )];
+
+      const { data: profiles, error: profileError } = await db
+        .from("profiles")
+        .select("user_id,name,country")
+        .in("user_id", userIds);
+
+      if (!isCurrentMarketRoom()) return;
+
+      const profileMap = new Map();
+
+      if (profileError) {
+        console.error(profileError);
+      } else {
+        for (const profile of profiles || []) {
+          profileMap.set(profile.user_id, profile);
+        }
+      }
+
+      const comments = [...data].reverse();
+      const commentIds = new Set(
+        comments.map(comment => comment.id)
+      );
+      const fragment = document.createDocumentFragment();
+
+      for (const comment of comments) {
+        const bubble = document.createElement("div");
+        bubble.className = "chatMessage";
+        bubble.style.flexShrink = "0";
+
+        if (comment.user_id === expectedUserId) {
+          bubble.classList.add("myMessage");
+        }
+
+        const profile = profileMap.get(comment.user_id);
+
+        const name = document.createElement("div");
+        name.className = "chatName";
+        name.textContent = [
+          profile?.country,
+          profile?.name || "ユーザー"
+        ].filter(Boolean).join(" ");
+
+        bubble.appendChild(name);
+
+        if (comment.parent_comment_id !== null) {
+          const reply = document.createElement("div");
+          reply.className = "chatName";
+          reply.textContent = commentIds.has(comment.parent_comment_id)
+            ? "↳ 返信"
+            : "↳ 返信（返信元は表示範囲外）";
+          bubble.appendChild(reply);
+        }
+
+        const content = document.createElement("div");
+        content.className = "chatContent";
+        content.textContent = comment.content;
+
+        const time = document.createElement("div");
+        time.className = "chatTime";
+        time.textContent = new Date(comment.created_at)
+          .toLocaleString("ja-JP", {
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false
+          });
+
+        bubble.append(content, time);
+        fragment.appendChild(bubble);
+      }
+
+      if (data.length === 30) {
+        loading.textContent = "最新30件を表示しています。";
+      } else {
+        loading.remove();
+      }
+
+      messages.appendChild(fragment);
+
+    } catch (error) {
+      console.error(error);
+
+      if (isCurrentMarketRoom()) {
+        loading.textContent = "メッセージの取得に失敗しました。";
+      }
+    }
+  }
+
+  return loadMarketRoomMessages();
 }
 
 function closeMarketRoom() {
