@@ -1491,7 +1491,82 @@ async function loadMarketComments(listingId, container) {
       commentCard.appendChild(nickname);
       commentCard.appendChild(date);
       commentCard.appendChild(content);
+　　　　      /* 売買：コメント編集機能 */
+      if (currentUser && comment.user_id === currentUser.id) {
 
+        const editCommentButton = document.createElement("button");
+        editCommentButton.type = "button";
+        editCommentButton.textContent = "編集";
+        editCommentButton.className = "jobEditButton";
+        editCommentButton.style.backgroundColor = "#dbeafe";
+        editCommentButton.style.color = "#1d4ed8";
+        editCommentButton.style.border = "1px solid #bfdbfe";
+        editCommentButton.style.width = "80px";
+
+        editCommentButton.addEventListener("click", async () => {
+          if (editCommentButton.disabled ||
+              !currentUser ||
+              currentUser.id !== comment.user_id) {
+            return;
+          }
+
+          const result = prompt(
+            "コメントを編集してください（280文字以内）",
+            comment.content
+          );
+
+          if (result === null) return;
+
+          const newContent = result.trim();
+
+          if (!newContent || newContent.length > 280) {
+            alert("コメントは1文字以上280文字以内で入力してください。");
+            return;
+          }
+
+          if (newContent === comment.content) return;
+
+          editCommentButton.disabled = true;
+
+          try {
+            const {
+              data: { user },
+              error: authError
+            } = await db.auth.getUser();
+
+            if (authError ||
+                !user ||
+                user.id !== comment.user_id) {
+              throw new Error("ログイン情報を確認できませんでした。");
+            }
+
+            const { error } = await db
+              .from("marketplace_comments")
+              .update({ content: newContent })
+              .eq("id", comment.id)
+              .eq("listing_id", listingId)
+              .eq("user_id", user.id)
+              .eq("updated_at", comment.updated_at)
+              .select("id")
+              .single();
+
+            if (error) throw error;
+
+            await loadMarketComments(listingId, container);
+
+          } catch (error) {
+            console.error(error);
+            alert("編集結果を確認できませんでした。最新のコメントを確認してください。");
+
+            await loadMarketComments(listingId, container);
+
+          } finally {
+            editCommentButton.disabled = false;
+          }
+        });
+
+        commentCard.appendChild(editCommentButton);
+      }
       container.appendChild(commentCard);
     }
 
