@@ -1821,6 +1821,24 @@ document.getElementById("marketEditImage").addEventListener("change", async (eve
     resetButton.disabled = false;
   }
 });
+/* 売買：差し替え写真の初期化 */
+function resetMarketEditImage() {
+  compressedMarketEditImage = null;
+
+  document.getElementById("marketEditImage").value = "";
+
+  document.getElementById("marketEditImagePreview")
+    .replaceChildren();
+
+  document.getElementById("marketEditImageReset").hidden = true;
+}
+
+/* 売買：写真変更の取り消し */
+document.getElementById("marketEditImageReset").addEventListener("click", () => {
+  if (document.getElementById("marketEditSave").disabled) return;
+
+  resetMarketEditImage();
+});
 /* 売買：商品編集のキャンセル */
 document.getElementById("marketEditCancel").addEventListener("click", () => {
   const editForm = document.getElementById("marketEditForm");
