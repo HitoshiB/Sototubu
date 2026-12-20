@@ -2453,7 +2453,18 @@ if (currentUser && currentUser.id !== listing.user_id) {
 
   card.appendChild(reportButton);
 }    
-           /* 売買：コメント表示ボタン */
+          /* 売買：チャットルームを開くボタン */
+const marketRoomButton = document.createElement("button");
+marketRoomButton.type = "button";
+marketRoomButton.textContent = "チャットルームを開く";
+marketRoomButton.style.marginTop = "10px";
+
+marketRoomButton.addEventListener("click", () => {
+  openMarketRoom(listing);
+});
+
+card.appendChild(marketRoomButton);
+          /* 売買：コメント表示ボタン */
       const commentButton = document.createElement("button");
       commentButton.type = "button";
       commentButton.textContent = "コメントを見る ▼";
