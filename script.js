@@ -25,19 +25,33 @@ function renderAuthTurnstile() {
 
 window.addEventListener("load", renderAuthTurnstile);
 function getAuthCaptchaToken() {
+  if (isAuthSubmitting) {
+    return null;
+  }
+
   if (!window.turnstile || authTurnstileWidgetId === null) {
     return null;
   }
 
-  return window.turnstile.getResponse(authTurnstileWidgetId) || null;
+  const token = window.turnstile.getResponse(authTurnstileWidgetId);
+
+  if (!token) return null;
+
+  isAuthSubmitting = true;
+
+  return token;
 }
 
 function resetAuthTurnstile() {
-  if (!window.turnstile || authTurnstileWidgetId === null) {
-    return;
+  try {
+    if (window.turnstile && authTurnstileWidgetId !== null) {
+      window.turnstile.reset(authTurnstileWidgetId);
+    }
+  } catch (error) {
+    console.error("Turnstile reset error:", error);
+  } finally {
+    isAuthSubmitting = false;
   }
-
-  window.turnstile.reset(authTurnstileWidgetId);
 }
 const profileKey = "sototubu-demo-profile";
 const profileFields = document.getElementById("profileFields");
