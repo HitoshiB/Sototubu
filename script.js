@@ -2522,6 +2522,82 @@ window.addEventListener("hashchange", () => {
   }
 });
 /* 売買：商品一覧の取得・表示 */
+/* イベント：一覧の取得 */
+let eventLoadRequestId = 0;
+
+async function loadEventListings() {
+  const requestId = ++eventLoadRequestId;
+  const container = document.getElementById("eventListings");
+  const country = document.getElementById("eventCountry").value;
+  const city = document.getElementById("eventCity").value.trim();
+  const userId = currentUser?.id;
+
+  container.replaceChildren();
+
+  if (!db || !userId) {
+    container.textContent = "ログインしてください。";
+    return;
+  }
+
+  if (!country) {
+    container.textContent = "国を選択してください。";
+    return;
+  }
+
+  container.textContent = "イベント情報を読み込み中...";
+
+  const isCurrentRequest = () =>
+    requestId === eventLoadRequestId &&
+    userId === currentUser?.id &&
+    country === document.getElementById("eventCountry").value &&
+    city === document.getElementById("eventCity").value.trim();
+
+  try {
+    let query = db
+      .from("event_listings")
+      .select("id,user_id,title,content,country,city,event_date,created_at")
+      .eq("country", country)
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(30);
+
+    if (city) {
+      query = query.eq("city", city);
+    }
+
+    const { data, error } = await query;
+
+    if (!isCurrentRequest()) return;
+
+    if (error) throw error;
+
+    container.replaceChildren();
+
+    if (!data || data.length === 0) {
+      container.textContent = "まだイベント情報がありません。";
+      return;
+    }
+
+    for (const item of data) {
+      const card = document.createElement("div");
+      card.className = "post";
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      card.appendChild(title);
+      container.appendChild(card);
+    }
+
+  } catch (error) {
+    console.error(error);
+
+    if (isCurrentRequest()) {
+      container.textContent =
+        "イベント情報の取得に失敗しました。";
+    }
+  }
+}
 let marketLoadRequestId = 0;
 
 async function loadMarketListings() {
