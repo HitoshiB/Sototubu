@@ -2718,7 +2718,10 @@ async function loadEventListings() {
       container.textContent = "まだイベント情報がありません。";
       return;
     }
+        /* イベント：管理者権限の一括確認 */
+    const canModerateEventListings = await checkIsAdmin();
 
+    if (!isCurrentRequest()) return;
     for (const item of data) {
       const card = document.createElement("div");
       card.className = "post";
