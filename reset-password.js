@@ -1,5 +1,6 @@
-const SUPABASE_URL = "ここにSupabaseのURL";
-const SUPABASE_KEY = "ここにPublishable key";
+
+const resetMessage =
+  document.getElementById("resetMessage");
 
 const resetMessage =
   document.getElementById("resetMessage");
