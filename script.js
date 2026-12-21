@@ -62,6 +62,14 @@ document.getElementById("jobsLocation").textContent =
     document.getElementById("marketPostSection").hidden = true;
     document.getElementById("marketListings").replaceChildren();
   }
+    /* イベント：プロフィールの登録国を反映 */
+  const eventCountry = document.getElementById("eventCountry");
+  const eventCity = document.getElementById("eventCity");
+
+  eventCountry.value = completed ? profile.country || "" : "";
+  eventCity.value = "";
+  document.getElementById("eventPostSection").hidden = true;
+  document.getElementById("eventListings").replaceChildren();
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
