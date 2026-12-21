@@ -3073,6 +3073,88 @@ async function loadEventListings() {
 
         details.appendChild(reportButton);
       }
+            /* イベント：管理者専用削除 */
+      if (currentUser && currentUser.id !== item.user_id) {
+        const adminDeleteButton = document.createElement("button");
+
+        adminDeleteButton.type = "button";
+        adminDeleteButton.textContent = "管理者削除";
+        adminDeleteButton.className = "jobDeleteButton";
+        adminDeleteButton.style.backgroundColor = "#fee2e2";
+        adminDeleteButton.style.color = "#b91c1c";
+        adminDeleteButton.style.border = "1px solid #fecaca";
+        adminDeleteButton.style.width = "116px";
+        adminDeleteButton.style.whiteSpace = "nowrap";
+        adminDeleteButton.style.marginTop = "12px";
+
+        adminDeleteButton.addEventListener("click", async () => {
+          if (
+            adminDeleteButton.disabled ||
+            currentUser?.id !== userId
+          ) {
+            return;
+          }
+
+          if (!confirm(
+            "管理者権限でこのイベントを削除しますか？\n削除後は元に戻せません。"
+          )) {
+            return;
+          }
+
+          adminDeleteButton.disabled = true;
+
+          try {
+            const { data: { user }, error: authError } =
+              await db.auth.getUser();
+
+            if (
+              authError ||
+              !user ||
+              user.id !== userId ||
+              !(await checkIsAdmin()) ||
+              currentUser?.id !== userId
+            ) {
+              throw new Error("管理者権限を確認できませんでした。");
+            }
+
+            const { data, error } = await db
+              .from("event_listings")
+              .delete()
+              .eq("id", item.id)
+              .eq("user_id", item.user_id)
+              .select("id");
+
+            if (error) throw error;
+
+            if (!data || data.length !== 1) {
+              throw new Error("削除対象を確認できませんでした。");
+            }
+
+            card.remove();
+
+            alert("管理者権限でイベントを削除しました。");
+
+            await loadEventListings();
+
+          } catch (error) {
+            console.error(error);
+            alert("管理者によるイベントの削除結果を確認できませんでした。");
+
+          } finally {
+            adminDeleteButton.disabled = false;
+          }
+        });
+
+        checkIsAdmin().then(canModerate => {
+          if (
+            canModerate &&
+            isCurrentRequest() &&
+            card.isConnected
+          ) {
+            card.appendChild(adminDeleteButton);
+          }
+        });
+      }
       container.appendChild(card);
     }
 
