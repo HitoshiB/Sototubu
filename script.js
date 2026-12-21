@@ -1622,6 +1622,109 @@ document.getElementById("eventPostCancel").addEventListener("click", () => {
   document.getElementById("eventPostForm").reset();
   document.getElementById("eventPostSection").hidden = true;
 });
+/* イベント：投稿・保存 */
+let isEventSubmitting = false;
+
+document.getElementById("eventPostForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  if (isEventSubmitting) return;
+
+  if (!db || !currentUser) {
+    alert("ログインしてください。");
+    return;
+  }
+
+  const expectedUserId = currentUser.id;
+  const form = document.getElementById("eventPostForm");
+  const submitButton = document.getElementById("eventSubmit");
+
+  const eventData = {
+    title: document.getElementById("eventTitle").value.trim(),
+    content: document.getElementById("eventContent").value.trim(),
+    country: document.getElementById("eventCountry").value,
+    city: document.getElementById("eventCity").value.trim(),
+    event_date: document.getElementById("eventDate").value || null
+  };
+
+  if (!eventData.country) {
+    alert("国を選択してください。");
+    return;
+  }
+
+  if (!eventData.title || eventData.title.length > 60) {
+    alert("タイトルは1文字以上60文字以内で入力してください。");
+    return;
+  }
+
+  if (!eventData.content || eventData.content.length > 2000) {
+    alert("本文は1文字以上2000文字以内で入力してください。");
+    return;
+  }
+
+  if (eventData.city.length > 100) {
+    alert("都市名は100文字以内で入力してください。");
+    return;
+  }
+
+  isEventSubmitting = true;
+
+  const controls = [
+    ...form.querySelectorAll("input, textarea, button"),
+    document.getElementById("eventCountry"),
+    document.getElementById("eventCity"),
+    document.getElementById("eventLocationApply"),
+    document.getElementById("eventPostToggle")
+  ];
+
+  const previousStates = controls.map(control => control.disabled);
+
+  controls.forEach(control => {
+    control.disabled = true;
+  });
+
+  submitButton.textContent = "投稿中...";
+
+  try {
+    const { data: { user }, error: authError } =
+      await db.auth.getUser();
+
+    if (authError || !user || user.id !== expectedUserId ||
+        currentUser?.id !== expectedUserId) {
+      throw new Error("ログイン情報を確認できませんでした。");
+    }
+
+    const { error } = await db
+      .from("event_listings")
+      .insert(eventData);
+
+    if (error) throw error;
+
+    form.reset();
+    document.getElementById("eventPostSection").hidden = true;
+
+    alert("イベントを投稿しました。");
+
+    await loadEventListings();
+
+  } catch (error) {
+    console.error(error);
+
+    if (error.message === "Daily event post limit reached") {
+      alert("イベントの投稿は24時間に3件までです。時間をおいて再度お試しください。");
+    } else {
+      alert("イベントの投稿に失敗しました。");
+    }
+
+  } finally {
+    isEventSubmitting = false;
+    submitButton.textContent = "投稿する";
+
+    controls.forEach((control, index) => {
+      control.disabled = previousStates[index];
+    });
+  }
+});
 /* 売買の対象国・都市の入力欄を開く */
 document.getElementById("marketChangeLocation").addEventListener("click", () => {
   document.getElementById("marketLocationForm").hidden = false;
