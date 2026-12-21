@@ -1578,7 +1578,12 @@ loadHousingListings();
 document.getElementById("marketCountry").addEventListener("change", () => {
   document.getElementById("marketCity").value = "";
 });
-
+/* イベント：国変更時に都市名をリセット */
+document.getElementById("eventCountry").addEventListener("change", () => {
+  document.getElementById("eventCity").value = "";
+  document.getElementById("eventPostSection").hidden = true;
+  document.getElementById("eventListings").replaceChildren();
+});
 /* 売買の対象国・都市の入力欄を開く */
 document.getElementById("marketChangeLocation").addEventListener("click", () => {
   document.getElementById("marketLocationForm").hidden = false;
