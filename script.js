@@ -2717,7 +2717,7 @@ if (currentUser && currentUser.id !== listing.user_id) {
     );
   });
 
-  card.appendChild(reportButton);
+    marketDetailActions.appendChild(reportButton);
 }    
           /* 売買：チャットルームを開くボタン */
 const marketRoomButton = document.createElement("button");
