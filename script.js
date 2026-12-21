@@ -2150,10 +2150,7 @@ messages.appendChild(originalListing);
             });
           }
 
-          if (listing.status !== "available") {
-            return;
-          }
-
+          
           const replyButton =
             document.createElement("button");
 
