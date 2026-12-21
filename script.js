@@ -3,7 +3,9 @@ const SUPABASE_URL = "https://hwkqinchcycbxnkdy oqm.supabase.co".replace(" ", ""
 
 // ここにSupabaseのPublishable keyを貼り付ける
 const SUPABASE_KEY = "sb_publishable_zIczHQ6l22PwstM_9SqiXQ_rK0GLD-8";
-
+// Cloudflare Turnstile
+const TURNSTILE_SITE_KEY = "0x4AAAAAAG7KtEtlOGy_n_hi";
+let authTurnstileWidgetId = null;
 const profileKey = "sototubu-demo-profile";
 const profileFields = document.getElementById("profileFields");
 const editProfileButton = document.getElementById("editProfileButton");
