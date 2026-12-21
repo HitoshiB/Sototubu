@@ -2816,7 +2816,7 @@ card.appendChild(marketRoomButton);
           listing.status === "available" ? "sold" : "available";
 
         statusButton.textContent =
-          nextStatus === "sold" ? "売却済みにする" : "販売再開";
+          nextStatus === "sold" ? "売却" : "販売再開";
 
         statusButton.style.backgroundColor = "#fef3c7";
         statusButton.style.color = "#92400e";
