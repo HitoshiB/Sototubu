@@ -70,6 +70,8 @@ document.getElementById("jobsLocation").textContent =
   eventCity.value = "";
   document.getElementById("eventPostSection").hidden = true;
   document.getElementById("eventListings").replaceChildren();
+    /* イベント：登録国の一覧を自動取得 */
+  loadEventListings();
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
