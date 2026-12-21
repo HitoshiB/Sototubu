@@ -2989,7 +2989,7 @@ marketDetailActions.appendChild(marketRoomButton);
           }
         });
 
-        card.appendChild(deleteButton);
+           marketDetailActions.appendChild(deleteButton);
       }
             /* 売買：管理者専用商品削除機能 */
       if (
