@@ -1599,6 +1599,29 @@ document.getElementById("eventLocationApply").addEventListener("click", () => {
 
   loadEventListings();
 });
+/* イベント：投稿フォームの開閉 */
+document.getElementById("eventPostToggle").addEventListener("click", () => {
+  if (!currentUser) {
+    alert("イベントを投稿するにはログインしてください。");
+    return;
+  }
+
+  const country = document.getElementById("eventCountry").value;
+
+  if (!country) {
+    alert("国を選択してください。");
+    return;
+  }
+
+  const section = document.getElementById("eventPostSection");
+  section.hidden = !section.hidden;
+});
+
+/* イベント：投稿のキャンセル */
+document.getElementById("eventPostCancel").addEventListener("click", () => {
+  document.getElementById("eventPostForm").reset();
+  document.getElementById("eventPostSection").hidden = true;
+});
 /* 売買の対象国・都市の入力欄を開く */
 document.getElementById("marketChangeLocation").addEventListener("click", () => {
   document.getElementById("marketLocationForm").hidden = false;
