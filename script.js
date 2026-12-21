@@ -2727,6 +2727,30 @@ async function loadEventListings() {
       title.textContent = item.title;
 
       card.appendChild(title);
+            /* イベント：開催日の表示 */
+      if (item.event_date) {
+        const eventDate = document.createElement("p");
+        eventDate.textContent =
+          "開催日：" + item.event_date.replace(/-/g, "/");
+
+        card.appendChild(eventDate);
+      }
+
+      /* イベント：投稿日時の表示 */
+      const postedAt = document.createElement("p");
+      postedAt.style.fontSize = "12px";
+      postedAt.style.color = "#666";
+
+      postedAt.textContent =
+        "投稿日：" + new Date(item.created_at).toLocaleString("ja-JP", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+      card.appendChild(postedAt);
       container.appendChild(card);
     }
 
