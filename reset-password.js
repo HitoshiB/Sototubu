@@ -1,6 +1,6 @@
+const SUPABASE_URL = "https://hwkqinchcycbxnkdy oqm.supabase.co".replace(" ", "");
 
-const resetMessage =
-  document.getElementById("resetMessage");
+const SUPABASE_KEY = "sb_publishable_zIczHQ6l22PwstM_9SqiXQ_rK0GLD-8";
 
 const resetMessage =
   document.getElementById("resetMessage");
