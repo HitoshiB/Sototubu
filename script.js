@@ -704,6 +704,45 @@ if (currentUser) {
     notify("Supabaseへの接続に失敗しました。");
   }
 }
+/* パスワード再設定メールの送信 */
+document.getElementById("forgotPasswordButton").addEventListener("click", async () => {
+  const email = authEmailInput.value.trim();
+  const button = document.getElementById("forgotPasswordButton");
+
+  if (!email || !authEmailInput.checkValidity()) {
+    alert("登録したメールアドレスを入力してください。");
+    authEmailInput.focus();
+    return;
+  }
+
+  if (!db) {
+    alert("Supabaseに接続できていません。");
+    return;
+  }
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+
+  try {
+    const { error } = await db.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + "/reset-password.html"
+    });
+
+    if (error) throw error;
+
+    alert("登録済みのメールアドレスであれば、パスワード再設定用のメールが送信されます。メールをご確認ください。");
+
+  } catch (error) {
+    console.error(error);
+    alert("メール送信処理に失敗しました。時間をおいて再度お試しください。");
+
+  } finally {
+    setTimeout(() => {
+      button.disabled = false;
+    }, 60000);
+  }
+});
 loginButton.addEventListener("click", async () => {
   const email = authEmailInput.value.trim();
   const password = authPasswordInput.value;
