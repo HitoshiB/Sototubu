@@ -2893,8 +2893,88 @@ async function loadEventListings() {
           body.hidden = false;
         });
 
-        editForm.addEventListener("submit", (event) => {
+                /* イベント：編集内容の保存 */
+        editSaveButton.disabled = false;
+
+        editForm.addEventListener("submit", async (event) => {
           event.preventDefault();
+
+          if (editSaveButton.disabled) return;
+
+          if (!currentUser || currentUser.id !== item.user_id) {
+            alert("自分の投稿のみ編集できます。");
+            return;
+          }
+
+          const expectedUserId = currentUser.id;
+
+          const updatedData = {
+            title: editTitle.value.trim(),
+            content: editContent.value.trim(),
+            event_date: editDate.value || null
+          };
+
+          if (!updatedData.title || updatedData.title.length > 60) {
+            alert("タイトルは1文字以上60文字以内で入力してください。");
+            return;
+          }
+
+          if (!updatedData.content || updatedData.content.length > 2000) {
+            alert("本文は1文字以上2000文字以内で入力してください。");
+            return;
+          }
+
+          const controls = [
+            editTitle,
+            editDate,
+            editContent,
+            editSaveButton,
+            editCancelButton
+          ];
+
+          controls.forEach(control => {
+            control.disabled = true;
+          });
+
+          editSaveButton.textContent = "保存中...";
+
+          try {
+            const { data: { user }, error: authError } =
+              await db.auth.getUser();
+
+            if (authError || !user || user.id !== expectedUserId ||
+                currentUser?.id !== expectedUserId) {
+              throw new Error("ログイン情報を確認できませんでした。");
+            }
+
+            const { data, error } = await db
+              .from("event_listings")
+              .update(updatedData)
+              .eq("id", item.id)
+              .eq("user_id", expectedUserId)
+              .select("id");
+
+            if (error) throw error;
+
+            if (!data || data.length !== 1) {
+              throw new Error("編集対象を確認できませんでした。");
+            }
+
+            alert("イベントを更新しました。");
+
+            await loadEventListings();
+
+          } catch (error) {
+            console.error(error);
+            alert("イベントの更新に失敗しました。");
+
+          } finally {
+            controls.forEach(control => {
+              control.disabled = false;
+            });
+
+            editSaveButton.textContent = "保存する";
+          }
         });
 
         details.appendChild(editButton);
