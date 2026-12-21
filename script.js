@@ -1433,9 +1433,25 @@ function showMarketPage() {
   window.scrollTo(0, 0);
 }
 
+/* イベントページの表示 */
+function showEventPage() {
+  document.getElementById("homeMenu").hidden = true;
+  document.getElementById("profileSection").hidden = true;
+  document.getElementById("worldHeader").hidden = true;
+  document.getElementById("worldPostSection").hidden = true;
+  document.getElementById("posts").hidden = true;
+  document.getElementById("jobsSection").hidden = true;
+  document.getElementById("housingSection").hidden = true;
+  document.getElementById("marketSection").hidden = true;
+  document.getElementById("eventSection").hidden = false;
+
+  window.scrollTo(0, 0);
+}
+
 /* URLに応じて画面を表示する */
 function showCurrentPage() {
   document.getElementById("marketSection").hidden = true;
+  document.getElementById("eventSection").hidden = true;
 
   if (window.location.hash === "#world") {
     showWorldPage();
@@ -1445,10 +1461,17 @@ function showCurrentPage() {
     showHousingPage();
   } else if (window.location.hash === "#market") {
     showMarketPage();
+  } else if (window.location.hash === "#events") {
+    showEventPage();
   } else {
     showHomePage();
   }
 }
+
+/* イベントページの画面切り替えボタン */
+document.getElementById("eventsMenu").addEventListener("click", () => {
+  window.location.hash = "events";
+});
 
 /* 売買ページの画面切り替えボタン */
 document.getElementById("marketMenu").addEventListener("click", () => {
