@@ -3030,7 +3030,27 @@ async function loadEventListings() {
           }
         });
 
-        details.appendChild(deleteButton);
+                /* イベント：編集・削除ボタンの横並び */
+        const actionRow = document.createElement("div");
+
+        actionRow.style.display = "flex";
+        actionRow.style.gap = "8px";
+        actionRow.style.marginTop = "10px";
+
+        editButton.style.flex = "1";
+        editButton.style.width = "0";
+        editButton.style.minWidth = "0";
+        editButton.style.marginTop = "0";
+
+        deleteButton.style.flex = "1";
+        deleteButton.style.width = "0";
+        deleteButton.style.minWidth = "0";
+        deleteButton.style.marginTop = "0";
+
+        actionRow.appendChild(editButton);
+        actionRow.appendChild(deleteButton);
+
+        details.insertBefore(actionRow, editForm);
       }
       container.appendChild(card);
     }
