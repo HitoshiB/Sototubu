@@ -2751,6 +2751,71 @@ async function loadEventListings() {
         });
 
       card.appendChild(postedAt);
+            /* イベント：本文の折り畳み表示 */
+      const details = document.createElement("details");
+
+      const summary = document.createElement("summary");
+      summary.textContent = "詳細を見る";
+      summary.style.cursor = "pointer";
+
+      details.appendChild(summary);
+
+      const body = document.createElement("div");
+      body.style.whiteSpace = "pre-wrap";
+      body.style.overflowWrap = "anywhere";
+      body.style.marginTop = "10px";
+
+      /* イベント：URLの安全なリンク化 */
+      const content = String(item.content || "");
+      const urlPattern = /https?:\/\/[^\s<>"']+/gi;
+
+      let lastIndex = 0;
+
+      for (const match of content.matchAll(urlPattern)) {
+        body.appendChild(document.createTextNode(
+          content.slice(lastIndex, match.index)
+        ));
+
+        const url = match[0];
+
+        try {
+          const parsedUrl = new URL(url);
+
+          if (
+            parsedUrl.protocol === "https:" ||
+            parsedUrl.protocol === "http:"
+          ) {
+            const link = document.createElement("a");
+
+            link.href = parsedUrl.href;
+            link.textContent = url;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            body.appendChild(link);
+          } else {
+            body.appendChild(document.createTextNode(url));
+          }
+        } catch (error) {
+          body.appendChild(document.createTextNode(url));
+        }
+
+        lastIndex = match.index + url.length;
+      }
+
+      body.appendChild(document.createTextNode(
+        content.slice(lastIndex)
+      ));
+
+      details.appendChild(body);
+
+      details.addEventListener("toggle", () => {
+        summary.textContent = details.open
+          ? "詳細を閉じる"
+          : "詳細を見る";
+      });
+
+      card.appendChild(details);
       container.appendChild(card);
     }
 
