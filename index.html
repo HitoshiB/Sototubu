@@ -656,33 +656,46 @@
   </button>
   <h2>イベント</h2>
 
-  <div class="post">
+    <div class="post">
+    <h3>対象国・都市</h3>
 
-        <label for="eventCountry">対象国</label>
-    <select id="eventCountry">
-      <option value="">選択してください</option>
-      <option value="🇯🇵 日本">🇯🇵 日本</option>
-      <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
-      <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
-      <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
-      <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
-      <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
-      <option value="🇫🇷 フランス">🇫🇷 フランス</option>
-      <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
-    </select>
-
-    <label for="eventCity">都市名（任意）</label>
-    <input type="text" id="eventCity"
-      maxlength="100"
-      placeholder="例：ロンドン">
-
-    <p style="font-size: 13px; color: #666; line-height: 1.6;">
-      ※都市名を空欄にすると、選択した国のすべてのイベントが表示されます。
+    <p id="eventLocation">
+      国・都市を選択してください
     </p>
-    <button id="eventLocationApply" type="button">
-      表示する
+
+    <button id="eventChangeLocation" type="button" hidden>
+      表示先を変更
     </button>
 
+    <div id="eventLocationForm">
+
+      <label for="eventCountry">対象国</label>
+      <select id="eventCountry">
+        <option value="">選択してください</option>
+        <option value="🇯🇵 日本">🇯🇵 日本</option>
+        <option value="🇬🇧 イギリス">🇬🇧 イギリス</option>
+        <option value="🇦🇺 オーストラリア">🇦🇺 オーストラリア</option>
+        <option value="🇨🇦 カナダ">🇨🇦 カナダ</option>
+        <option value="🇳🇿 ニュージーランド">🇳🇿 ニュージーランド</option>
+        <option value="🇺🇸 アメリカ">🇺🇸 アメリカ</option>
+        <option value="🇫🇷 フランス">🇫🇷 フランス</option>
+        <option value="🇩🇪 ドイツ">🇩🇪 ドイツ</option>
+      </select>
+
+      <label for="eventCity">都市名（任意）</label>
+      <input type="text" id="eventCity"
+        maxlength="100"
+        placeholder="例：ロンドン">
+
+      <p style="font-size: 13px; color: #666; line-height: 1.6;">
+        ※都市名を空欄にすると、選択した国のすべてのイベントが表示されます。
+      </p>
+
+      <button id="eventLocationApply" type="button">
+        表示する
+      </button>
+
+    </div>
   </div>
 
   <button id="eventPostToggle" type="button">
