@@ -395,20 +395,44 @@ async function checkIsAdmin() {
   }
 }
 async function registerEmail(email, password) {
-  alert("会員登録の処理が始まりました");
-  const { data, error } = await db.auth.signUp({
-  email: email,
-  password: password,
-  options: {
-    emailRedirectTo: "https://hitoshib.github.io/Sototubu/"
-  }
-});
-  if (error) {
-    alert("登録に失敗しました: " + error.message);
+  if (!db) {
+    alert("Supabaseに接続できていません。");
     return;
   }
 
-  alert("確認メールを送信しました。メールを確認してください。");
+  if (signUpButton.disabled) return;
+
+  const captchaToken = getAuthCaptchaToken();
+
+  if (!captchaToken) {
+    alert("認証が完了するまでお待ちください。");
+    return;
+  }
+
+  signUpButton.disabled = true;
+
+  try {
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password,
+      options: {
+        emailRedirectTo: "https://hitoshib.github.io/Sototubu/",
+        captchaToken: captchaToken
+      }
+    });
+
+    if (error) throw error;
+
+    alert("確認メールを送信しました。メールを確認してください。");
+
+  } catch (error) {
+    console.error(error);
+    alert("登録に失敗しました: " + error.message);
+
+  } finally {
+    resetAuthTurnstile();
+    signUpButton.disabled = false;
+  }
 }
 signUpButton.addEventListener("click", async () => {
   alert("新規会員登録ボタンが押されました");
