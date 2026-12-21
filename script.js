@@ -6,6 +6,23 @@ const SUPABASE_KEY = "sb_publishable_zIczHQ6l22PwstM_9SqiXQ_rK0GLD-8";
 // Cloudflare Turnstile
 const TURNSTILE_SITE_KEY = "0x4AAAAAAG7KtEtlOGy_n_hi";
 let authTurnstileWidgetId = null;
+function renderAuthTurnstile() {
+  if (authTurnstileWidgetId !== null) return;
+
+  if (!window.turnstile) return;
+
+  const container = document.getElementById("authTurnstile");
+
+  if (!container) return;
+
+  authTurnstileWidgetId = window.turnstile.render(container, {
+    sitekey: TURNSTILE_SITE_KEY,
+    theme: "auto",
+    language: "ja"
+  });
+}
+
+window.addEventListener("load", renderAuthTurnstile);
 const profileKey = "sototubu-demo-profile";
 const profileFields = document.getElementById("profileFields");
 const editProfileButton = document.getElementById("editProfileButton");
