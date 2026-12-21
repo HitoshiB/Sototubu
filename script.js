@@ -1472,7 +1472,9 @@ function showCurrentPage() {
 document.getElementById("eventsMenu").addEventListener("click", () => {
   window.location.hash = "events";
 });
-
+document.getElementById("eventBackToHome").addEventListener("click", () => {
+  window.location.hash = "home";
+});
 /* 売買ページの画面切り替えボタン */
 document.getElementById("marketMenu").addEventListener("click", () => {
   window.location.hash = "market";
