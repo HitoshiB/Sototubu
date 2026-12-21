@@ -44,6 +44,12 @@ document.getElementById("jobsLocation").textContent =
 
   document.getElementById("housingLocationForm").hidden = !!housingCountry.value;
   document.getElementById("housingChangeLocation").hidden = !housingCountry.value;
+    /* 売買：プロフィールの登録国を反映 */
+  const marketCountry = document.getElementById("marketCountry");
+  const marketCity = document.getElementById("marketCity");
+
+  marketCountry.value = completed ? profile.country || "" : "";
+  marketCity.value = "";
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
