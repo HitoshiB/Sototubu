@@ -62,15 +62,22 @@ document.getElementById("jobsLocation").textContent =
     document.getElementById("marketPostSection").hidden = true;
     document.getElementById("marketListings").replaceChildren();
   }
-    /* イベント：プロフィールの登録国を反映 */
+      /* イベント：プロフィールの登録国を反映 */
   const eventCountry = document.getElementById("eventCountry");
   const eventCity = document.getElementById("eventCity");
 
   eventCountry.value = completed ? profile.country || "" : "";
   eventCity.value = "";
+
+  document.getElementById("eventLocation").textContent =
+    eventCountry.value || "国・都市を選択してください";
+
+  document.getElementById("eventLocationForm").hidden = !!eventCountry.value;
+  document.getElementById("eventChangeLocation").hidden = !eventCountry.value;
+  document.getElementById("eventPostToggle").hidden = !eventCountry.value;
   document.getElementById("eventPostSection").hidden = true;
+
   document.getElementById("eventListings").replaceChildren();
-    /* イベント：登録国の一覧を自動取得 */
   loadEventListings();
   if (completed) {
     document.getElementById("displayName").textContent =
