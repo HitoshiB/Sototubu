@@ -2729,7 +2729,7 @@ marketRoomButton.addEventListener("click", () => {
   openMarketRoom(listing, imageUrl);
 });
 
-card.appendChild(marketRoomButton);
+marketDetailActions.appendChild(marketRoomButton);
          
         /* 売買：投稿者本人の商品編集ボタン */
       if (currentUser && listing.user_id === currentUser.id) {
