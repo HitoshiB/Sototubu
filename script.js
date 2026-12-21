@@ -3052,6 +3052,27 @@ async function loadEventListings() {
 
         details.insertBefore(actionRow, editForm);
       }
+            /* イベント：通報ボタン */
+      if (currentUser && currentUser.id !== item.user_id) {
+        const reportButton = document.createElement("button");
+
+        reportButton.type = "button";
+        reportButton.textContent = "通報する";
+        reportButton.style.marginTop = "10px";
+        reportButton.style.backgroundColor = "#f3f4f6";
+        reportButton.style.color = "#6b7280";
+        reportButton.style.border = "1px solid #d1d5db";
+        reportButton.style.fontSize = "13px";
+
+        reportButton.addEventListener("click", async () => {
+          await reportContent(
+            "event_listings",
+            item.id
+          );
+        });
+
+        details.appendChild(reportButton);
+      }
       container.appendChild(card);
     }
 
