@@ -2813,7 +2813,7 @@ marketDetailActions.appendChild(marketRoomButton);
           });
         });
 
-        card.appendChild(editButton);
+        marketDetailActions.appendChild(editButton);
               /* 売買：売却済み・販売再開ボタン */
         const statusButton = document.createElement("button");
         statusButton.type = "button";
