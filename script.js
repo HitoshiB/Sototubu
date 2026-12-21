@@ -2816,6 +2816,61 @@ async function loadEventListings() {
       });
 
       card.appendChild(details);
+            /* イベント：投稿者本人による削除 */
+      if (item.user_id === currentUser?.id) {
+        const deleteButton = document.createElement("button");
+
+        deleteButton.type = "button";
+        deleteButton.textContent = "削除";
+        deleteButton.style.marginTop = "10px";
+
+        deleteButton.addEventListener("click", async () => {
+          if (deleteButton.disabled) return;
+
+          if (!currentUser || currentUser.id !== item.user_id) {
+            alert("自分の投稿のみ削除できます。");
+            return;
+          }
+
+          if (!confirm("このイベントを削除しますか？")) {
+            return;
+          }
+
+          deleteButton.disabled = true;
+          deleteButton.textContent = "削除中...";
+
+          try {
+            const { data, error } = await db
+              .from("event_listings")
+              .delete()
+              .eq("id", item.id)
+              .eq("user_id", currentUser.id)
+              .select("id");
+
+            if (error) throw error;
+
+            if (!data || data.length !== 1) {
+              throw new Error("削除対象を確認できませんでした。");
+            }
+
+            card.remove();
+
+            alert("イベントを削除しました。");
+
+            await loadEventListings();
+
+          } catch (error) {
+            console.error(error);
+            alert("イベントの削除に失敗しました。");
+
+          } finally {
+            deleteButton.disabled = false;
+            deleteButton.textContent = "削除";
+          }
+        });
+
+        details.appendChild(deleteButton);
+      }
       container.appendChild(card);
     }
 
