@@ -2893,7 +2893,7 @@ marketDetailActions.appendChild(marketRoomButton);
           }
         });
 
-        card.appendChild(statusButton);
+        marketDetailActions.appendChild(statusButton);
               /* 売買：商品削除ボタン */
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
