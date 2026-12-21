@@ -2261,7 +2261,26 @@ messages.appendChild(originalListing);
       }
     }
   }
-  
+    /* 売買チャット：連続投稿制限の警告 */
+  function getMarketRoomRateLimitMessage(error) {
+    if (error?.code !== "P0001") {
+      return null;
+    }
+
+    switch (error.message) {
+      case "Message cooldown: 2 seconds":
+        return "投稿間隔は2秒以上空けてください。";
+
+      case "Minute message limit reached":
+        return "1分間の投稿上限（10件）に達しました。しばらく待ってから投稿してください。";
+
+      case "Hourly message limit reached":
+        return "1時間の投稿上限（100件）に達しました。時間を空けてから投稿してください。";
+
+      default:
+        return null;
+    }
+  }
   /* 売買チャット：メッセージ送信 */
   let isMarketRoomSending = false;
 
