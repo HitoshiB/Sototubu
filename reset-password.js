@@ -90,7 +90,7 @@ resetForm.addEventListener("submit", async (event) => {
 
     alert("新しいパスワードでログインしてください。");
 
-    window.location.replace("/");
+        window.location.replace("./");
 
   } catch (error) {
     resetMessage.textContent =
