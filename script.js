@@ -23,6 +23,21 @@ function renderAuthTurnstile() {
 }
 
 window.addEventListener("load", renderAuthTurnstile);
+function getAuthCaptchaToken() {
+  if (!window.turnstile || authTurnstileWidgetId === null) {
+    return null;
+  }
+
+  return window.turnstile.getResponse(authTurnstileWidgetId) || null;
+}
+
+function resetAuthTurnstile() {
+  if (!window.turnstile || authTurnstileWidgetId === null) {
+    return;
+  }
+
+  window.turnstile.reset(authTurnstileWidgetId);
+}
 const profileKey = "sototubu-demo-profile";
 const profileFields = document.getElementById("profileFields");
 const editProfileButton = document.getElementById("editProfileButton");
