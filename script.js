@@ -780,14 +780,26 @@ document.getElementById("forgotPasswordButton").addEventListener("click", async 
 
   if (button.disabled) return;
 
+  const captchaToken = getAuthCaptchaToken();
+
+  if (!captchaToken) {
+    alert("認証が完了するまでお待ちください。");
+    return;
+  }
+
   button.disabled = true;
+
+  let emailSent = false;
 
   try {
     const { error } = await db.auth.resetPasswordForEmail(email, {
-        redirectTo: new URL("reset-password.html", window.location.href).href
+      redirectTo: new URL("reset-password.html", window.location.href).href,
+      captchaToken: captchaToken
     });
 
     if (error) throw error;
+
+    emailSent = true;
 
     alert("登録済みのメールアドレスであれば、パスワード再設定用のメールが送信されます。メールをご確認ください。");
 
@@ -796,9 +808,15 @@ document.getElementById("forgotPasswordButton").addEventListener("click", async 
     alert("メール送信処理に失敗しました。時間をおいて再度お試しください。");
 
   } finally {
-    setTimeout(() => {
+    resetAuthTurnstile();
+
+    if (emailSent) {
+      setTimeout(() => {
+        button.disabled = false;
+      }, 300000);
+    } else {
       button.disabled = false;
-    }, 60000);
+    }
   }
 });
 loginButton.addEventListener("click", async () => {
