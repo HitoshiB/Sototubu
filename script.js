@@ -777,6 +777,67 @@ if (currentUser) {
     notify("Supabaseへの接続に失敗しました。");
   }
 }
+/* 会員登録確認メールの再送 */
+document.getElementById("resendConfirmationButton").addEventListener("click", async () => {
+  const email = authEmailInput.value.trim();
+  const button = document.getElementById("resendConfirmationButton");
+
+  if (!email || !authEmailInput.checkValidity()) {
+    alert("登録したメールアドレスを入力してください。");
+    authEmailInput.focus();
+    return;
+  }
+
+  if (!db) {
+    alert("Supabaseに接続できていません。");
+    return;
+  }
+
+  if (button.disabled) return;
+
+  const captchaToken = getAuthCaptchaToken();
+
+  if (!captchaToken) {
+    alert("認証が完了するまでお待ちください。");
+    return;
+  }
+
+  button.disabled = true;
+
+  let emailSent = false;
+
+  try {
+    const { error } = await db.auth.resend({
+      type: "signup",
+      email: email,
+      options: {
+        emailRedirectTo: "https://sototubu.com/",
+        captchaToken: captchaToken
+      }
+    });
+
+    if (error) throw error;
+
+    emailSent = true;
+
+    alert("メール認証が完了していないアカウントであれば、確認メールが再送されます。メールをご確認ください。");
+
+  } catch (error) {
+    console.error(error);
+    alert("メール送信処理に失敗しました。時間をおいて再度お試しください。");
+
+  } finally {
+    resetAuthTurnstile();
+
+    if (emailSent) {
+      setTimeout(() => {
+        button.disabled = false;
+      }, 300000);
+    } else {
+      button.disabled = false;
+    }
+  }
+});
 /* パスワード再設定メールの送信 */
 document.getElementById("forgotPasswordButton").addEventListener("click", async () => {
   const email = authEmailInput.value.trim();
