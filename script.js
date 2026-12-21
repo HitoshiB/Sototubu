@@ -2226,7 +2226,10 @@ messages.appendChild(originalListing);
               console.error(error);
 
               if (isCurrentMarketRoom()) {
-                alert("返信の送信結果を確認できませんでした。再送信する前にメッセージを確認してください。");
+                            alert(
+                  getMarketRoomRateLimitMessage(error) ||
+                  "返信の送信結果を確認できませんでした。再送信する前にメッセージを確認してください。"
+                );
 
                 await loadMarketRoomMessages();
               }
