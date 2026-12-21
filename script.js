@@ -3148,15 +3148,9 @@ async function loadEventListings() {
           }
         });
 
-        checkIsAdmin().then(canModerate => {
-          if (
-            canModerate &&
-            isCurrentRequest() &&
-            card.isConnected
-          ) {
-            card.appendChild(adminDeleteButton);
-          }
-        });
+                if (canModerateEventListings) {
+          card.appendChild(adminDeleteButton);
+        }
       }
       container.appendChild(card);
     }
