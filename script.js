@@ -2365,10 +2365,10 @@ messages.appendChild(originalListing);
       console.error(error);
 
       if (isCurrentMarketRoom()) {
-        alert(
+               alert(
+          getMarketRoomRateLimitMessage(error) ||
           "送信結果を確認できませんでした。再送信する前にメッセージを確認してください。"
         );
-
         messages.replaceChildren(originalListing);
 
         await loadMarketRoomMessages();
