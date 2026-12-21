@@ -122,6 +122,7 @@ function updateAuthButtons() {
   const authTitle = document.getElementById("authTitle");
   authTitle.hidden = loggedIn;
   signUpButton.hidden = loggedIn;
+  document.getElementById("forgotPasswordButton").hidden = loggedIn;
   loginButton.hidden = loggedIn;
   logoutButton.hidden = !loggedIn;
 
