@@ -2818,6 +2818,87 @@ async function loadEventListings() {
       card.appendChild(details);
             /* イベント：投稿者本人による削除 */
       if (item.user_id === currentUser?.id) {
+                /* イベント：編集フォーム */
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "編集";
+        editButton.style.marginTop = "10px";
+
+        const editForm = document.createElement("form");
+        editForm.hidden = true;
+        editForm.style.marginTop = "10px";
+
+        const editTitleLabel = document.createElement("label");
+        editTitleLabel.textContent = "タイトル";
+
+        const editTitle = document.createElement("input");
+        editTitle.type = "text";
+        editTitle.maxLength = 60;
+        editTitle.required = true;
+
+        editTitleLabel.appendChild(editTitle);
+
+        const editDateLabel = document.createElement("label");
+        editDateLabel.textContent = "開催日（任意）";
+
+        const editDate = document.createElement("input");
+        editDate.type = "date";
+
+        editDateLabel.appendChild(editDate);
+
+        const editContentLabel = document.createElement("label");
+        editContentLabel.textContent = "本文";
+
+        const editContent = document.createElement("textarea");
+        editContent.rows = 6;
+        editContent.maxLength = 2000;
+        editContent.required = true;
+
+        editContentLabel.appendChild(editContent);
+
+        const editSaveButton = document.createElement("button");
+        editSaveButton.type = "submit";
+        editSaveButton.textContent = "保存する";
+        editSaveButton.disabled = true;
+
+        const editCancelButton = document.createElement("button");
+        editCancelButton.type = "button";
+        editCancelButton.textContent = "キャンセル";
+
+        editForm.append(
+          editTitleLabel,
+          editDateLabel,
+          editContentLabel,
+          editSaveButton,
+          editCancelButton
+        );
+
+        editButton.addEventListener("click", () => {
+          if (currentUser?.id !== item.user_id) return;
+
+          editTitle.value = item.title;
+          editDate.value = item.event_date || "";
+          editContent.value = item.content;
+
+          editForm.hidden = false;
+          editButton.hidden = true;
+          deleteButton.hidden = true;
+          body.hidden = true;
+        });
+
+        editCancelButton.addEventListener("click", () => {
+          editForm.hidden = true;
+          editButton.hidden = false;
+          deleteButton.hidden = false;
+          body.hidden = false;
+        });
+
+        editForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+        });
+
+        details.appendChild(editButton);
+        details.appendChild(editForm);
         const deleteButton = document.createElement("button");
 
         deleteButton.type = "button";
