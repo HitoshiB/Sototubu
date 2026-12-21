@@ -815,19 +815,40 @@ loginButton.addEventListener("click", async () => {
     return;
   }
 
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
+  if (loginButton.disabled) return;
 
-  if (error) {
-    alert("ログイン失敗: " + error.message);
+  const captchaToken = getAuthCaptchaToken();
+
+  if (!captchaToken) {
+    alert("認証が完了するまでお待ちください。");
     return;
   }
 
-  currentUser = data.user;
-alert("ログインに成功しました！");
-location.reload();
+  loginButton.disabled = true;
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email,
+      password,
+      options: {
+        captchaToken: captchaToken
+      }
+    });
+
+    if (error) throw error;
+
+    currentUser = data.user;
+    alert("ログインに成功しました！");
+    location.reload();
+
+  } catch (error) {
+    console.error(error);
+    alert("ログイン失敗: " + error.message);
+
+  } finally {
+    resetAuthTurnstile();
+    loginButton.disabled = false;
+  }
 });
 logoutButton.addEventListener("click", async () => {
   
