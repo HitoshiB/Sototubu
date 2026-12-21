@@ -50,6 +50,18 @@ document.getElementById("jobsLocation").textContent =
 
   marketCountry.value = completed ? profile.country || "" : "";
   marketCity.value = "";
+    /* 売買：登録国の商品一覧を自動表示 */
+  if (marketCountry.value) {
+    document.getElementById("marketApplyLocation").click();
+  } else {
+    document.getElementById("marketLocation").textContent =
+      "国・都市を選択してください";
+    document.getElementById("marketLocationForm").hidden = false;
+    document.getElementById("marketChangeLocation").hidden = true;
+    document.getElementById("marketListingToggleButton").hidden = true;
+    document.getElementById("marketPostSection").hidden = true;
+    document.getElementById("marketListings").replaceChildren();
+  }
   if (completed) {
     document.getElementById("displayName").textContent =
       profile.name;
