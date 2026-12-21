@@ -2692,6 +2692,13 @@ async function loadMarketListings() {
       });
 
       card.appendChild(detailButton);
+      const marketDetailActions = document.createElement("div");
+      marketDetailActions.hidden = true;
+      card.appendChild(marketDetailActions);
+
+      detailButton.addEventListener("click", () => {
+        marketDetailActions.hidden = !expanded;
+      });
       /* 売買：商品通報ボタン */
 if (currentUser && currentUser.id !== listing.user_id) {
   const reportButton = document.createElement("button");
