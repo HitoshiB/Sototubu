@@ -1586,16 +1586,33 @@ document.getElementById("eventCountry").addEventListener("change", () => {
   document.getElementById("eventPostSection").hidden = true;
   document.getElementById("eventListings").replaceChildren();
 });
+/* イベント：表示先の変更フォームを開く */
+document.getElementById("eventChangeLocation").addEventListener("click", () => {
+  if (isEventSubmitting) return;
+
+  document.getElementById("eventLocationForm").hidden = false;
+  document.getElementById("eventChangeLocation").hidden = true;
+  document.getElementById("eventPostSection").hidden = true;
+  document.getElementById("eventPostToggle").hidden = true;
+});
+
 /* イベント：対象国・都市の表示 */
 document.getElementById("eventLocationApply").addEventListener("click", () => {
   const country = document.getElementById("eventCountry").value;
+  const city = document.getElementById("eventCity").value.trim();
 
   if (!country) {
     alert("国を選択してください。");
     return;
   }
 
+  document.getElementById("eventLocation").textContent =
+    [country, city].filter(Boolean).join("・");
+
+  document.getElementById("eventLocationForm").hidden = true;
+  document.getElementById("eventChangeLocation").hidden = false;
   document.getElementById("eventPostSection").hidden = true;
+  document.getElementById("eventPostToggle").hidden = false;
 
   loadEventListings();
 });
