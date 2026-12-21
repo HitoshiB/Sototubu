@@ -6,6 +6,7 @@ const SUPABASE_KEY = "sb_publishable_zIczHQ6l22PwstM_9SqiXQ_rK0GLD-8";
 // Cloudflare Turnstile
 const TURNSTILE_SITE_KEY = "0x4AAAAAAG7KtEtlOGy_n_hi";
 let authTurnstileWidgetId = null;
+let isAuthSubmitting = false;
 function renderAuthTurnstile() {
   if (authTurnstileWidgetId !== null) return;
 
