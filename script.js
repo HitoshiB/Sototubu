@@ -726,7 +726,7 @@ document.getElementById("forgotPasswordButton").addEventListener("click", async 
 
   try {
     const { error } = await db.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + "/reset-password.html"
+        redirectTo: new URL("reset-password.html", window.location.href).href
     });
 
     if (error) throw error;
