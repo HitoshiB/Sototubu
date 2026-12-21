@@ -649,6 +649,78 @@
   </div>
 
 </section>
+<!-- イベントページ -->
+<section id="eventSection" hidden>
+
+  <h2>イベント</h2>
+
+  <div class="post">
+
+    <label for="eventCountry">対象国</label>
+    <select id="eventCountry"></select>
+
+    <label for="eventCity">都市</label>
+    <select id="eventCity"></select>
+
+    <button id="eventLocationApply" type="button">
+      表示する
+    </button>
+
+  </div>
+
+  <button id="eventPostToggle" type="button">
+    イベントを投稿する
+  </button>
+
+  <div class="post" id="eventPostSection" hidden>
+
+    <form id="eventPostForm">
+
+      <label for="eventTitle">タイトル</label>
+      <input type="text" id="eventTitle"
+        maxlength="60" required>
+
+      <label for="eventDate">開催日（任意）</label>
+      <input type="date" id="eventDate">
+
+      <label for="eventContent">本文</label>
+      <textarea id="eventContent"
+        rows="6" maxlength="2000"
+        required></textarea>
+
+      <p style="font-size: 13px; color: #666;">
+        ※友達募集、レッスン、サービスなどにも
+        ご利用いただけます。
+        URLやメールアドレスの記載も可能です。
+        記載した連絡先は他の利用者に公開されます。
+      </p>
+
+      <p style="font-size: 13px; color: #666;">
+        ※投稿は1アカウントにつき
+        24時間に3件までです。
+      </p>
+
+      <button id="eventSubmit" type="submit">
+        投稿する
+      </button>
+
+      <button id="eventPostCancel" type="button">
+        キャンセル
+      </button>
+
+    </form>
+
+  </div>
+
+  <div class="post" id="eventListingsPanel">
+
+    <h3>イベント一覧</h3>
+
+    <div id="eventListings"></div>
+
+  </div>
+
+</section>
 </main>
  <section id="roomSection" hidden>
 
