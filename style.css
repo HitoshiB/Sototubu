@@ -875,3 +875,92 @@ button {
   font-weight: normal;
   cursor: pointer;
 }
+/* ホーム：運営からのお知らせ */
+#homeAnnouncements {
+  width: 100%;
+  max-width: 360px;
+  margin: 16px auto;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+#homeAnnouncements h2 {
+  font-size: 17px;
+  margin: 0 0 12px;
+}
+
+#announcementsList {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+#homeAnnouncements .announcementItem {
+  padding: 12px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+#homeAnnouncements .announcementDate {
+  font-size: 11px;
+  color: #6b7280;
+  margin: 0 0 4px;
+}
+
+#homeAnnouncements .announcementItem h3 {
+  font-size: 15px;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+
+#homeAnnouncements .announcementContent {
+  font-size: 13px;
+  margin: 0;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#homeAnnouncements .announcementActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+#homeAnnouncements button {
+  width: auto;
+  padding: 7px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+#homeAnnouncements .announcementActions button {
+  background: #f3f4f6;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+#homeAnnouncements .announcementActions button:last-child {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+#addAnnouncementButton {
+  margin-top: 12px;
+}
+
+#announcementForm {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e5e7eb;
+}
+
+#announcementForm input,
+#announcementForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#cancelAnnouncementButton {
+  background: #e5e7eb;
+  color: #374151;
+}
