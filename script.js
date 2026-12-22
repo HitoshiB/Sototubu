@@ -207,7 +207,7 @@ function updateAuthButtons() {
 
   loginFields.hidden = loggedIn;
   welcomeMessage.hidden = !loggedIn;
-
+  document.getElementById("guestNotice").hidden = loggedIn;
   if (loggedIn) {
     const name = profile.name || "ゲスト";
     welcomeMessage.textContent =
