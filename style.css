@@ -427,6 +427,14 @@ button {
   padding: 0 12px;
   overflow-wrap: anywhere;
 }
+/* ゲスト向け案内文 */
+#guestNotice {
+  text-align: center;
+  font-size: 12px;
+  color: #64748b;
+  margin: -12px auto 20px;
+  padding: 0 12px;
+}
 /* 仕事探しガイドの折りたたみデザイン */
 #jobsGuide .jobsGuideItem {
   margin: 10px 0;
