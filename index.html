@@ -86,6 +86,31 @@
   <p id="guestNotice" hidden>
   会員登録なしでも閲覧できます。
 </p>
+  <section class="post" id="homeAnnouncements" hidden>
+  <h2>📢 運営からのお知らせ</h2>
+
+  <div id="announcementsList"></div>
+
+  <button id="addAnnouncementButton" type="button" hidden>
+    ＋ お知らせを追加する
+  </button>
+
+  <div id="announcementForm" hidden>
+    <label for="announcementTitle">タイトル</label>
+    <input id="announcementTitle" maxlength="100">
+
+    <label for="announcementContent">本文</label>
+    <textarea id="announcementContent" maxlength="2000" rows="5"></textarea>
+
+    <button id="saveAnnouncementButton" type="button">
+      保存
+    </button>
+
+    <button id="cancelAnnouncementButton" type="button">
+      キャンセル
+    </button>
+  </div>
+</section>
   <div class="mainLayout" id="mainLayout">
   <section class="post" id="profileSection" hidden>
   <h2>マイプロフィール</h2>
