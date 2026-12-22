@@ -1725,9 +1725,10 @@ async function loadAnnouncements() {
           document.getElementById("announcementContent").value =
             item.content;
 
-          document.getElementById("announcementForm").hidden = false;
+          
+         document.getElementById("announcementForm").hidden = false;
 
-          document.getElementById("announcementTitle").focus();
+      
         });
 
         const deleteButton = document.createElement("button");
@@ -1798,7 +1799,7 @@ document.getElementById("addAnnouncementButton")
     closeAnnouncementForm();
 
     document.getElementById("announcementForm").hidden = false;
-    document.getElementById("announcementTitle").focus();
+   
   });
 
 document.getElementById("cancelAnnouncementButton")
