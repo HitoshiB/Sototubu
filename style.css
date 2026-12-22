@@ -418,7 +418,13 @@ button {
 #authFormContent {
   padding: 0 12px 12px;
 }
-
+/* パスワード再設定ボタンの小型化 */
+#forgotPasswordButton {
+  background: #eeeeee;
+  color: #64748b;
+  font-size: 12px;
+  padding: 7px 12px;
+}
 #authMessage:empty {
   display: none;
 }
