@@ -964,3 +964,38 @@ button {
   background: #e5e7eb;
   color: #374151;
 }
+/* サイト共通フッター */
+#siteFooter {
+  max-width: 600px;
+  margin: 32px auto 0;
+  padding: 20px 16px 24px;
+  border-top: 1px solid #e5e7eb;
+  box-sizing: border-box;
+  text-align: center;
+  color: #6b7280;
+  font-size: 12px;
+}
+
+#siteFooter nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#siteFooter a {
+  color: #64748b;
+  text-decoration: none;
+  padding: 6px 0;
+}
+
+#siteFooter a:hover,
+#siteFooter a:focus-visible {
+  text-decoration: underline;
+}
+
+#siteFooter p {
+  margin: 12px 0 0;
+  font-size: 11px;
+}
