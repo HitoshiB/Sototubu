@@ -1736,6 +1736,72 @@ document.getElementById("addAnnouncementButton")
 
 document.getElementById("cancelAnnouncementButton")
   .addEventListener("click", closeAnnouncementForm);
+/* お知らせの保存処理 */
+document.getElementById("saveAnnouncementButton")
+  .addEventListener("click", async () => {
+    const button =
+      document.getElementById("saveAnnouncementButton");
+
+    if (button.disabled) return;
+
+    const title =
+      document.getElementById("announcementTitle").value.trim();
+
+    const content =
+      document.getElementById("announcementContent").value.trim();
+
+    const targetId = editingAnnouncementId;
+
+    if (!title || !content) {
+      alert("タイトルと本文を入力してください。");
+      return;
+    }
+
+    if (title.length > 100 || content.length > 2000) {
+      alert("文字数の上限を超えています。");
+      return;
+    }
+
+    button.disabled = true;
+
+    try {
+      if (!(await checkIsAdmin())) {
+        alert("管理者権限がありません。");
+        return;
+      }
+
+      let result;
+
+      if (targetId) {
+        result = await db
+          .from("announcements")
+          .update({ title, content })
+          .eq("id", targetId)
+          .select("id")
+          .single();
+      } else {
+        result = await db
+          .from("announcements")
+          .insert({ title, content })
+          .select("id")
+          .single();
+      }
+
+      if (result.error) throw result.error;
+
+      closeAnnouncementForm();
+
+      await loadAnnouncements();
+
+      alert("お知らせを保存しました。");
+
+    } catch (error) {
+      console.error("Announcement save error:", error);
+      alert("お知らせの保存に失敗しました。");
+    } finally {
+      button.disabled = false;
+    }
+  });
 function showHomePage() {
   document.getElementById("homeMenu").hidden = false;
   document.getElementById("profileSection").hidden = !currentUser;
