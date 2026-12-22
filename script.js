@@ -1766,7 +1766,21 @@ function showEventPage() {
 function showCurrentPage() {
   document.getElementById("marketSection").hidden = true;
   document.getElementById("eventSection").hidden = true;
+    /* ホーム画面のお知らせの表示制御 */
+  const isHomePage = ![
+    "#world",
+    "#jobs",
+    "#housing",
+    "#market",
+    "#events"
+  ].includes(window.location.hash);
 
+  document.getElementById("homeAnnouncements").hidden =
+    !isHomePage;
+
+  if (isHomePage) {
+    loadAnnouncements();
+  }
   if (window.location.hash === "#world") {
     showWorldPage();
   } else if (window.location.hash === "#jobs") {
