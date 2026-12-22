@@ -175,7 +175,10 @@ const loginButton = document.getElementById("loginButton");
 const logoutButton = document.getElementById("logoutButton");
 function updateAuthButtons() {
   const loggedIn = !!currentUser;
-    /* 部屋情報投稿ボタンの表示制御 */
+    if (loggedIn) {
+    setAuthFormExpanded(false);
+  }
+   /* 部屋情報投稿ボタンの表示制御 */
   const housingPanel =
     document.getElementById("housingPostSection");
 
