@@ -8,6 +8,7 @@ const TURNSTILE_SITE_KEY = "0x4AAAAAAG7KtEtlOGy_n_hi";
 let authTurnstileWidgetId = null;
 let isAuthSubmitting = false;
 function renderAuthTurnstile() {
+  if (document.getElementById("authFormContent").hidden) return;
   if (authTurnstileWidgetId !== null) return;
 
   if (!window.turnstile) return;
@@ -24,6 +25,26 @@ function renderAuthTurnstile() {
 }
 
 window.addEventListener("load", renderAuthTurnstile);
+// 会員登録・ログイン欄の折り畳み
+const authToggleButton = document.getElementById("authTitle");
+const authFormContent = document.getElementById("authFormContent");
+const authToggleIcon = document.getElementById("authToggleIcon");
+
+function setAuthFormExpanded(expanded) {
+  authFormContent.hidden = !expanded;
+  authToggleButton.setAttribute("aria-expanded", String(expanded));
+  authToggleIcon.textContent = expanded ? "⌃" : "⌄";
+
+  if (expanded) {
+    renderAuthTurnstile();
+  }
+}
+
+setAuthFormExpanded(false);
+
+authToggleButton.addEventListener("click", () => {
+  setAuthFormExpanded(authFormContent.hidden);
+});
 function getAuthCaptchaToken() {
   if (isAuthSubmitting) {
     return null;
