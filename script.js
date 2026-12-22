@@ -1641,7 +1641,64 @@ function showWorldPage() {
   document.getElementById("housingSection").hidden = true;
   window.scrollTo(0, 0);
 }
+/* 運営からのお知らせの読み込み */
+let announcementsRequestId = 0;
 
+async function loadAnnouncements() {
+  if (!db) return;
+
+  const requestId = ++announcementsRequestId;
+  const list = document.getElementById("announcementsList");
+
+  list.textContent = "読み込み中...";
+
+  try {
+    const { data, error } = await db
+      .from("announcements")
+      .select("id, title, content, created_at")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(3);
+
+    if (error) throw error;
+
+    if (requestId !== announcementsRequestId) return;
+
+    list.replaceChildren();
+
+    if (!data || data.length === 0) {
+      list.textContent = "現在、お知らせはありません。";
+      return;
+    }
+
+    data.forEach((item) => {
+      const article = document.createElement("article");
+      article.className = "announcementItem";
+
+      const date = document.createElement("p");
+      date.className = "announcementDate";
+      date.textContent = new Date(
+        item.created_at
+      ).toLocaleDateString("ja-JP");
+
+      const title = document.createElement("h3");
+      title.textContent = item.title;
+
+      const content = document.createElement("p");
+      content.className = "announcementContent";
+      content.textContent = item.content;
+
+      article.append(date, title, content);
+      list.appendChild(article);
+    });
+
+  } catch (error) {
+    if (requestId !== announcementsRequestId) return;
+
+    console.error("Announcements loading error:", error);
+    list.textContent = "お知らせを読み込めませんでした。";
+  }
+}
 function showHomePage() {
   document.getElementById("homeMenu").hidden = false;
   document.getElementById("profileSection").hidden = !currentUser;
