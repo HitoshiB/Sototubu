@@ -382,7 +382,51 @@ button {
 #homeMenu .menuTile:hover {
   opacity: 0.85;
 }
+/* ホーム画面の認証欄のデザイン */
+#homeMenu {
+  margin-bottom: 8px;
+}
 
+#authSection {
+  width: calc(100% - 24px);
+  max-width: 360px;
+  margin: 0 auto 20px;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#authTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+  padding: 14px 12px;
+  box-sizing: border-box;
+  background: #ffffff;
+  color: #334155;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#authToggleIcon {
+  font-size: 18px;
+  color: #64748b;
+}
+
+#authFormContent {
+  padding: 0 12px 12px;
+}
+
+#authMessage:empty {
+  display: none;
+}
+
+#authMessage:not(:empty) {
+  padding: 0 12px;
+  overflow-wrap: anywhere;
+}
 /* 仕事探しガイドの折りたたみデザイン */
 #jobsGuide .jobsGuideItem {
   margin: 10px 0;
