@@ -1714,6 +1714,28 @@ async function loadAnnouncements() {
     list.textContent = "お知らせを読み込めませんでした。";
   }
 }
+/* お知らせの入力フォームの開閉 */
+let editingAnnouncementId = null;
+
+function closeAnnouncementForm() {
+  editingAnnouncementId = null;
+  document.getElementById("announcementTitle").value = "";
+  document.getElementById("announcementContent").value = "";
+  document.getElementById("announcementForm").hidden = true;
+}
+
+document.getElementById("addAnnouncementButton")
+  .addEventListener("click", async () => {
+    if (!(await checkIsAdmin())) return;
+
+    closeAnnouncementForm();
+
+    document.getElementById("announcementForm").hidden = false;
+    document.getElementById("announcementTitle").focus();
+  });
+
+document.getElementById("cancelAnnouncementButton")
+  .addEventListener("click", closeAnnouncementForm);
 function showHomePage() {
   document.getElementById("homeMenu").hidden = false;
   document.getElementById("profileSection").hidden = !currentUser;
