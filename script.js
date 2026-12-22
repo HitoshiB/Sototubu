@@ -1704,6 +1704,73 @@ async function loadAnnouncements() {
       content.textContent = item.content;
 
       article.append(date, title, content);
+            /* 管理者用の編集・削除ボタン */
+      if (isAdmin) {
+        const actions = document.createElement("div");
+        actions.className = "announcementActions";
+
+        const editButton = document.createElement("button");
+        editButton.type = "button";
+        editButton.textContent = "編集";
+
+        editButton.addEventListener("click", async () => {
+          if (document.getElementById("saveAnnouncementButton").disabled) return;
+          if (!(await checkIsAdmin())) return;
+
+          editingAnnouncementId = item.id;
+
+          document.getElementById("announcementTitle").value =
+            item.title;
+
+          document.getElementById("announcementContent").value =
+            item.content;
+
+          document.getElementById("announcementForm").hidden = false;
+
+          document.getElementById("announcementTitle").focus();
+        });
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.textContent = "削除";
+
+        deleteButton.addEventListener("click", async () => {
+          if (deleteButton.disabled) return;
+          if (document.getElementById("saveAnnouncementButton").disabled) return;
+
+          if (!confirm("このお知らせを削除しますか？")) return;
+
+          deleteButton.disabled = true;
+
+          try {
+            if (!(await checkIsAdmin())) return;
+
+            const { error } = await db
+              .from("announcements")
+              .delete()
+              .eq("id", item.id)
+              .select("id")
+              .single();
+
+            if (error) throw error;
+
+            if (editingAnnouncementId === item.id) {
+              closeAnnouncementForm();
+            }
+
+            await loadAnnouncements();
+
+          } catch (error) {
+            console.error("Announcement delete error:", error);
+            alert("お知らせの削除に失敗しました。");
+          } finally {
+            deleteButton.disabled = false;
+          }
+        });
+
+        actions.append(editButton, deleteButton);
+        article.appendChild(actions);
+      }
       list.appendChild(article);
     });
 
