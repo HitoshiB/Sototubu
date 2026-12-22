@@ -752,6 +752,10 @@ async function initialize() {
 }
     
     updateAuthButtons();
+        /* 初回アクセス時のお知らせの読み込み */
+    if (!document.getElementById("homeAnnouncements").hidden) {
+      loadAnnouncements();
+    }
     submitButton.disabled = false;
     profile = {
   name: "",
