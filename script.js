@@ -208,6 +208,9 @@ function updateAuthButtons() {
   loginFields.hidden = loggedIn;
   welcomeMessage.hidden = !loggedIn;
   document.getElementById("guestNotice").hidden = loggedIn;
+  // マイプロフィールの表示制御
+document.getElementById("profileSection").hidden =
+  !loggedIn || document.getElementById("homeMenu").hidden;
   if (loggedIn) {
     const name = profile.name || "ゲスト";
     welcomeMessage.textContent =
