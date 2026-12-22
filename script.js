@@ -1657,6 +1657,17 @@ async function loadAnnouncements() {
   list.textContent = "読み込み中...";
 
   try {
+        /* お知らせの管理者権限の確認 */
+    const addButton =
+      document.getElementById("addAnnouncementButton");
+
+    addButton.hidden = true;
+
+    const isAdmin = await checkIsAdmin();
+
+    if (requestId !== announcementsRequestId) return;
+
+    addButton.hidden = !isAdmin;
     const { data, error } = await db
       .from("announcements")
       .select("id, title, content, created_at")
