@@ -1641,7 +1641,7 @@ function showWorldPage() {
 
 function showHomePage() {
   document.getElementById("homeMenu").hidden = false;
-  document.getElementById("profileSection").hidden = false;
+  document.getElementById("profileSection").hidden = !currentUser;
   document.getElementById("worldHeader").hidden = true;
   document.getElementById("worldPostSection").hidden = true;
   document.getElementById("posts").hidden = true;
