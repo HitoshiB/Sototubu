@@ -1948,7 +1948,11 @@ function showCurrentPage() {
 
   document.getElementById("homeAnnouncements").hidden =
     !isHomePage;
-
+　  /* ホーム画面以外ではヘッダーを小型化 */
+  document.getElementById("siteHeader").classList.toggle(
+    "compactHeader",
+    !isHomePage
+  );
   if (isHomePage) {
     loadAnnouncements();
   }
