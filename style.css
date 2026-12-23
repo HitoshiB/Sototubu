@@ -1729,3 +1729,72 @@ body.worldNightMode #posts .worldPostCard .delete {
 #roomSection #roomMessages > * {
   flex-shrink: 0;
 }
+/* 世界のつぶやき：トークの吹き出し */
+#roomSection #roomMessages {
+  padding: 16px 12px;
+  gap: 14px;
+}
+
+/* 相手のメッセージ */
+#roomSection #roomMessages .chatMessage {
+  max-width: 85%;
+  padding: 12px 15px;
+  background: #f5f7fc;
+  color: #111827;
+  border: 1px solid #dce4ef;
+  border-radius: 18px 18px 18px 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* 自分のメッセージ */
+#roomSection #roomMessages .chatMessage.myMessage {
+  background: linear-gradient(
+    135deg, #2857a5, #234a91
+  );
+  color: #ffffff;
+  border-color: #416bb5;
+  border-radius: 18px 18px 5px 18px;
+}
+
+/* 元の投稿を強調 */
+#roomSection #roomMessages .originalMessage {
+  border-top: 3px solid #79a7ed;
+}
+
+/* 投稿者名・国旗 */
+#roomSection #roomMessages .chatName {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 7px;
+}
+
+#roomSection #roomMessages .myMessage .chatName {
+  color: #dce8ff;
+}
+
+/* メッセージ本文 */
+#roomSection #roomMessages .chatContent {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+/* 投稿日時 */
+#roomSection #roomMessages .chatTime {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 8px;
+}
+
+#roomSection #roomMessages .myMessage .chatTime {
+  color: #dce8ff;
+}
+
+/* 過去のメッセージを読み込むボタン */
+#roomSection #roomMessages .loadOlderMessages {
+  background: #263954;
+  border-color: #405675;
+  color: #e2e8f0;
+  padding: 9px 16px;
+}
