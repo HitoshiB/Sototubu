@@ -1673,3 +1673,50 @@ body.worldNightMode #posts .worldPostCard .delete {
   color: #475569;
   font-size: 13px;
 }
+/* 世界のつぶやき：トークルームの夜空 */
+#roomSection:not([hidden]) {
+  background: #101a2c;
+  isolation: isolate;
+}
+
+/* 夜空と星の背景 */
+#roomSection #roomMessages {
+  background-color: #101a2c;
+  background-image:
+    radial-gradient(circle at 15% 20%, #ffffff60 0.8px, transparent 1.5px),
+    radial-gradient(circle at 75% 35%, #ffffff40 1px, transparent 1.8px),
+    radial-gradient(circle at 45% 80%, #a9c9ff50 0.8px, transparent 1.5px),
+    linear-gradient(160deg, #17243d, #080f20);
+  background-size:
+    173px 193px,
+    257px 223px,
+    311px 287px,
+    100% 100%;
+  position: relative;
+  isolation: isolate;
+}
+
+/* 各国の象徴を背景に表示 */
+#roomSection #roomMessages::before {
+  content: "";
+  position: fixed;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 85%;
+  max-width: 480px;
+  height: 45%;
+  background-image: var(--theme-symbol, none);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  filter: brightness(0) invert(1);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* メッセージの重なりを防止 */
+#roomSection #roomMessages > * {
+  flex-shrink: 0;
+}
