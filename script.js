@@ -1991,6 +1991,16 @@ function showCurrentPage() {
     "worldNightMode",
     window.location.hash === "#world"
   );
+    /* 生活情報ページ：昼のデザイン切り替え */
+  const daytimeThemes = {
+    "#jobs": "jobs",
+    "#housing": "housing",
+    "#market": "market",
+    "#events": "events"
+  };
+
+  document.body.dataset.daytimeTheme =
+    daytimeThemes[window.location.hash] || "";
   if (isHomePage) {
     loadAnnouncements();
   }
