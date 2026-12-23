@@ -1252,3 +1252,19 @@ button {
   padding-bottom: 12px;
   border-bottom: 1px solid #e2e8f0;
 }
+/* ホーム画面以外のコンパクトなヘッダー */
+#siteHeader.compactHeader {
+  padding: 18px 16px;
+  text-align: center;
+}
+
+#siteHeader.compactHeader h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+#siteHeader.compactHeader .heroDecoration,
+#siteHeader.compactHeader .heroCatchphrase,
+#siteHeader.compactHeader .heroSubtitle {
+  display: none;
+}
