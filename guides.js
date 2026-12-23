@@ -164,7 +164,63 @@ function showGuideCountries() {
 
   });
 }
+/* ガイド本文の安全なリンク表示 */
 
+function renderGuideContent(container, value) {
+
+  container.replaceChildren();
+
+  const text = String(value ?? "");
+
+  const parts = text.split(
+    /(https?:\/\/[^\s<>"'。、）」』】]+)/gi
+  );
+
+  parts.forEach(part => {
+
+    if (!/^https?:\/\//i.test(part)) {
+
+      container.appendChild(
+        document.createTextNode(part)
+      );
+
+      return;
+    }
+
+    try {
+
+      const url = new URL(part);
+
+      if (
+        !["https:", "http:"].includes(url.protocol) ||
+        url.username ||
+        url.password
+      ) {
+
+        throw new Error("Invalid URL");
+
+      }
+
+      const link = document.createElement("a");
+
+      link.href = url.href;
+      link.textContent = part;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+
+      container.appendChild(link);
+
+    } catch (error) {
+
+      container.appendChild(
+        document.createTextNode(part)
+      );
+
+    }
+
+  });
+
+}
 /* 国別ガイドの表示 */
 
 function showGuideArticles(country) {
