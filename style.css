@@ -1496,3 +1496,72 @@ button {
 #posts .worldPostCard[data-country-theme="world"] {
   --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cg fill='none' stroke='%235275bd' stroke-width='3'%3E%3Ccircle cx='70' cy='55' r='48'/%3E%3Cellipse cx='70' cy='55' rx='23' ry='48'/%3E%3Cpath d='M22 55H118M31 32H109M31 78H109'/%3E%3C/g%3E%3C/svg%3E");
 }
+/* 世界のつぶやき：ページ全体のデザイン */
+#worldHeader {
+  margin-bottom: 16px;
+}
+
+#worldHeader h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #203d85;
+  margin: 20px 0 8px;
+}
+
+#worldHeader #backToHome {
+  background: #ffffff;
+  color: #3459db;
+  border: 1px solid #dce6f5;
+  border-radius: 10px;
+  font-size: 13px;
+  padding: 9px 14px;
+  margin-top: 0;
+}
+
+/* つぶやきの投稿入力欄 */
+#worldPostSection {
+  background: #ffffff;
+  border: 1px solid #dce6f5;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(30, 50, 80, 0.05);
+}
+
+#worldPostSection h2 {
+  font-size: 16px;
+  color: #334155;
+  margin: 0 0 12px;
+}
+
+#worldPostSection #message {
+  background: #f8faff;
+  border: 1px solid #dce6f5;
+  border-radius: 10px;
+  font-size: 15px;
+  line-height: 1.7;
+  min-height: 100px;
+}
+
+#worldPostSection #message:focus {
+  outline: 2px solid #a9c3ef;
+  outline-offset: 1px;
+}
+
+#worldPostSection #submit {
+  background: linear-gradient(
+    135deg, #3459db, #397db5
+  );
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+#worldPostSection #submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 投稿カードの間隔 */
+#posts {
+  margin-top: 16px;
+}
