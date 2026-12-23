@@ -1859,3 +1859,68 @@ body.worldNightMode #posts .worldPostCard .delete {
   opacity: 0.45;
   cursor: not-allowed;
 }
+/* 生活情報ページ：仕事探し */
+body[data-daytime-theme="jobs"] {
+  --day-color: #237b62;
+  --day-light: #d9f2e7;
+  --day-background: #f5fcf8;
+  --day-accent: #b9e4d3;
+}
+
+/* 生活情報ページ：部屋探し */
+body[data-daytime-theme="housing"] {
+  --day-color: #a36c25;
+  --day-light: #ffebcd;
+  --day-background: #fffaf0;
+  --day-accent: #f4d7a7;
+}
+
+/* 生活情報ページ：売買 */
+body[data-daytime-theme="market"] {
+  --day-color: #7753b5;
+  --day-light: #e9e0fa;
+  --day-background: #faf7ff;
+  --day-accent: #d8c8f2;
+}
+
+/* 生活情報ページ：イベント */
+body[data-daytime-theme="events"] {
+  --day-color: #ba537b;
+  --day-light: #fbe1ec;
+  --day-background: #fff6fa;
+  --day-accent: #f4c5d9;
+}
+
+/* 4ページ共通：昼の背景デザイン */
+body[data-daytime-theme]:not([data-daytime-theme=""]) {
+  min-height: 100vh;
+  background-color: var(--day-background);
+  background-image:
+    radial-gradient(
+      ellipse at 95% 5%,
+      var(--day-accent) 0%,
+      transparent 45%
+    ),
+    radial-gradient(
+      ellipse at 0% 45%,
+      var(--day-light) 0%,
+      transparent 50%
+    ),
+    linear-gradient(
+      160deg,
+      var(--day-light),
+      var(--day-background) 65%
+    );
+  background-repeat: no-repeat;
+  background-size: 100% 100vh;
+}
+
+/* 4ページ共通：ヘッダー */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+#siteHeader {
+  background: linear-gradient(
+    120deg,
+    var(--day-color),
+    #4898ae
+  );
+}
