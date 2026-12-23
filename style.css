@@ -2044,3 +2044,190 @@ body[data-daytime-theme]:not([data-daytime-theme=""])
   margin-top: 4px;
   margin-bottom: 12px;
 }
+/* =================================
+   海外生活・ワーホリガイド共通
+================================= */
+
+body.guidePage {
+  --guide-color: #237b87;
+  --guide-light: #e0f2f4;
+  --guide-border: #c4e0e5;
+
+  min-height: 100vh;
+  background: linear-gradient(
+    160deg,
+    var(--guide-light),
+    #f8fafc 75%
+  );
+  color: #263345;
+}
+
+body.guidePage[data-guide-category="working_holiday"] {
+  --guide-color: #315db5;
+  --guide-light: #e3edff;
+  --guide-border: #c8d8f4;
+}
+
+/* ガイドページのヘッダー */
+.guidePage #siteHeader {
+  background: linear-gradient(
+    120deg,
+    var(--guide-color),
+    #4898ae
+  );
+}
+
+/* ページ全体 */
+.guidePage #guideMain {
+  max-width: 680px;
+  margin: 24px auto;
+  padding: 0 16px;
+  line-height: 1.8;
+}
+
+/* ホームに戻る */
+.guidePage .guideBack {
+  display: inline-block;
+  padding: 8px 18px;
+  margin-bottom: 20px;
+  background: #ffffff;
+  color: var(--guide-color);
+  border: 1px solid var(--guide-border);
+  border-radius: 24px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ガイドのタイトル */
+.guidePage .guideHero {
+  padding: 24px 20px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: linear-gradient(
+    135deg,
+    var(--guide-color),
+    #4898ae
+  );
+  color: #ffffff;
+  box-shadow: 0 6px 20px #0000000d;
+}
+
+.guidePage .guideHero h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.guidePage .guideHero p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* 国の一覧 */
+.guidePage #guideCountries {
+  display: grid;
+  gap: 12px;
+}
+
+.guidePage .guideCountryCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 18px;
+  background: #ffffff;
+  color: var(--guide-color);
+  border: 1px solid var(--guide-border);
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  box-shadow: 0 3px 12px #00000006;
+}
+
+/* ガイド本文 */
+.guidePage #guideArticles {
+  display: grid;
+  gap: 14px;
+}
+
+.guidePage .guideArticle {
+  background: #ffffff;
+  border: 1px solid var(--guide-border);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.guidePage .guideArticle summary {
+  color: var(--guide-color);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.guidePage .guideArticleContent {
+  margin-top: 16px;
+  font-size: 16px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.guidePage .guideArticleContent a {
+  color: #2458a6;
+  text-decoration: underline;
+}
+
+/* 更新日・注意事項 */
+.guidePage #guideUpdatedAt,
+.guidePage #guideStatus,
+.guidePage .guideDisclaimer {
+  font-size: 13px;
+  color: #526174;
+}
+
+.guidePage .guideDisclaimer {
+  margin: 24px 0;
+  padding: 14px;
+  background: #ffffffb3;
+  border-radius: 12px;
+}
+
+/* ガイド内の操作ボタン */
+.guidePage #guideMain button:not(.guideCountryCard) {
+  background: var(--guide-color);
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.guidePage #guideMain button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 世界のつぶやきへの導線 */
+.guidePage .guideCommunity {
+  margin-top: 32px;
+  padding: 22px 18px;
+  background: #ffffff;
+  border: 1px solid var(--guide-border);
+  border-radius: 18px;
+  text-align: center;
+}
+
+.guidePage .guideCommunity h3 {
+  margin-top: 0;
+  color: #254c70;
+}
+
+.guidePage .guideCommunity a {
+  display: block;
+  padding: 12px;
+  background: #2563eb;
+  color: #ffffff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 600;
+}
