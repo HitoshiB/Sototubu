@@ -1924,3 +1924,48 @@ body[data-daytime-theme]:not([data-daytime-theme=""])
     #4898ae
   );
 }
+/* 生活情報ページ：カードデザイン */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+.post {
+  background: #ffffff;
+  border: 1px solid var(--day-accent);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 4px 16px rgba(30, 41, 59, 0.06);
+}
+
+/* 各ページのメイン見出し */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+h2 {
+  color: var(--day-color);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+
+/* カード内の見出し */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+h3 {
+  color: var(--day-color);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* カード内の入力欄 */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+:is(input, textarea, select) {
+  border-color: var(--day-accent);
+  border-radius: 12px;
+}
+
+/* 入力中の枠線 */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+:is(input, textarea, select):focus {
+  outline: 2px solid var(--day-color);
+  outline-offset: 1px;
+}
