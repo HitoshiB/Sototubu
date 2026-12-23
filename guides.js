@@ -229,7 +229,256 @@ document.getElementById(
 
   window.scrollTo(0, 0);
 });
+/* ガイドの追加・編集用フォーム */
 
+let guideEditor = null;
+let guideSaving = false;
+
+function openGuideEditor(country = "", article = null) {
+
+  if (!guideIsAdmin || guideSaving) return;
+
+  if (guideEditor) {
+    guideEditor.remove();
+  }
+
+  const form = document.createElement("form");
+
+  form.className = "guideArticle";
+
+  guideEditor = form;
+
+  const heading = document.createElement("h3");
+
+  heading.textContent = article
+    ? "ガイドを編集する"
+    : "ガイドを追加する";
+
+  form.appendChild(heading);
+
+  function createField(labelText, field, value) {
+
+    const label = document.createElement("label");
+
+    label.textContent = labelText;
+
+    field.value = value;
+
+    label.appendChild(field);
+
+    form.appendChild(label);
+
+    return field;
+  }
+
+  const countryInput = document.createElement("input");
+
+  countryInput.type = "text";
+  countryInput.required = true;
+  countryInput.maxLength = 80;
+  countryInput.placeholder = "例：🇦🇺 オーストラリア";
+  countryInput.readOnly = !!country || !!article;
+
+  createField("国名", countryInput, country);
+
+  const titleInput = document.createElement("input");
+
+  titleInput.type = "text";
+  titleInput.required = true;
+  titleInput.maxLength = 150;
+  titleInput.placeholder = "例：銀行口座の開設方法";
+
+  createField(
+    "項目名",
+    titleInput,
+    article?.title || ""
+  );
+
+  const contentInput = document.createElement("textarea");
+
+  contentInput.rows = 12;
+  contentInput.required = true;
+  contentInput.maxLength = 20000;
+  contentInput.placeholder = "ガイドの本文を入力してください";
+
+  createField(
+    "ガイド本文",
+    contentInput,
+    article?.content || ""
+  );
+
+  const orderInput = document.createElement("input");
+
+  orderInput.type = "number";
+  orderInput.min = "0";
+  orderInput.max = "99999";
+  orderInput.step = "1";
+  orderInput.required = true;
+
+  const nextOrder = Math.max(
+    0,
+    ...guideRows
+      .filter(row => row.country === country)
+      .map(row => row.sort_order)
+  ) + 10;
+
+  createField(
+    "表示順（数字が小さい項目から表示）",
+    orderInput,
+    article?.sort_order ?? nextOrder
+  );
+
+  const saveButton = document.createElement("button");
+
+  saveButton.type = "submit";
+  saveButton.textContent = "保存する";
+
+  const cancelButton = document.createElement("button");
+
+  cancelButton.type = "button";
+  cancelButton.textContent = "キャンセル";
+  cancelButton.style.marginLeft = "8px";
+
+  cancelButton.addEventListener("click", () => {
+
+    if (guideSaving) return;
+
+    form.remove();
+
+    guideEditor = null;
+  });
+
+  form.append(saveButton, cancelButton);
+
+  form.addEventListener("submit", async event => {
+
+    event.preventDefault();
+
+    if (!guideIsAdmin || guideSaving) return;
+
+    const countryName = countryInput.value.trim();
+    const title = titleInput.value.trim();
+    const content = contentInput.value.trim();
+    const sortOrder = Number(orderInput.value);
+
+    if (
+      !countryName ||
+      !title ||
+      !content ||
+      !Number.isInteger(sortOrder) ||
+      sortOrder < 0 ||
+      sortOrder > 99999
+    ) {
+
+      alert("入力内容を確認してください。");
+
+      return;
+    }
+
+    guideSaving = true;
+
+    saveButton.disabled = true;
+    cancelButton.disabled = true;
+
+    saveButton.textContent = "保存中…";
+
+    try {
+
+      let result;
+
+      if (article) {
+
+        result = await guideDb
+          .from("guides")
+          .update({
+            title: title,
+            content: content,
+            sort_order: sortOrder
+          })
+          .eq("id", article.id)
+          .eq("category", guideCategory)
+          .select("id")
+          .single();
+
+      } else {
+
+        result = await guideDb
+          .from("guides")
+          .insert({
+            country: countryName,
+            category: guideCategory,
+            section_key: crypto.randomUUID(),
+            title: title,
+            content: content,
+            sort_order: sortOrder
+          })
+          .select("id")
+          .single();
+
+      }
+
+      if (result.error) throw result.error;
+
+      form.remove();
+
+      guideEditor = null;
+
+      alert("ガイドを保存しました。");
+
+      window.location.reload();
+
+    } catch (error) {
+
+      console.error("Guide save error:", error);
+
+      alert("保存できませんでした。");
+
+    } finally {
+
+      guideSaving = false;
+
+      saveButton.disabled = false;
+      cancelButton.disabled = false;
+
+      saveButton.textContent = "保存する";
+
+    }
+
+  });
+
+  const target = country
+    ? guideArticleSection
+    : guideCountrySection;
+
+  target.appendChild(form);
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+/* 国を追加するボタン */
+
+document.getElementById(
+  "guideAddCountry"
+).addEventListener("click", () => {
+
+  openGuideEditor();
+
+});
+
+/* 項目を追加するボタン */
+
+document.getElementById(
+  "guideAddSection"
+).addEventListener("click", () => {
+
+  if (!selectedGuideCountry) return;
+
+  openGuideEditor(selectedGuideCountry);
+
+});
 /* 初期読み込み */
 
 async function initializeGuides() {
