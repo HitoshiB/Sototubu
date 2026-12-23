@@ -30,7 +30,55 @@ const guideStatus =
 
 let guideRows = [];
 let selectedGuideCountry = null;
+let guideIsAdmin = false;
 
+/* 管理者の確認 */
+
+async function checkGuideAdmin() {
+
+  guideIsAdmin = false;
+
+  const addCountryButton =
+    document.getElementById("guideAddCountry");
+
+  const addSectionButton =
+    document.getElementById("guideAddSection");
+
+  addCountryButton.hidden = true;
+  addSectionButton.hidden = true;
+
+  try {
+
+    const { data: authData, error: authError } =
+      await guideDb.auth.getUser();
+
+    if (authError || !authData?.user) {
+      return false;
+    }
+
+    const { data, error } = await guideDb
+      .from("admins")
+      .select("user_id")
+      .eq("user_id", authData.user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    guideIsAdmin = !!data;
+
+    addCountryButton.hidden = !guideIsAdmin;
+    addSectionButton.hidden = !guideIsAdmin;
+
+    return guideIsAdmin;
+
+  } catch (error) {
+
+    console.error("Guide admin check error:", error);
+
+    return false;
+
+  }
+}
 /* ガイド情報の取得 */
 
 async function loadGuides() {
