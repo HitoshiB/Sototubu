@@ -2231,3 +2231,76 @@ body.guidePage[data-guide-category="working_holiday"] {
   text-decoration: none;
   font-weight: 600;
 }
+/* ホーム画面のガイド導線 */
+
+#homeGuides {
+  width: 100%;
+  max-width: 360px;
+  margin: 18px auto;
+  display: grid;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+#homeGuides .guideLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: #ffffff;
+  border: 1px solid #c4e0e5;
+  border-radius: 12px;
+  color: #237b87;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(35, 123, 135, 0.05);
+  box-sizing: border-box;
+}
+
+#homeGuides .guideLink:nth-child(2) {
+  color: #315db5;
+  border-color: #c8d8f4;
+}
+
+#homeGuides .guideIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  background: #e0f2f4;
+  border-radius: 10px;
+  font-size: 19px;
+}
+
+#homeGuides .guideLink:nth-child(2) .guideIcon {
+  background: #e3edff;
+}
+
+#homeGuides .guideText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 3px;
+}
+
+#homeGuides .guideTitle {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#homeGuides .guideSubtitle {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+#homeGuides .guideArrow {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+#homeGuides .guideLink:hover {
+  background: #f8fafc;
+}
