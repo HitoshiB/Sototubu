@@ -1981,7 +1981,11 @@ function showCurrentPage() {
 
   document.getElementById("homeAnnouncements").hidden =
     !isHomePage;
-　  /* ホーム画面以外ではヘッダーを小型化 */
+　   /* ホーム画面のガイド導線の表示制御 */
+
+  document.getElementById("homeGuides").hidden =
+    !isHomePage;
+  /* ホーム画面以外ではヘッダーを小型化 */
   document.getElementById("siteHeader").classList.toggle(
     "compactHeader",
     !isHomePage
