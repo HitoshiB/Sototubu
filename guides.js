@@ -232,4 +232,12 @@ document.getElementById(
 
 /* 初期読み込み */
 
-loadGuides();
+async function initializeGuides() {
+
+  await loadGuides();
+
+  await checkGuideAdmin();
+
+}
+
+initializeGuides();
