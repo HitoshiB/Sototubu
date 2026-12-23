@@ -999,3 +999,64 @@ button {
   margin: 12px 0 0;
   font-size: 11px;
 }
+/* ホーム画面のヘッダーデザイン */
+#siteHeader {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: linear-gradient(
+    135deg,
+    #2549b9 0%,
+    #397db5 55%,
+    #58b5c5 100%
+  );
+  color: white;
+  padding: 28px 24px 30px;
+  text-align: left;
+}
+
+#siteHeader .heroContent {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+#siteHeader h1 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 24px;
+  letter-spacing: 0.05em;
+}
+
+#siteHeader .heroCatchphrase {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.04em;
+  margin: 0 0 12px;
+}
+
+#siteHeader .heroSubtitle {
+  font-size: 13px;
+  color: #e0f7ff;
+  line-height: 1.6;
+  margin: 0;
+}
+
+#siteHeader .heroDecoration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 600px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#siteHeader .heroDecoration svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
