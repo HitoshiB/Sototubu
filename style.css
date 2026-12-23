@@ -1644,3 +1644,32 @@ body.worldNightMode #siteFooter {
 body.worldNightMode #siteFooter a {
   color: #c5d8ff;
 }
+/* 世界のつぶやき：文字の読みやすさを改善 */
+body.worldNightMode #posts .worldPostCard .name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+body.worldNightMode #posts .worldPostCard .country {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+body.worldNightMode #posts .worldPostCard .message {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.8;
+  color: #101318;
+}
+
+/* 各国の背景シルエットを少し濃くする */
+body.worldNightMode #posts .worldPostCard::after {
+  opacity: 0.13;
+}
+
+/* 削除ボタンの視認性を改善 */
+body.worldNightMode #posts .worldPostCard .delete {
+  color: #475569;
+  font-size: 13px;
+}
