@@ -1798,3 +1798,64 @@ body.worldNightMode #posts .worldPostCard .delete {
   color: #e2e8f0;
   padding: 9px 16px;
 }
+/* 世界のつぶやき：トークルームのヘッダー */
+#roomSection .roomHeader {
+  background: linear-gradient(
+    135deg, #172b58, #183c54
+  );
+  border-bottom: 1px solid #35445e;
+  min-height: 52px;
+}
+
+#roomSection #backToPosts {
+  color: #e2e8ff;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* メッセージ入力エリア */
+#roomSection #roomInputArea {
+  background: #19253b;
+  border-top: 1px solid #35445e;
+}
+
+/* メッセージ入力欄 */
+#roomSection #roomMessageInput {
+  background: #101a2c;
+  color: #ffffff;
+  border: 1px solid #40516d;
+  border-radius: 18px;
+  padding: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+  caret-color: #ffffff;
+}
+
+#roomSection #roomMessageInput::placeholder {
+  color: #a6b2c7;
+  opacity: 1;
+}
+
+#roomSection #roomMessageInput:focus {
+  outline: 2px solid #5275bd;
+  outline-offset: 1px;
+}
+
+/* 送信ボタン */
+#roomSection #sendRoomMessage {
+  background: linear-gradient(
+    135deg, #3459db, #397db5
+  );
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 44px;
+}
+
+#roomSection #sendRoomMessage:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
