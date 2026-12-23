@@ -1268,3 +1268,73 @@ button {
 #siteHeader.compactHeader .heroSubtitle {
   display: none;
 }
+/* 世界のつぶやき：投稿カードの基本デザイン */
+#posts .worldPostCard {
+  --theme-color: #5275bd;
+  --theme-border: #dce6f5;
+  --theme-background: #f7faff;
+  --theme-stripe: #5275bd;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+
+  background: var(--theme-background);
+  border: 1px solid var(--theme-border);
+  border-radius: 14px;
+
+  padding: 20px 18px 16px;
+  margin-bottom: 14px;
+
+  box-shadow: 0 2px 8px rgba(30, 50, 80, 0.05);
+}
+
+/* 国旗をモチーフにした上部のライン */
+#posts .worldPostCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--theme-stripe);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 投稿者の名前 */
+#posts .worldPostCard .name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #26364a;
+  overflow-wrap: anywhere;
+}
+
+/* 投稿者の国・現在の状況 */
+#posts .worldPostCard .country {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--theme-color);
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+/* 投稿本文 */
+#posts .worldPostCard .message {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #26364a;
+  margin: 14px 0 10px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 投稿削除ボタン */
+#posts .worldPostCard .delete {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #dce1e8;
+  color: #64748b;
+  border-radius: 8px;
+  font-size: 12px;
+}
