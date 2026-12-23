@@ -1028,7 +1028,22 @@ function openRoom(post) {
   currentRoomId = post.id;
   currentRoomPost = post;
   const roomSection = document.getElementById("roomSection");
+    /* トークルーム：元の投稿者の国別デザイン */
+  const roomCountryThemes = {
+    "🇯🇵 日本": "jp",
+    "🇬🇧 イギリス": "gb",
+    "🇦🇺 オーストラリア": "au",
+    "🇨🇦 カナダ": "ca",
+    "🇳🇿 ニュージーランド": "nz",
+    "🇺🇸 アメリカ": "us",
+    "🇫🇷 フランス": "fr",
+    "🇩🇪 ドイツ": "de"
+  };
 
+  roomSection.dataset.countryTheme =
+    Object.hasOwn(roomCountryThemes, post.country)
+      ? roomCountryThemes[post.country]
+      : "world";
   document.querySelector(".mainLayout").hidden = true;
   postsArea.hidden = true;
 
