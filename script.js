@@ -1971,6 +1971,11 @@ function showCurrentPage() {
     "compactHeader",
     !isHomePage
   );
+    /* 世界のつぶやき：夜空デザインの切り替え */
+  document.body.classList.toggle(
+    "worldNightMode",
+    window.location.hash === "#world"
+  );
   if (isHomePage) {
     loadAnnouncements();
   }
