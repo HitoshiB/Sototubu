@@ -211,7 +211,86 @@ function showGuideArticles(country) {
     content.textContent = article.content;
 
     details.append(summary, content);
+        /* 管理者専用の操作ボタン */
 
+    if (guideIsAdmin) {
+
+      const actions = document.createElement("div");
+
+      actions.className = "guideAdminActions";
+
+      const editButton = document.createElement("button");
+
+      editButton.type = "button";
+      editButton.textContent = "編集";
+
+      editButton.addEventListener("click", () => {
+
+        openGuideEditor(article.country, article);
+
+      });
+
+      const deleteButton = document.createElement("button");
+
+      deleteButton.type = "button";
+      deleteButton.textContent = "削除";
+
+      deleteButton.style.marginLeft = "8px";
+
+      deleteButton.addEventListener("click", async () => {
+
+        if (!guideIsAdmin || guideSaving) return;
+
+        const confirmed = confirm(
+          "「" + article.title + "」を削除しますか？\n" +
+          "削除したガイドは元に戻せません。"
+        );
+
+        if (!confirmed) return;
+
+        guideSaving = true;
+
+        deleteButton.disabled = true;
+        editButton.disabled = true;
+
+        try {
+
+          const { error } = await guideDb
+            .from("guides")
+            .delete()
+            .eq("id", article.id)
+            .eq("category", guideCategory)
+            .select("id")
+            .single();
+
+          if (error) throw error;
+
+          alert("ガイドを削除しました。");
+
+          window.location.reload();
+
+        } catch (error) {
+
+          console.error("Guide delete error:", error);
+
+          alert("削除できませんでした。");
+
+        } finally {
+
+          guideSaving = false;
+
+          deleteButton.disabled = false;
+          editButton.disabled = false;
+
+        }
+
+      });
+
+      actions.append(editButton, deleteButton);
+
+      details.appendChild(actions);
+
+    }
     guideArticles.appendChild(details);
 
   });
