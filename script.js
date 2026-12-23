@@ -588,6 +588,24 @@ function showPosts() {
   posts.forEach((post) => {
     const card = document.createElement("article");
     card.className = "post";
+        /* 投稿者の国に応じたデザイン */
+    const countryThemes = {
+      "🇯🇵 日本": "jp",
+      "🇬🇧 イギリス": "gb",
+      "🇦🇺 オーストラリア": "au",
+      "🇨🇦 カナダ": "ca",
+      "🇳🇿 ニュージーランド": "nz",
+      "🇺🇸 アメリカ": "us",
+      "🇫🇷 フランス": "fr",
+      "🇩🇪 ドイツ": "de"
+    };
+
+    card.classList.add("worldPostCard");
+
+    card.dataset.countryTheme =
+      Object.hasOwn(countryThemes, post.country)
+        ? countryThemes[post.country]
+        : "world";
     card.style.cursor = "pointer";
 
 card.addEventListener("click", (event) => {
