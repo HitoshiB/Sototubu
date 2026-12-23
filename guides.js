@@ -264,7 +264,7 @@ function showGuideArticles(country) {
     const content = document.createElement("div");
     content.className = "guideArticleContent";
 
-    content.textContent = article.content;
+        renderGuideContent(content, article.content);
 
     details.append(summary, content);
         /* 管理者専用の操作ボタン */
