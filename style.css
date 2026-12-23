@@ -1435,3 +1435,64 @@ button {
     90deg, #3459db, #58b5c5
   );
 }
+/* 世界のつぶやき：国別の背景装飾 */
+#posts .worldPostCard::after {
+  content: "";
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  width: 150px;
+  height: 120px;
+  background-image: var(--theme-symbol, none);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: contain;
+  opacity: 0.09;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 日本：富士山 */
+#posts .worldPostCard[data-country-theme="jp"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%23b83248' d='M0 95L39 60L58 24H82L101 60L140 95Z'/%3E%3Cpath fill='white' d='M58 24H82L96 51L79 43L70 52L61 43L44 51Z'/%3E%3C/svg%3E");
+}
+
+/* イギリス：ビッグベン */
+#posts .worldPostCard[data-country-theme="gb"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%23334b82' d='M55 100V40H61V28H65V17H69V3H72V17H76V28H80V40H86V100Z M5 100V74H48V100Z M93 100V65H135V100Z'/%3E%3Ccircle cx='70' cy='49' r='8' fill='white'/%3E%3Cpath d='M70 44V49L74 52' fill='none' stroke='%23334b82' stroke-width='2'/%3E%3C/svg%3E");
+}
+
+/* オーストラリア：オペラハウス */
+#posts .worldPostCard[data-country-theme="au"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%23234c91' d='M5 85H135V90H5Z M10 80Q55 55 65 18Q78 57 74 80Z M60 80Q95 54 99 30Q114 62 108 80Z M99 80Q125 63 127 47L137 80Z'/%3E%3C/svg%3E");
+}
+
+/* カナダ：メープルリーフ */
+#posts .worldPostCard[data-country-theme="ca"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%23b63c46' d='M70 5L81 28L94 20L90 46L111 36L108 53L127 57L98 77L103 87L74 82L74 101H66L66 82L37 87L42 77L13 57L32 53L29 36L50 46L46 20L59 28Z'/%3E%3C/svg%3E");
+}
+
+/* ニュージーランド：山岳地帯 */
+#posts .worldPostCard[data-country-theme="nz"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%2338766e' d='M0 95L45 25L67 55L93 12L140 95Z'/%3E%3Cpath fill='white' d='M29 50L45 25L60 48L45 42Z M74 41L93 12L111 43L94 34Z'/%3E%3C/svg%3E");
+}
+
+/* アメリカ：自由の女神 */
+#posts .worldPostCard[data-country-theme="us"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%23344d85' d='M48 100H99V92H89L83 50L94 43L87 36L79 42L76 29L85 20L75 23L70 10L66 23L55 19L61 30L57 43L43 16L43 8H36V16L48 58L56 61L51 92H48Z'/%3E%3C/svg%3E");
+}
+
+/* フランス：エッフェル塔 */
+#posts .worldPostCard[data-country-theme="fr"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%2331558f' fill-rule='evenodd' d='M67 5H73L78 40L87 65L112 100H94L80 79H60L46 100H28L53 65L62 40Z M63 49L58 65H82L77 49Z'/%3E%3C/svg%3E");
+}
+
+/* ドイツ：ブランデンブルク門 */
+#posts .worldPostCard[data-country-theme="de"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cpath fill='%23805b24' d='M5 30H135V40H5Z M15 44H25V90H15Z M35 44H45V90H35Z M55 44H65V90H55Z M75 44H85V90H75Z M95 44H105V90H95Z M115 44H125V90H115Z M5 90H135V100H5Z M53 30V20H87V30Z'/%3E%3C/svg%3E");
+}
+
+/* その他・非公開：地球 */
+#posts .worldPostCard[data-country-theme="world"] {
+  --theme-symbol: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 140 110'%3E%3Cg fill='none' stroke='%235275bd' stroke-width='3'%3E%3Ccircle cx='70' cy='55' r='48'/%3E%3Cellipse cx='70' cy='55' rx='23' ry='48'/%3E%3Cpath d='M22 55H118M31 32H109M31 78H109'/%3E%3C/g%3E%3C/svg%3E");
+}
