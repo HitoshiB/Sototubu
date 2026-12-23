@@ -1565,3 +1565,82 @@ button {
 #posts {
   margin-top: 16px;
 }
+/* 世界のつぶやき：夜空デザイン */
+body.worldNightMode {
+  min-height: 100vh;
+  background-color: #0c1426;
+  background-image:
+    radial-gradient(circle at 15% 20%, #ffffff70 0.8px, transparent 1.5px),
+    radial-gradient(circle at 75% 35%, #ffffff50 1px, transparent 1.8px),
+    radial-gradient(circle at 45% 80%, #a9c9ff60 0.8px, transparent 1.5px),
+    radial-gradient(circle at 90% 65%, #ffffff40 0.6px, transparent 1.3px),
+    linear-gradient(160deg, #111e36, #080e1b);
+  background-size:
+    173px 193px,
+    257px 223px,
+    311px 287px,
+    137px 157px,
+    100% 100%;
+}
+
+/* 夜空のヘッダー */
+body.worldNightMode #siteHeader {
+  background: linear-gradient(
+    135deg, #172b58, #183c54
+  );
+}
+
+/* 歓迎メッセージ */
+body.worldNightMode #welcomeMessage {
+  color: #e2e8f0;
+}
+
+/* ページタイトル */
+body.worldNightMode #worldHeader h2 {
+  color: #f1f5ff;
+}
+
+/* ホームに戻るボタン */
+body.worldNightMode #worldHeader #backToHome {
+  background: #19253b;
+  color: #c5d8ff;
+  border-color: #35445e;
+}
+
+/* 投稿入力欄 */
+body.worldNightMode #worldPostSection {
+  background: #19253b;
+  border-color: #35445e;
+}
+
+body.worldNightMode #worldPostSection h2 {
+  color: #f1f5ff;
+}
+
+body.worldNightMode #worldPostSection #message {
+  background: #101a2c;
+  color: #ffffff;
+  border-color: #394861;
+  font-size: 17px;
+  caret-color: #ffffff;
+}
+
+body.worldNightMode #worldPostSection #message::placeholder {
+  color: #a6b2c7;
+  opacity: 1;
+}
+
+/* ゲスト向けの案内 */
+body.worldNightMode #guestNotice {
+  color: #c5d0e2;
+}
+
+/* フッター */
+body.worldNightMode #siteFooter {
+  border-top-color: #35445e;
+  color: #a6b2c7;
+}
+
+body.worldNightMode #siteFooter a {
+  color: #c5d8ff;
+}
