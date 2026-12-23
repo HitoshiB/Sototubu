@@ -1060,3 +1060,153 @@ button {
   width: 100%;
   height: 100%;
 }
+/* ホーム画面のカテゴリーカード */
+#homeMenu {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+  margin-bottom: 16px;
+}
+
+#homeMenu .menuTile {
+  aspect-ratio: auto;
+  min-height: 76px;
+  padding: 12px;
+  gap: 5px;
+  border: none;
+  border-radius: 14px;
+  align-items: flex-start;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(30, 50, 80, 0.05);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+#homeMenu .menuTileHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#homeMenu .menuTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+#homeMenu .menuSubtitle {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: #596579;
+  line-height: 1.5;
+}
+
+#homeMenu .menuIcon {
+  font-size: 22px;
+}
+
+/* 世界のつぶやき */
+#homeMenu .worldTile {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  min-height: 158px;
+  padding: 18px 14px;
+  gap: 18px;
+  background: #ffffff;
+  color: #203d85;
+  border: 1px solid #dce6f5;
+  align-items: stretch;
+}
+
+#homeMenu .worldTileMain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+
+#homeMenu .worldTile .menuIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 54px;
+  height: 54px;
+  background: #e0eaff;
+  border-radius: 14px;
+  font-size: 32px;
+}
+
+#homeMenu .menuText {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 5px;
+}
+
+#homeMenu .worldTile .menuTitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+#homeMenu .menuArrow {
+  font-size: 30px;
+  color: #3459db;
+}
+
+#homeMenu .worldTileCaption {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #5275bd;
+}
+
+/* 仕事探し */
+#homeMenu .jobsTile {
+  background: #e5f2eb;
+  color: #276749;
+}
+
+/* 部屋探し */
+#homeMenu .housingTile {
+  background: #fcf0dc;
+  color: #95621e;
+}
+
+/* 売り買い */
+#homeMenu .marketTile {
+  background: #ece7fc;
+  color: #6843a6;
+}
+
+/* イベント */
+#homeMenu .eventsTile {
+  background: #fbe8eb;
+  color: #a83d59;
+}
+
+/* ボタンを押した際の動き */
+#homeMenu .menuTile:hover {
+  opacity: 1;
+  box-shadow: 0 4px 12px rgba(30, 50, 80, 0.12);
+}
+
+#homeMenu .menuTile:active {
+  transform: scale(0.98);
+}
+
+#homeMenu .menuTile:focus-visible {
+  outline: 2px solid #3459db;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #homeMenu .menuTile {
+    transition: none;
+  }
+
+  #homeMenu .menuTile:active {
+    transform: none;
+  }
+}
