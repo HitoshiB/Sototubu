@@ -1969,3 +1969,78 @@ body[data-daytime-theme]:not([data-daytime-theme=""])
   outline: 2px solid var(--day-color);
   outline-offset: 1px;
 }
+/* 生活情報ページ：主要ボタン */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(
+  #jobSubmitButton,
+  #housingSubmitButton,
+  #housingListingToggleButton,
+  #marketSubmitButton,
+  #marketListingToggleButton,
+  #eventPostToggle,
+  #eventSubmit,
+  #jobsApplyLocation,
+  #housingApplyLocation,
+  #marketApplyLocation,
+  #eventLocationApply
+) {
+  background: var(--day-color);
+  color: #ffffff;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* ホームに戻るボタン */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(
+  #jobsBackToHome,
+  #housingBackToHome,
+  #marketBackToHome,
+  #eventBackToHome
+) {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--day-color);
+  border: 1px solid var(--day-accent);
+  border-radius: 24px;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 18px;
+}
+
+/* 国・都市の変更ボタン */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(
+  #jobsChangeLocation,
+  #housingChangeLocation,
+  #marketChangeLocation,
+  #eventChangeLocation
+) {
+  background: var(--day-light);
+  color: var(--day-color);
+  border: 1px solid var(--day-accent);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+/* 無効状態のボタン */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* 生活情報ページ：文字の読みやすさ */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection) {
+  color: #263345;
+  line-height: 1.65;
+}
+
+/* カード内の見出しの余白 */
+body[data-daytime-theme]:not([data-daytime-theme=""])
+:is(#jobsSection, #housingSection, #marketSection, #eventSection)
+.post h3 {
+  margin-top: 4px;
+  margin-bottom: 12px;
+}
