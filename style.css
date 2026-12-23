@@ -1338,3 +1338,100 @@ button {
   border-radius: 8px;
   font-size: 12px;
 }
+/* 世界のつぶやき：国別の配色 */
+
+/* 日本 */
+#posts .worldPostCard[data-country-theme="jp"] {
+  --theme-color: #b83248;
+  --theme-border: #e8b8c0;
+  --theme-background: #fff8f9;
+  --theme-stripe: linear-gradient(
+    90deg, #ffffff 30%, #bc002d 30% 70%, #ffffff 70%
+  );
+}
+
+/* イギリス */
+#posts .worldPostCard[data-country-theme="gb"] {
+  --theme-color: #334b82;
+  --theme-border: #b7c5e1;
+  --theme-background: #f5f6fc;
+  --theme-stripe: linear-gradient(
+    90deg, #21468b 25%, #ffffff 25% 35%,
+    #c8102e 35% 65%, #ffffff 65% 75%, #21468b 75%
+  );
+}
+
+/* オーストラリア */
+#posts .worldPostCard[data-country-theme="au"] {
+  --theme-color: #234c91;
+  --theme-border: #b4c5e8;
+  --theme-background: #f4f7ff;
+  --theme-stripe: linear-gradient(
+    90deg, #012169 25%, #ffffff 25% 30%,
+    #e4002b 30% 45%, #ffffff 45% 50%, #012169 50%
+  );
+}
+
+/* カナダ */
+#posts .worldPostCard[data-country-theme="ca"] {
+  --theme-color: #b63c46;
+  --theme-border: #e8b4b9;
+  --theme-background: #fff6f6;
+  --theme-stripe: linear-gradient(
+    90deg, #d80621 25%, #ffffff 25% 75%, #d80621 75%
+  );
+}
+
+/* ニュージーランド */
+#posts .worldPostCard[data-country-theme="nz"] {
+  --theme-color: #38766e;
+  --theme-border: #b7d8cf;
+  --theme-background: #f0f8f5;
+  --theme-stripe: linear-gradient(
+    90deg, #00247d 65%, #ffffff 65% 75%, #cc142b 75%
+  );
+}
+
+/* アメリカ */
+#posts .worldPostCard[data-country-theme="us"] {
+  --theme-color: #344d85;
+  --theme-border: #b9c8e2;
+  --theme-background: #f6f8fc;
+  --theme-stripe: linear-gradient(
+    90deg, #3c3b6e 25%, transparent 25%
+  ), repeating-linear-gradient(
+    90deg, #b22234 0 14px, #ffffff 14px 28px
+  );
+}
+
+/* フランス */
+#posts .worldPostCard[data-country-theme="fr"] {
+  --theme-color: #31558f;
+  --theme-border: #b8c9e4;
+  --theme-background: #f5f8ff;
+  --theme-stripe: linear-gradient(
+    90deg, #002395 33.33%, #ffffff 33.33% 66.66%,
+    #ed2939 66.66%
+  );
+}
+
+/* ドイツ */
+#posts .worldPostCard[data-country-theme="de"] {
+  --theme-color: #805b24;
+  --theme-border: #e3cfaa;
+  --theme-background: #fffbf2;
+  --theme-stripe: linear-gradient(
+    90deg, #222222 33.33%, #dd0000 33.33% 66.66%,
+    #ffce00 66.66%
+  );
+}
+
+/* その他・非公開 */
+#posts .worldPostCard[data-country-theme="world"] {
+  --theme-color: #5275bd;
+  --theme-border: #dce6f5;
+  --theme-background: #f7faff;
+  --theme-stripe: linear-gradient(
+    90deg, #3459db, #58b5c5
+  );
+}
