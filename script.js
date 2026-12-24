@@ -676,6 +676,62 @@ card.addEventListener("click", (event) => {
     }
 
     postsArea.appendChild(card);
+      if (currentUser && post.user_id !== currentUser.id) {
+      const viewerId = currentUser.id;
+
+      checkIsAdmin().then((isAdmin) => {
+        if (
+          !isAdmin ||
+          currentUser?.id !== viewerId ||
+          !card.isConnected
+        ) return;
+
+        const adminRemove = document.createElement("button");
+        adminRemove.type = "button";
+        adminRemove.className = "delete";
+        adminRemove.textContent = "管理者削除";
+
+        adminRemove.addEventListener("click", async (event) => {
+          event.stopPropagation();
+
+          if (
+            currentUser?.id !== viewerId ||
+            !(await checkIsAdmin())
+          ) return;
+
+          if (!confirm(
+            "管理者としてこの投稿を削除しますか？\n" +
+            "会話ルーム内の返信もすべて削除されます。"
+          )) return;
+
+          if (currentUser?.id !== viewerId) return;
+
+          adminRemove.disabled = true;
+
+          try {
+            const { data, error } = await db
+              .from("posts")
+              .delete()
+              .eq("id", post.id)
+              .select("id");
+
+            if (error) throw error;
+
+            if (!data || data.length === 0) {
+              throw new Error("削除できませんでした。");
+            }
+
+            await loadPosts();
+          } catch (error) {
+            console.error(error);
+            notify("削除できませんでした: " + error.message);
+            adminRemove.disabled = false;
+          }
+        });
+
+        card.appendChild(adminRemove);
+      });
+    }
   });
 }
 
