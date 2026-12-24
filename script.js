@@ -4121,8 +4121,13 @@ async function loadMarketListings(cursor = null) {
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      container.textContent = "まだ商品情報がありません。";
+        if (!data || data.length === 0) {
+      if (cursor) {
+        container.querySelector(".marketLoadMoreButton")?.remove();
+      } else {
+        container.textContent = "まだ商品情報がありません。";
+      }
+
       return;
     }
 
