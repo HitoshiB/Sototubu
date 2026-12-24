@@ -1346,18 +1346,36 @@ async function renderRoomMessages(messages, roomId, generation) {
   originalBubble.appendChild(originalName);
   originalBubble.appendChild(originalContent);
   originalBubble.appendChild(originalTime);
-    if (currentUser && currentRoomPost.user_id !== currentUser.id) {
+     const originalActions = document.createElement("div");
+  originalActions.className = "chatActions";
+  originalActions.style.display = "none";
+
+  if (currentUser && currentRoomPost.user_id !== currentUser.id) {
     const originalPostId = currentRoomPost.id;
     const reportButton = document.createElement("button");
     reportButton.type = "button";
-    reportButton.textContent = "通報する";
+    reportButton.textContent = "通報";
+    reportButton.style.color = "#fca5a5";
 
     reportButton.addEventListener("click", (event) => {
       event.stopPropagation();
       reportContent("posts", originalPostId);
     });
 
-    originalBubble.appendChild(reportButton);
+    originalActions.appendChild(reportButton);
+    originalBubble.appendChild(originalActions);
+    originalBubble.style.cursor = "pointer";
+
+    originalActions.addEventListener("click", (event) => {
+      event.stopPropagation();
+    });
+
+    originalBubble.addEventListener("click", () => {
+      originalActions.style.display =
+        originalActions.style.display === "none"
+          ? "flex"
+          : "none";
+    });
   }
     if (
     isAdmin &&
