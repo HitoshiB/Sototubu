@@ -5117,12 +5117,19 @@ async function loadHousingListings(cursor = null) {
     }
   }
 
-  if (
+    if (
+    requestId !== housingListingsRequestId ||
+    (currentUser?.id ?? null) !== viewerId ||
     country !== document.getElementById("housingCountry").value ||
     city !== document.getElementById("housingCity").value.trim()
   ) {
     return;
   }
+
+  if (cursor) {
+    container.querySelector(".housingLoadMoreButton")?.remove();
+  }
+
   for (const listing of data) {
     const card = document.createElement("div");
     card.className = "post";
