@@ -7402,7 +7402,49 @@ detail.appendChild(closeButton);
 
   detail.appendChild(deleteButton);
 }
-            card.appendChild(detail);
+  if (isAdmin && job.user_id !== currentUserId) {
+  const adminDeleteButton = document.createElement("button");
+  adminDeleteButton.type = "button";
+  adminDeleteButton.className = "jobDeleteButton";
+  adminDeleteButton.textContent = "管理者削除";
+
+  adminDeleteButton.addEventListener("click", async () => {
+    if (adminDeleteButton.disabled) return;
+
+    if (!await checkIsAdmin()) {
+      alert("管理者権限がありません。");
+      return;
+    }
+
+    if (!confirm("管理者権限でこの求人情報を削除しますか？")) return;
+
+    adminDeleteButton.disabled = true;
+
+    try {
+      const { data, error } = await db
+        .from("job_listings")
+        .delete()
+        .eq("id", job.id)
+        .select("id");
+
+      if (error) throw error;
+
+      if (!data || data.length === 0) {
+        throw new Error("削除できませんでした。");
+      }
+
+      await loadJobListings();
+
+    } catch (error) {
+      console.error("Admin job delete error:", error);
+      alert("管理者削除に失敗しました。");
+      adminDeleteButton.disabled = false;
+    }
+  });
+
+  detail.appendChild(adminDeleteButton);
+}     
+          card.appendChild(detail);
       area.appendChild(card);
     });
 
