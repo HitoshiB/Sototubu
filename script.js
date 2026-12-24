@@ -1138,11 +1138,31 @@ async function loadRoomMessagesInternal() {
       roomLoadGeneration !== generation
     ) return;
 
-    if (error) {
+        if (error) {
       console.error(error);
+
+      if (firstLoad) {
+        roomHasMore = false;
+
+        await renderRoomMessages([], roomId, generation);
+
+        if (
+          currentRoomId !== roomId ||
+          roomLoadGeneration !== generation
+        ) return;
+
+        const errorNotice = document.createElement("p");
+        errorNotice.textContent =
+          "会話を取得できませんでした。投稿一覧に戻って、もう一度お試しください。";
+
+        document.getElementById("roomMessages")
+          .appendChild(errorNotice);
+
+        roomHasMore = true;
+      }
+
       return;
     }
-
     const batch = data || [];
     collected.push(...batch);
 
