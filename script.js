@@ -4091,13 +4091,19 @@ async function loadMarketListings(cursor = null) {
     document.getElementById("marketLocationForm").hidden;
 
   try {
-    let query = db
+        let query = db
       .from("marketplace_listings")
       .select("id,user_id,title,price,description,country,city,image_path,status,created_at")
       .eq("country", country)
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
-      .limit(30);
+      .limit(MARKET_PAGE_SIZE);
+
+    if (cursor) {
+      query = query.or(
+        `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`
+      );
+    }
 
     if (city) {
       query = query.eq("city", city);
