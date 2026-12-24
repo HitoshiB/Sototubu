@@ -3257,8 +3257,8 @@ async function loadEventListings() {
 
   container.replaceChildren();
 
-  if (!db || !userId) {
-    container.textContent = "ログインしてください。";
+    if (!db) {
+    container.textContent = "接続できませんでした。";
     return;
   }
 
