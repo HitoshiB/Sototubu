@@ -3590,7 +3590,9 @@ async function loadEventListings(cursor = null) {
     return;
   }
 
-  container.textContent = "イベント情報を読み込み中...";
+    if (!cursor) {
+    container.textContent = "イベント情報を読み込み中...";
+  }
 
   const isCurrentRequest = () =>
     requestId === eventLoadRequestId &&
