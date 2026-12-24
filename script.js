@@ -738,24 +738,84 @@ card.addEventListener("click", (event) => {
   });
 }
 
-async function loadPosts() {
+const WORLD_POST_PAGE_SIZE = 15;
+let worldPostsRequestId = 0;
+let worldPostsLoading = false;
+
+async function loadPosts(loadMore = false) {
   if (!db) return;
+  if (loadMore && worldPostsLoading) return;
 
-  const { data, error } = await db
-    .from("posts")
-    .select("id,user_id,nickname,country,status,content,created_at")
-    .order("created_at", { ascending: false })
-    .order("id", { ascending: false })
-    .limit(100);
+  const requestId = ++worldPostsRequestId;
+  worldPostsLoading = true;
 
-  if (error) {
+  try {
+    let query = db
+      .from("posts")
+      .select("id,user_id,nickname,country,status,content,created_at")
+      .order("created_at", { ascending: false })
+      .order("id", { ascending: false })
+      .limit(WORLD_POST_PAGE_SIZE);
+
+    if (loadMore && posts.length > 0) {
+      const lastPost = posts[posts.length - 1];
+
+      query = query.or(
+        `created_at.lt.${lastPost.created_at},and(created_at.eq.${lastPost.created_at},id.lt.${lastPost.id})`
+      );
+    }
+
+    const { data, error } = await query;
+
+    if (requestId !== worldPostsRequestId) return;
+    if (error) throw error;
+
+    const newPosts = data || [];
+
+    if (loadMore) {
+      const existingIds = new Set(posts.map(post => post.id));
+
+      posts = [
+        ...posts,
+        ...newPosts.filter(post => !existingIds.has(post.id))
+      ];
+    } else {
+      posts = newPosts;
+    }
+
+    showPosts();
+
+    if (newPosts.length === WORLD_POST_PAGE_SIZE) {
+      const moreButton = document.createElement("button");
+      moreButton.type = "button";
+      moreButton.textContent = "もっと見る（15件）";
+      moreButton.style.display = "block";
+      moreButton.style.margin = "16px auto";
+
+      moreButton.addEventListener("click", async () => {
+        moreButton.disabled = true;
+
+        await loadPosts(true);
+
+        if (moreButton.isConnected) {
+          moreButton.disabled = false;
+        }
+      });
+
+      postsArea.appendChild(moreButton);
+    }
+
+  } catch (error) {
+    if (requestId !== worldPostsRequestId) return;
+
     console.error(error);
     notify("投稿を読み込めませんでした: " + error.message);
-    return;
-  }
 
-  posts = data || [];
-  showPosts();
+  } finally {
+    if (requestId === worldPostsRequestId) {
+      worldPostsLoading = false;
+    }
+  }
 }
 
 submitButton.addEventListener("click", async () => {
