@@ -6968,8 +6968,10 @@ async function loadJobListings(cursor = null) {
   const area = document.getElementById("jobListingsArea");
   const location = document.getElementById("jobListingsLocation");
 
-  if (!db || !area || !location) return;
-      loadMyJobListings();
+    if (!db || !area || !location) return;
+  if (!cursor) {
+    loadMyJobListings();
+  }
     const country = document.getElementById("jobsCountry").value;
   const city = document.getElementById("jobsCity").value.trim();
 
