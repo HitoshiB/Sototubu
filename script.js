@@ -6737,7 +6737,7 @@ async function loadJobListings() {
         ["雇用形態", job.employment_type],
         ["給与", job.salary],
         ["仕事内容・応募条件", job.description],
-        ["応募方法", job.application_method],
+        ["応募方法", currentUserId ? job.application_method : "応募方法を確認するにはログインしてください。"],
         ["掲載日", date.toLocaleDateString("ja-JP")]
       ];
 
