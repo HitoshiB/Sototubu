@@ -1474,17 +1474,35 @@ time.textContent = new Date(message.created_at).toLocaleString("ja-JP", {
 });
 
 bubble.appendChild(time);
-        if (currentUser && message.user_id !== currentUser.id) {
+            const otherActions = document.createElement("div");
+    otherActions.className = "chatActions";
+    otherActions.style.display = "none";
+
+    if (currentUser && message.user_id !== currentUser.id) {
       const reportButton = document.createElement("button");
       reportButton.type = "button";
-      reportButton.textContent = "通報する";
+      reportButton.textContent = "通報";
+      reportButton.style.color = "#fca5a5";
 
       reportButton.addEventListener("click", (event) => {
         event.stopPropagation();
         reportContent("messages", message.id);
       });
 
-      bubble.appendChild(reportButton);
+      otherActions.appendChild(reportButton);
+      bubble.appendChild(otherActions);
+      bubble.style.cursor = "pointer";
+
+      otherActions.addEventListener("click", (event) => {
+        event.stopPropagation();
+      });
+
+      bubble.addEventListener("click", () => {
+        otherActions.style.display =
+          otherActions.style.display === "none"
+            ? "flex"
+            : "none";
+      });
     }
         if (
       isAdmin &&
