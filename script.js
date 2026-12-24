@@ -1330,6 +1330,18 @@ time.textContent = new Date(message.created_at).toLocaleString("ja-JP", {
 });
 
 bubble.appendChild(time);
+        if (currentUser && message.user_id !== currentUser.id) {
+      const reportButton = document.createElement("button");
+      reportButton.type = "button";
+      reportButton.textContent = "通報する";
+
+      reportButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        reportContent("messages", message.id);
+      });
+
+      bubble.appendChild(reportButton);
+    }
     if (currentUser && message.user_id === currentUser.id) {
   bubble.classList.add("myMessage");
 
