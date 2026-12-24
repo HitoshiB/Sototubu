@@ -5063,18 +5063,34 @@ async function loadHousingListings(cursor = null) {
     query = query.ilike("city", city);
   }
 
-  const { data, error } = await query;
+    const { data, error } = await query;
 
-  container.textContent = "";
+  if (requestId !== housingListingsRequestId) return;
+  if ((currentUser?.id ?? null) !== viewerId) return;
 
   if (error) {
     console.error(error);
-    container.textContent = "部屋情報の取得に失敗しました。";
+
+    if (cursor) {
+      notify("部屋情報の追加読み込みに失敗しました。");
+    } else {
+      container.textContent = "部屋情報の取得に失敗しました。";
+    }
+
     return;
   }
 
+  if (!cursor) {
+    container.textContent = "";
+  }
+
   if (!data || data.length === 0) {
-    container.textContent = "現在、部屋情報はありません。";
+    if (cursor) {
+      container.querySelector(".housingLoadMoreButton")?.remove();
+    } else {
+      container.textContent = "現在、部屋情報はありません。";
+    }
+
     return;
   }
     /* 写真の署名付きURLを一括取得 */
