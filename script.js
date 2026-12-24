@@ -5010,7 +5010,11 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
   }
 });
 /* 部屋情報の一覧取得・表示 */
-async function loadHousingListings() {
+const HOUSING_PAGE_SIZE = 10;
+let housingListingsRequestId = 0;
+
+async function loadHousingListings(cursor = null) {
+  const requestId = ++housingListingsRequestId;
   const container = document.getElementById("housingListings");
   const country = document.getElementById("housingCountry").value;
   const city = document.getElementById("housingCity").value.trim();
