@@ -484,8 +484,6 @@ async function registerEmail(email, password) {
   }
 }
 signUpButton.addEventListener("click", async () => {
-  alert("新規会員登録ボタンが押されました");
-
   const email = authEmailInput.value.trim();
   const password = authPasswordInput.value;
 
