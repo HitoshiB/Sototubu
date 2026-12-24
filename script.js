@@ -4072,15 +4072,50 @@ async function loadEventListings(cursor = null) {
           card.appendChild(adminDeleteButton);
         }
       }
-      container.appendChild(card);
+            container.appendChild(card);
+    }
+
+    if (data.length === EVENT_PAGE_SIZE) {
+      const lastEvent = data[data.length - 1];
+
+      const moreButton = document.createElement("button");
+      moreButton.type = "button";
+      moreButton.className = "eventLoadMoreButton";
+      moreButton.textContent = "もっと見る（30件）";
+      moreButton.style.display = "block";
+      moreButton.style.margin = "16px auto";
+
+      moreButton.addEventListener("click", async () => {
+        if (moreButton.disabled) return;
+
+        moreButton.disabled = true;
+
+        try {
+          if (!isCurrentRequest()) {
+            await loadEventListings();
+          } else {
+            await loadEventListings(lastEvent);
+          }
+        } finally {
+          if (moreButton.isConnected) {
+            moreButton.disabled = false;
+          }
+        }
+      });
+
+      container.appendChild(moreButton);
     }
 
   } catch (error) {
     console.error(error);
 
     if (isCurrentRequest()) {
-      container.textContent =
-        "イベント情報の取得に失敗しました。";
+      if (cursor) {
+        notify("イベント情報の追加読み込みに失敗しました。");
+      } else {
+        container.textContent =
+          "イベント情報の取得に失敗しました。";
+      }
     }
   }
 }
