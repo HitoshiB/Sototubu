@@ -1418,6 +1418,62 @@ bubble.appendChild(time);
 
       bubble.appendChild(reportButton);
     }
+        if (
+      isAdmin &&
+      currentUser?.id === viewerId &&
+      message.user_id !== viewerId
+    ) {
+      const adminRemove = document.createElement("button");
+      adminRemove.type = "button";
+      adminRemove.className = "delete";
+      adminRemove.textContent = "管理者削除";
+
+      adminRemove.addEventListener("click", async (event) => {
+        event.stopPropagation();
+
+        if (
+          currentUser?.id !== viewerId ||
+          currentRoomId !== roomId ||
+          !(await checkIsAdmin())
+        ) return;
+
+        if (
+          currentUser?.id !== viewerId ||
+          currentRoomId !== roomId
+        ) return;
+
+        if (!confirm(
+          "管理者としてこの返信を削除しますか？"
+        )) return;
+
+        adminRemove.disabled = true;
+
+        try {
+          const { data, error } = await db
+            .from("messages")
+            .delete()
+            .eq("id", message.id)
+            .eq("post_id", roomId)
+            .select("id");
+
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            throw new Error("削除できませんでした。");
+          }
+
+          if (currentRoomId === roomId) {
+            await loadRoomMessages();
+          }
+        } catch (error) {
+          console.error(error);
+          alert("削除できませんでした：" + error.message);
+          adminRemove.disabled = false;
+        }
+      });
+
+      bubble.appendChild(adminRemove);
+    }
     if (currentUser && message.user_id === currentUser.id) {
   bubble.classList.add("myMessage");
 
