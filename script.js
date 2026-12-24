@@ -6960,7 +6960,11 @@ document.getElementById("jobSubmitButton")
 
 document.getElementById("jobSubmitButton").disabled = false;
 // 求人情報の取得・表示
-async function loadJobListings() {
+const JOB_LIST_PAGE_SIZE = 10;
+let jobListingsRequestId = 0;
+
+async function loadJobListings(cursor = null) {
+  const requestId = ++jobListingsRequestId;
   const area = document.getElementById("jobListingsArea");
   const location = document.getElementById("jobListingsLocation");
 
