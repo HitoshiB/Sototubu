@@ -3567,7 +3567,9 @@ window.addEventListener("hashchange", () => {
 /* イベント：一覧の取得 */
 let eventLoadRequestId = 0;
 
-async function loadEventListings() {
+const EVENT_PAGE_SIZE = 30;
+
+async function loadEventListings(cursor = null) {
   const requestId = ++eventLoadRequestId;
   const container = document.getElementById("eventListings");
   const country = document.getElementById("eventCountry").value;
