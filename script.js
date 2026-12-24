@@ -4089,8 +4089,9 @@ async function loadMarketListings(cursor = null) {
   if (!cursor) {
     container.textContent = "商品情報を読み込み中...";
   }
-  const isCurrentRequest = () =>
+    const isCurrentRequest = () =>
     requestId === marketLoadRequestId &&
+    (currentUser?.id ?? null) === viewerId &&
     country === document.getElementById("marketCountry").value &&
     city === document.getElementById("marketCity").value.trim() &&
     document.getElementById("marketLocationForm").hidden;
