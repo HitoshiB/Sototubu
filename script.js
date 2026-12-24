@@ -7197,13 +7197,61 @@ detail.appendChild(closeButton);
 
   detail.appendChild(deleteButton);
 }
-      card.appendChild(detail);
+            card.appendChild(detail);
       area.appendChild(card);
     });
 
+    if (data.length === JOB_LIST_PAGE_SIZE) {
+      const lastJob = data[data.length - 1];
+
+      const moreButton = document.createElement("button");
+      moreButton.type = "button";
+      moreButton.className = "jobLoadMoreButton";
+      moreButton.textContent = "もっと見る（10件）";
+      moreButton.style.display = "block";
+      moreButton.style.margin = "16px auto";
+
+      moreButton.addEventListener("click", async () => {
+        if (moreButton.disabled) return;
+
+        const selectedCountry =
+          document.getElementById("jobsCountry").value;
+
+        const selectedCity =
+          document.getElementById("jobsCity").value.trim();
+
+        moreButton.disabled = true;
+
+        try {
+          if (
+            selectedCountry !== country ||
+            selectedCity !== city ||
+            (currentUser?.id ?? null) !== currentUserId
+          ) {
+            await loadJobListings();
+          } else {
+            await loadJobListings(lastJob);
+          }
+        } finally {
+          if (moreButton.isConnected) {
+            moreButton.disabled = false;
+          }
+        }
+      });
+
+      area.appendChild(moreButton);
+    }
+
   } catch (error) {
+    if (requestId !== jobListingsRequestId) return;
+
     console.error("Job listings load error:", error);
-    area.textContent = "求人情報の読み込みに失敗しました。";
+
+    if (cursor) {
+      notify("求人情報の追加読み込みに失敗しました。");
+    } else {
+      area.textContent = "求人情報の読み込みに失敗しました。";
+    }
   }
 }
 let myJobListingsRequestId = 0;
