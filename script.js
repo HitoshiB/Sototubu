@@ -5032,12 +5032,19 @@ async function loadHousingListings(cursor = null) {
     ? "id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at,image_paths,status"
     : "id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,created_at,image_paths,status";
 
-  let query = db
+    let query = db
     .from("room_listings")
     .select(housingSelectColumns)
     .eq("country", country)
     .order("created_at", { ascending: false })
-    .limit(30);
+    .order("id", { ascending: false })
+    .limit(HOUSING_PAGE_SIZE);
+
+  if (cursor) {
+    query = query.or(
+      `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`
+    );
+  }
 
   if (currentUser) {
     query = query.or(
