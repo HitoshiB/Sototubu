@@ -442,7 +442,14 @@ async function registerEmail(email, password) {
     return;
   }
 
-  if (signUpButton.disabled) return;
+    if (signUpButton.disabled) return;
+
+  const signupConsent = document.getElementById("signupConsent");
+
+  if (!signupConsent?.checked) {
+    alert("利用規約に同意し、プライバシーポリシーを確認してください。");
+    return;
+  }
 
   const captchaToken = getAuthCaptchaToken();
 
