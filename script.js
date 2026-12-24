@@ -1279,7 +1279,19 @@ async function renderRoomMessages(messages, roomId, generation) {
   originalBubble.appendChild(originalName);
   originalBubble.appendChild(originalContent);
   originalBubble.appendChild(originalTime);
+    if (currentUser && currentRoomPost.user_id !== currentUser.id) {
+    const originalPostId = currentRoomPost.id;
+    const reportButton = document.createElement("button");
+    reportButton.type = "button";
+    reportButton.textContent = "通報する";
 
+    reportButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      reportContent("posts", originalPostId);
+    });
+
+    originalBubble.appendChild(reportButton);
+  }
   if (currentUser && currentRoomPost.user_id === currentUser.id) {
     originalBubble.classList.add("myMessage");
   }
