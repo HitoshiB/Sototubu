@@ -3607,7 +3607,13 @@ async function loadEventListings(cursor = null) {
       .eq("country", country)
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
-      .limit(30);
+      .limit(EVENT_PAGE_SIZE);
+
+    if (cursor) {
+      query = query.or(
+        `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`
+      );
+    }
 
     if (city) {
       query = query.eq("city", city);
@@ -3619,10 +3625,17 @@ async function loadEventListings(cursor = null) {
 
     if (error) throw error;
 
-    container.replaceChildren();
+    if (!cursor) {
+      container.replaceChildren();
+    } else {
+      container.querySelector(".eventLoadMoreButton")?.remove();
+    }
 
     if (!data || data.length === 0) {
-      container.textContent = "まだイベント情報がありません。";
+      if (!cursor) {
+        container.textContent = "まだイベント情報がありません。";
+      }
+
       return;
     }
         /* イベント：管理者権限の一括確認 */
