@@ -1260,6 +1260,14 @@ async function renderRoomMessages(messages, roomId, generation) {
     currentRoomId !== roomId ||
     roomLoadGeneration !== generation
   ) return;
+    const viewerId = currentUser?.id;
+  const isAdmin = viewerId ? await checkIsAdmin() : false;
+
+  if (
+    currentRoomId !== roomId ||
+    roomLoadGeneration !== generation ||
+    currentUser?.id !== viewerId
+  ) return;
   const userIds = [...new Set(
     messages.map(message => message.user_id)
   )];
