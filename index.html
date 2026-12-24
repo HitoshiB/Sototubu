@@ -136,7 +136,21 @@
   <input id="authPassword" type="password"
          autocomplete="current-password"
          placeholder="パスワード">
-    <div id="authTurnstile"></div>
+        <div id="authTurnstile"></div>
+
+    <div id="signupConsentArea" style="margin: 12px 0; font-size: 13px;">
+      <label for="signupConsent" style="display: flex; align-items: flex-start; gap: 8px;">
+        <input id="signupConsent" type="checkbox" style="width: auto; flex-shrink: 0;">
+        <span>
+          新規会員登録の際は、
+          <a href="terms.html" target="_blank" rel="noopener noreferrer">利用規約</a>
+          に同意し、
+          <a href="privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>
+          を確認してください。
+        </span>
+      </label>
+    </div>
+
   </div>
   <button id="signUpButton" type="button">
     新規会員登録
