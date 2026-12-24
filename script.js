@@ -6659,15 +6659,14 @@ async function loadJobListings() {
   try {
     const { data: sessionData } = await db.auth.getSession();
     const currentUserId = sessionData?.session?.user?.id ?? null;
-        if (!currentUserId) {
-      area.textContent = "求人情報を閲覧するにはログインしてください。";
-      return;
-    }
+          const jobSelectColumns = currentUserId
+      ? "id, user_id, title, country, city, company_name, employment_type, salary, description, application_method, created_at"
+      : "id, user_id, title, country, city, company_name, employment_type, salary, description, created_at";
+
     let query = db
       .from("job_listings")
-      .select("id, user_id, title, country, city, company_name, employment_type, salary, description, application_method, created_at")
+      .select(jobSelectColumns)
       .eq("status", "open");
-
     if (country) {
       query = query.eq("country", country);
     }
