@@ -465,7 +465,7 @@ async function registerEmail(email, password) {
       email: email,
       password: password,
             options: {
-        emailRedirectTo: "https://hitoshib.github.io/Sototubu/",
+        emailRedirectTo: "https://sototubu.com/",
         captchaToken: captchaToken,
         data: {
           terms_accepted: true,
