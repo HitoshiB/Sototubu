@@ -1440,7 +1440,7 @@ async function renderRoomMessages(messages, roomId, generation) {
       }
     });
 
-    originalBubble.appendChild(adminRemove);
+        originalActions.appendChild(adminRemove);
   }
   if (currentUser && currentRoomPost.user_id === currentUser.id) {
     originalBubble.classList.add("myMessage");
