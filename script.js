@@ -7013,10 +7013,16 @@ async function loadJobListings(cursor = null) {
       .order("id", { ascending: false })
       .limit(JOB_LIST_PAGE_SIZE);
 
-    if (requestId !== jobListingsRequestId) return;
+        if (requestId !== jobListingsRequestId) return;
     if (error) throw error;
 
-    area.replaceChildren();
+    if (!cursor) {
+      area.replaceChildren();
+    } else {
+      area.querySelector(".jobLoadMoreButton")?.remove();
+
+      if (!data || data.length === 0) return;
+    }
 
     if (!data || data.length === 0) {
   if (city) {
