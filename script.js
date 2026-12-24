@@ -4161,8 +4161,13 @@ async function loadMarketListings(cursor = null) {
     if (
       !isCurrentRequest() ||
       currentUser?.id !== marketListingAdminUserId
-    ) return;
-    container.replaceChildren();
+        ) return;
+
+    if (!cursor) {
+      container.replaceChildren();
+    } else {
+      container.querySelector(".marketLoadMoreButton")?.remove();
+    }
 
     for (const listing of data) {
       const card = document.createElement("div");
