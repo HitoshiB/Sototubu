@@ -464,9 +464,14 @@ async function registerEmail(email, password) {
     const { data, error } = await db.auth.signUp({
       email: email,
       password: password,
-      options: {
+            options: {
         emailRedirectTo: "https://hitoshib.github.io/Sototubu/",
-        captchaToken: captchaToken
+        captchaToken: captchaToken,
+        data: {
+          terms_accepted: true,
+          terms_version: "1.0",
+          privacy_version: "1.0"
+        }
       }
     });
 
