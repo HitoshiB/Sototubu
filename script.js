@@ -4906,7 +4906,9 @@ async function loadHousingListings() {
       ["家賃", listing.rent],
       ["入居可能日", listing.available_from],
       ["詳細情報", listing.description],
-      ["連絡方法", listing.contact_method]
+            ["連絡方法", currentUser
+        ? listing.contact_method
+        : "連絡先を確認するにはログインしてください。"]
     ];
 
     for (const [label, value] of details) {
