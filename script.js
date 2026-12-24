@@ -7190,7 +7190,8 @@ async function loadJobListings(cursor = null) {
   try {
     const { data: sessionData } = await db.auth.getSession();
     const currentUserId = sessionData?.session?.user?.id ?? null;
-          const jobSelectColumns = currentUserId
+      const isAdmin = currentUserId ? await checkIsAdmin() : false;
+      const jobSelectColumns = currentUserId
       ? "id, user_id, title, country, city, company_name, employment_type, salary, description, application_method, created_at"
       : "id, user_id, title, country, city, company_name, employment_type, salary, description, created_at";
 
