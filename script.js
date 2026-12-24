@@ -4075,15 +4075,20 @@ async function loadMarketListings(cursor = null) {
   const country = document.getElementById("marketCountry").value;
   const city = document.getElementById("marketCity").value.trim();
 
-  container.replaceChildren();
+    const viewerId = currentUser?.id ?? null;
+
+  if (!cursor) {
+    container.replaceChildren();
+  }
 
   if (!country) {
     container.textContent = "国を選択してください。";
     return;
   }
 
-  container.textContent = "商品情報を読み込み中...";
-
+  if (!cursor) {
+    container.textContent = "商品情報を読み込み中...";
+  }
   const isCurrentRequest = () =>
     requestId === marketLoadRequestId &&
     country === document.getElementById("marketCountry").value &&
