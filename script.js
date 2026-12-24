@@ -627,7 +627,18 @@ card.addEventListener("click", (event) => {
     body.textContent = post.content || "";
 
     card.append(name, country, body);
+        if (currentUser && post.user_id !== currentUser.id) {
+      const reportButton = document.createElement("button");
+      reportButton.type = "button";
+      reportButton.textContent = "通報する";
 
+      reportButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        reportContent("posts", post.id);
+      });
+
+      card.appendChild(reportButton);
+    }
     if (currentUser && post.user_id === currentUser.id) {
       const remove = document.createElement("button");
       remove.className = "delete";
