@@ -577,7 +577,10 @@ editProfileButton.addEventListener("click", () => {
 
 function showPosts() {
   postsArea.replaceChildren();
-
+    const adminCheckPromise =
+    currentUser && posts.length > 0
+      ? checkIsAdmin()
+      : Promise.resolve(false);
   if (posts.length === 0) {
     const empty = document.createElement("p");
     empty.textContent = "まだ投稿がありません。";
