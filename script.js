@@ -6998,11 +6998,18 @@ async function loadJobListings(cursor = null) {
       query = query.eq("city", city);
     }
 
+       if (cursor) {
+      query = query.or(
+        `created_at.lt.${cursor.created_at},and(created_at.eq.${cursor.created_at},id.lt.${cursor.id})`
+      );
+    }
+
     const { data, error } = await query
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
-      .limit(50);
+      .limit(JOB_LIST_PAGE_SIZE);
 
+    if (requestId !== jobListingsRequestId) return;
     if (error) throw error;
 
     area.replaceChildren();
