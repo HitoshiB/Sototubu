@@ -4732,14 +4732,53 @@ marketDetailActions.prepend(marketRoomButton);
 
         card.appendChild(adminDeleteButton);
       }
-      container.appendChild(card);
+           container.appendChild(card);
+    }
+
+    if (data.length === MARKET_PAGE_SIZE) {
+      const lastListing = data[data.length - 1];
+
+      const moreButton = document.createElement("button");
+      moreButton.type = "button";
+      moreButton.className = "marketLoadMoreButton";
+      moreButton.textContent = "もっと見る（10件）";
+      moreButton.style.display = "block";
+      moreButton.style.margin = "16px auto";
+
+      moreButton.addEventListener("click", async () => {
+        if (moreButton.disabled) return;
+
+        moreButton.disabled = true;
+
+        try {
+          if (
+            country !== document.getElementById("marketCountry").value ||
+            city !== document.getElementById("marketCity").value.trim() ||
+            (currentUser?.id ?? null) !== viewerId
+          ) {
+            await loadMarketListings();
+          } else {
+            await loadMarketListings(lastListing);
+          }
+        } finally {
+          if (moreButton.isConnected) {
+            moreButton.disabled = false;
+          }
+        }
+      });
+
+      container.appendChild(moreButton);
     }
 
   } catch (error) {
     console.error(error);
 
     if (isCurrentRequest()) {
-      container.textContent = "商品情報の取得に失敗しました。";
+      if (cursor) {
+        notify("商品情報の追加読み込みに失敗しました。");
+      } else {
+        container.textContent = "商品情報の取得に失敗しました。";
+      }
     }
   }
 }
