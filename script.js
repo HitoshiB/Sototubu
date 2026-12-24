@@ -6979,7 +6979,9 @@ async function loadJobListings(cursor = null) {
     ? [country, city].filter(Boolean).join("・") + "の求人情報"
     : "すべての国の求人情報";
 
-  area.textContent = "求人情報を読み込んでいます...";
+    if (!cursor) {
+    area.textContent = "求人情報を読み込んでいます...";
+  }
 
   try {
     const { data: sessionData } = await db.auth.getSession();
