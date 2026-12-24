@@ -5019,15 +5019,20 @@ async function loadHousingListings(cursor = null) {
   const country = document.getElementById("housingCountry").value;
   const city = document.getElementById("housingCity").value.trim();
 
-  container.textContent = "";
+    const viewerId = currentUser?.id ?? null;
+
+  if (!cursor) {
+    container.textContent = "";
+  }
 
   if (!country) {
     container.textContent = "国を選択してください。";
     return;
   }
 
-  container.textContent = "読み込み中...";
-
+  if (!cursor) {
+    container.textContent = "読み込み中...";
+  }
       const housingSelectColumns = currentUser
     ? "id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at,image_paths,status"
     : "id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,created_at,image_paths,status";
