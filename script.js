@@ -4067,7 +4067,9 @@ async function loadEventListings() {
 }
 let marketLoadRequestId = 0;
 
-async function loadMarketListings() {
+const MARKET_PAGE_SIZE = 10;
+
+async function loadMarketListings(cursor = null) {
   const requestId = ++marketLoadRequestId;
   const container = document.getElementById("marketListings");
   const country = document.getElementById("marketCountry").value;
