@@ -3574,11 +3574,13 @@ async function loadEventListings(cursor = null) {
   const container = document.getElementById("eventListings");
   const country = document.getElementById("eventCountry").value;
   const city = document.getElementById("eventCity").value.trim();
-  const userId = currentUser?.id;
+    const userId = currentUser?.id;
 
-  container.replaceChildren();
+  if (!cursor) {
+    container.replaceChildren();
+  }
 
-    if (!db) {
+  if (!db) {
     container.textContent = "接続できませんでした。";
     return;
   }
