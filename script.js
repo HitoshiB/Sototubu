@@ -1356,6 +1356,71 @@ async function renderRoomMessages(messages, roomId, generation) {
 
     originalBubble.appendChild(reportButton);
   }
+    if (
+    isAdmin &&
+    currentUser?.id === viewerId &&
+    currentRoomPost.user_id !== viewerId
+  ) {
+    const originalPostId = currentRoomPost.id;
+    const adminRemove = document.createElement("button");
+    adminRemove.type = "button";
+    adminRemove.className = "delete";
+    adminRemove.textContent = "管理者削除";
+
+    adminRemove.addEventListener("click", async (event) => {
+      event.stopPropagation();
+
+      if (
+        currentUser?.id !== viewerId ||
+        currentRoomId !== roomId ||
+        roomLoadGeneration !== generation ||
+        !(await checkIsAdmin())
+      ) return;
+
+      if (
+        currentUser?.id !== viewerId ||
+        currentRoomId !== roomId ||
+        roomLoadGeneration !== generation
+      ) return;
+
+      if (!confirm(
+        "管理者としてこの投稿を削除しますか？\n" +
+        "会話ルーム内の返信もすべて削除されます。"
+      )) return;
+
+      adminRemove.disabled = true;
+
+      try {
+        const { data, error } = await db
+          .from("posts")
+          .delete()
+          .eq("id", originalPostId)
+          .select("id");
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          throw new Error("削除できませんでした。");
+        }
+
+        if (
+          currentRoomId === roomId &&
+          roomLoadGeneration === generation
+        ) {
+          document.getElementById("backToPosts").click();
+        }
+
+        await loadPosts();
+
+      } catch (error) {
+        console.error(error);
+        alert("削除できませんでした：" + error.message);
+        adminRemove.disabled = false;
+      }
+    });
+
+    originalBubble.appendChild(adminRemove);
+  }
   if (currentUser && currentRoomPost.user_id === currentUser.id) {
     originalBubble.classList.add("myMessage");
   }
