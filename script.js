@@ -682,7 +682,7 @@ card.addEventListener("click", (event) => {
       if (currentUser && post.user_id !== currentUser.id) {
       const viewerId = currentUser.id;
 
-      checkIsAdmin().then((isAdmin) => {
+            adminCheckPromise.then((isAdmin) => {
         if (
           !isAdmin ||
           currentUser?.id !== viewerId ||
