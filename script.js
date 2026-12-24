@@ -5658,6 +5658,44 @@ async function loadHousingListings(cursor = null) {
     }
     container.appendChild(card);
   }
+
+  if (data.length === HOUSING_PAGE_SIZE) {
+    const lastListing = data[data.length - 1];
+
+    const moreButton = document.createElement("button");
+    moreButton.type = "button";
+    moreButton.className = "housingLoadMoreButton";
+    moreButton.textContent = "もっと見る（10件）";
+    moreButton.style.display = "block";
+    moreButton.style.margin = "16px auto";
+
+    moreButton.addEventListener("click", async () => {
+      if (moreButton.disabled) return;
+
+      moreButton.disabled = true;
+
+      try {
+        if (
+          country !== document.getElementById("housingCountry").value ||
+          city !== document.getElementById("housingCity").value.trim() ||
+          (currentUser?.id ?? null) !== viewerId
+        ) {
+          await loadHousingListings();
+        } else {
+          await loadHousingListings(lastListing);
+        }
+      } catch (error) {
+        console.error(error);
+        notify("部屋情報の追加読み込みに失敗しました。");
+      } finally {
+        if (moreButton.isConnected) {
+          moreButton.disabled = false;
+        }
+      }
+    });
+
+    container.appendChild(moreButton);
+  }
 }
 
 /* 部屋情報の編集をキャンセル */
