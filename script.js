@@ -4705,9 +4705,13 @@ async function loadHousingListings() {
 
   container.textContent = "読み込み中...";
 
-    let query = db
+      const housingSelectColumns = currentUser
+    ? "id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at,image_paths,status"
+    : "id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,created_at,image_paths,status";
+
+  let query = db
     .from("room_listings")
-    .select("id,user_id,title,country,city,area,listing_type,room_type,rent,available_from,description,contact_method,created_at,image_paths,status")
+    .select(housingSelectColumns)
     .eq("country", country)
     .order("created_at", { ascending: false })
     .limit(30);
