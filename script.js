@@ -1558,7 +1558,7 @@ bubble.appendChild(time);
         }
       });
 
-      bubble.appendChild(adminRemove);
+            otherActions.appendChild(adminRemove);
     }
     if (currentUser && message.user_id === currentUser.id) {
   bubble.classList.add("myMessage");
