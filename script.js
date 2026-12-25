@@ -6705,6 +6705,118 @@ compressedHousingImages = [];
   document.getElementById("housingImages").disabled;
   }
 });
+/* プロフィール画像専用圧縮機能 */
+async function compressProfileImage(file) {
+  const maxSize = 100 * 1024;
+  const maxDimension = 400;
+  const maxOriginalSize = 10 * 1024 * 1024;
+
+  if (!file || ![
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ].includes(file.type)) {
+    throw new Error("JPEG・PNG・WebP画像を選択してください。");
+  }
+
+  if (file.size > maxOriginalSize) {
+    throw new Error("10MB以下の画像を選択してください。");
+  }
+
+  const image = new Image();
+  const imageUrl = URL.createObjectURL(file);
+
+  try {
+    await new Promise((resolve, reject) => {
+      image.onload = resolve;
+      image.onerror = () => {
+        reject(new Error("画像を読み込めませんでした。"));
+      };
+      image.src = imageUrl;
+    });
+
+    const canvas = document.createElement("canvas");
+    const cropSize = Math.min(
+      image.naturalWidth,
+      image.naturalHeight
+    );
+
+    if (!cropSize) {
+      throw new Error("無効な画像です。");
+    }
+
+    const size = Math.min(maxDimension, cropSize);
+
+    canvas.width = size;
+    canvas.height = size;
+
+    const ctx = canvas.getContext("2d");
+
+    if (!ctx) {
+      throw new Error("画像処理を開始できませんでした。");
+    }
+
+    const sourceX =
+      (image.naturalWidth - cropSize) / 2;
+
+    const sourceY =
+      (image.naturalHeight - cropSize) / 2;
+
+    let quality = 0.85;
+
+    for (let attempt = 0; attempt < 20; attempt++) {
+      ctx.fillStyle = "#ffffff";
+
+      ctx.fillRect(
+        0, 0, canvas.width, canvas.height
+      );
+
+      ctx.drawImage(
+        image,
+        sourceX,
+        sourceY,
+        cropSize,
+        cropSize,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      const blob = await new Promise((resolve) => {
+        canvas.toBlob(resolve, "image/jpeg", quality);
+      });
+
+      if (!blob || blob.type !== "image/jpeg") {
+        throw new Error("画像の圧縮に失敗しました。");
+      }
+
+      if (blob.size <= maxSize) {
+        return new File(
+          [blob],
+          "profile.jpg",
+          { type: "image/jpeg" }
+        );
+      }
+
+      if (quality > 0.4) {
+        quality = Math.max(0.4, quality - 0.1);
+      } else {
+        canvas.width = Math.max(
+          1, Math.round(canvas.width * 0.8)
+        );
+
+        canvas.height = canvas.width;
+        quality = 0.7;
+      }
+    }
+
+    throw new Error("画像を100KB以下に圧縮できませんでした。");
+
+  } finally {
+    URL.revokeObjectURL(imageUrl);
+  }
+}
 /* 共通画像圧縮機能 */
 async function compressImage(file) {
   const targetSize = 100 * 1024;
