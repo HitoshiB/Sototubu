@@ -810,7 +810,7 @@ card.addEventListener("click", (event) => {
           }
         });
 
-        card.appendChild(adminRemove);
+          postMenuPanel.appendChild(adminRemove);
       });
     }
   });
