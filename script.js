@@ -854,7 +854,10 @@ async function loadPosts(loadMore = false) {
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
       .limit(WORLD_POST_PAGE_SIZE);
-
+          /* 自分の投稿一覧 */
+    if (currentWorldTab === "mine" && currentUser) {
+      query = query.eq("user_id", currentUser.id);
+    }
     if (loadMore && posts.length > 0) {
       const lastPost = posts[posts.length - 1];
 
