@@ -9125,3 +9125,11 @@ initializeSototubuCitySelector(
 initializeSototubuCitySelector(
   "housingCountry", "housingCity"
 );
+/* 部屋探し：投稿・編集画面の都市選択欄 */
+initializeSototubuCitySelector(
+  "housingPostCountry", "housingPostCity"
+);
+
+initializeSototubuCitySelector(
+  "housingEditCountry", "housingEditCity"
+);
