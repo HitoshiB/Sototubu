@@ -3068,7 +3068,10 @@ document.getElementById("marketChangeLocation").addEventListener("click", () => 
 /* 売買の対象国・都市を変更 */
 document.getElementById("marketApplyLocation").addEventListener("click", () => {
   const country = document.getElementById("marketCountry").value;
-  const city = document.getElementById("marketCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("marketCity").value
+  );
 
   if (!country) {
     alert("国を選択してください。");
@@ -3084,7 +3087,10 @@ document.getElementById("marketApplyLocation").addEventListener("click", () => {
 /* 売買：商品投稿ボタンの表示 */
 document.getElementById("marketApplyLocation").addEventListener("click", () => {
   const country = document.getElementById("marketCountry").value;
-  const city = document.getElementById("marketCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("marketCity").value
+  );
 
   if (!country) return;
 
@@ -3103,7 +3109,10 @@ document.getElementById("marketListingToggleButton").addEventListener("click", (
   }
 
   const country = document.getElementById("marketCountry").value;
-  const city = document.getElementById("marketCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("marketCity").value
+  );
   const section = document.getElementById("marketPostSection");
   const button = document.getElementById("marketListingToggleButton");
 
@@ -4560,7 +4569,10 @@ async function loadMarketListings(cursor = null) {
   const requestId = ++marketLoadRequestId;
   const container = document.getElementById("marketListings");
   const country = document.getElementById("marketCountry").value;
-  const city = document.getElementById("marketCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("marketCity").value
+  );
 
     const viewerId = currentUser?.id ?? null;
 
@@ -6803,7 +6815,10 @@ document.getElementById("marketPostForm").addEventListener("submit", async (even
   }
 
   const country = document.getElementById("marketCountry").value;
-  const city = document.getElementById("marketCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("marketCity").value
+  );
 
   const marketData = {
     title: document.getElementById("marketTitle").value.trim(),
