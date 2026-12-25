@@ -8537,3 +8537,45 @@ async function saveProfileBio() {
 
   displayProfileBio(bio);
 }
+/* 他の利用者のプロフィール取得 */
+async function fetchMemberProfile(userId) {
+  if (!db || !currentUser) {
+    throw new Error("プロフィールの閲覧にはログインが必要です。");
+  }
+
+  const viewerId = currentUser.id;
+
+  const [basicResult, detailsResult] = await Promise.all([
+    db
+      .from("profiles")
+      .select("name, country, city, status")
+      .eq("user_id", userId)
+      .maybeSingle(),
+
+    db
+      .from("profile_details")
+      .select("avatar_path, bio")
+      .eq("user_id", userId)
+      .maybeSingle()
+  ]);
+
+  if (!currentUser || currentUser.id !== viewerId) {
+    throw new Error("ログイン状態が変更されました。");
+  }
+
+  if (basicResult.error) throw basicResult.error;
+  if (detailsResult.error) throw detailsResult.error;
+
+  if (!basicResult.data) {
+    throw new Error("プロフィールが見つかりませんでした。");
+  }
+
+  return {
+    name: basicResult.data.name || "",
+    country: basicResult.data.country || "",
+    city: basicResult.data.city || "",
+    status: basicResult.data.status || "",
+    avatarPath: detailsResult.data?.avatar_path || null,
+    bio: detailsResult.data?.bio || ""
+  };
+}
