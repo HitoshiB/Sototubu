@@ -111,3 +111,43 @@ const SOTOTUBU_CITIES = {
     ["ドレスデン", "Dresden"]
   ]
 };
+/* 都市名の比較用文字列を作成 */
+function getCityComparisonKey(value) {
+  return String(value ?? "")
+    .normalize("NFKC")
+    .trim()
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
+
+/* 指定された国の主要都市を取得 */
+function getSototubuCities(country) {
+  return Object.prototype.hasOwnProperty.call(
+    SOTOTUBU_CITIES, country
+  )
+    ? SOTOTUBU_CITIES[country]
+    : [];
+}
+
+/* 都市名を共通の表記に統一 */
+function normalizeSototubuCity(country, city) {
+  const original = String(city ?? "")
+    .normalize("NFKC")
+    .trim()
+    .replace(/\s+/g, " ");
+
+  if (!original) return "";
+
+  const key = getCityComparisonKey(original);
+  const cities = getSototubuCities(country);
+
+  for (const names of cities) {
+    if (names.some(name =>
+      getCityComparisonKey(name) === key
+    )) {
+      return names[0];
+    }
+  }
+
+  return original;
+}
