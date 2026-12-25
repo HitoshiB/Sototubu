@@ -8081,7 +8081,7 @@ detail.appendChild(closeButton);
         const selectedCountry =
           document.getElementById("jobsCountry").value;
 
-        const selectedCity =
+      
                   const selectedCity = normalizeSototubuCity(
           selectedCountry,
           document.getElementById("jobsCity").value
