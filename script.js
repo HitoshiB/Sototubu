@@ -8495,3 +8495,38 @@ async function loadProfileBio() {
     }
   }
 }
+async function saveProfileBio() {
+  if (!db || !currentUser) {
+    throw new Error("ログインが必要です。");
+  }
+
+  if (!isProfileBioLoaded) {
+    throw new Error(
+      "自己紹介を読み込めていません。ページを再読み込みしてください。"
+    );
+  }
+
+  const userId = currentUser.id;
+  const bio = profileBioInput.value.trim();
+
+  if (Array.from(bio).length > PROFILE_BIO_MAX_LENGTH) {
+    throw new Error("自己紹介は200文字以内にしてください。");
+  }
+
+  const { error } = await db
+    .from("profile_details")
+    .upsert({
+      user_id: userId,
+      bio: bio
+    }, {
+      onConflict: "user_id"
+    });
+
+  if (error) throw error;
+
+  if (!currentUser || currentUser.id !== userId) {
+    return;
+  }
+
+  displayProfileBio(bio);
+}
