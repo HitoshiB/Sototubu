@@ -1374,6 +1374,68 @@ async function loadRoomMessagesInternal() {
 }
 
 /* 会話ルームのメッセージを表示する */
+/* 世界のつぶやき：参加者のプロフィール画像取得 */
+async function fetchWorldChatAvatars(userIds, viewerId) {
+  const avatarMap = new Map();
+
+  if (!db || !viewerId || currentUser?.id !== viewerId) {
+    return avatarMap;
+  }
+
+  const targetIds = [...new Set(userIds)].filter(
+    id => id && id !== viewerId
+  );
+
+  if (targetIds.length === 0) {
+    return avatarMap;
+  }
+
+  try {
+    const { data, error } = await db
+      .from("profile_details")
+      .select("user_id,avatar_path")
+      .in("user_id", targetIds);
+
+    if (error) throw error;
+
+    if (currentUser?.id !== viewerId) {
+      return avatarMap;
+    }
+
+    await Promise.all(
+      (data || []).map(async profile => {
+        if (!profile.avatar_path) return;
+
+        try {
+          const { data: image, error: imageError } =
+            await db.storage
+              .from("profile-images")
+              .download(profile.avatar_path);
+
+          if (
+            imageError ||
+            !image ||
+            currentUser?.id !== viewerId
+          ) return;
+
+          avatarMap.set(profile.user_id, image);
+
+        } catch (error) {
+          console.error("画像取得エラー", error);
+        }
+      })
+    );
+
+  } catch (error) {
+    console.error("プロフィール画像取得エラー", error);
+  }
+
+  if (currentUser?.id !== viewerId) {
+    avatarMap.clear();
+  }
+
+  return avatarMap;
+}
 async function renderRoomMessages(messages, roomId, generation) {
   if (
     currentRoomId !== roomId ||
