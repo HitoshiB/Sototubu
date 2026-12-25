@@ -2304,3 +2304,50 @@ body.guidePage[data-guide-category="working_holiday"] {
 #homeGuides .guideLink:hover {
   background: #f8fafc;
 }
+/* プロフィール画像 */
+#profileAvatarArea {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+#profileAvatarImage,
+#profileAvatarPlaceholder {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  margin: 0 auto 12px;
+  box-sizing: border-box;
+}
+
+#profileAvatarImage {
+  object-fit: cover;
+  border: 2px solid #ddd;
+}
+
+#profileAvatarPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e9eef3;
+  font-size: 42px;
+}
+
+#profileAvatarArea [hidden] {
+  display: none !important;
+}
+
+#profileAvatarInput {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 8px 0;
+}
+
+#profileAvatarArea button {
+  margin-top: 8px;
+}
+
+#profileAvatarNotice {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
