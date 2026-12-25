@@ -8654,3 +8654,60 @@ async function renderMemberProfile(member, isActive) {
     content.appendChild(bio);
   }
 }
+/* プロフィール閲覧画面の開閉 */
+const memberProfileDialog =
+  document.getElementById("memberProfileDialog");
+
+let memberProfileRequestId = 0;
+
+async function openMemberProfile(userId) {
+  if (!db || !currentUser) {
+    notify("プロフィールの閲覧にはログインが必要です。");
+    return;
+  }
+
+  const viewerId = currentUser.id;
+  const requestId = ++memberProfileRequestId;
+
+  const isActive = () =>
+    memberProfileDialog.open &&
+    currentUser?.id === viewerId &&
+    memberProfileRequestId === requestId;
+
+  clearMemberProfileContent();
+
+  const content =
+    document.getElementById("memberProfileContent");
+
+  content.textContent = "読み込み中…";
+
+  if (!memberProfileDialog.open) {
+    memberProfileDialog.showModal();
+  }
+
+  try {
+    const member = await fetchMemberProfile(userId);
+
+    if (!isActive()) return;
+
+    await renderMemberProfile(member, isActive);
+
+  } catch (error) {
+    console.error("Member profile error:", error);
+
+    if (isActive()) {
+      content.textContent =
+        "プロフィールを読み込めませんでした。";
+    }
+  }
+}
+
+document.getElementById("closeMemberProfile")
+  .addEventListener("click", () => {
+    memberProfileDialog.close();
+  });
+
+memberProfileDialog.addEventListener("close", () => {
+  memberProfileRequestId++;
+  clearMemberProfileContent();
+});
