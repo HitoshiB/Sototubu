@@ -2841,7 +2841,10 @@ document.getElementById("jobsChangeLocation").addEventListener("click", () => {
 /* 仕事探しの対象国・都市を変更 */
 document.getElementById("jobsApplyLocation").addEventListener("click", () => {
   const country = document.getElementById("jobsCountry").value;
-  const city = document.getElementById("jobsCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("jobsCity").value
+  );
 
   if (!country) {
     alert("国を選択してください。");
@@ -7787,7 +7790,10 @@ async function loadJobListings(cursor = null) {
     loadMyJobListings();
   }
     const country = document.getElementById("jobsCountry").value;
-  const city = document.getElementById("jobsCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("jobsCity").value
+  );
 
   location.textContent = country
     ? [country, city].filter(Boolean).join("・") + "の求人情報"
