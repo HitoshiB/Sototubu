@@ -5783,7 +5783,80 @@ async function loadHousingListings(cursor = null) {
 
       card.appendChild(deleteButton);
     }
-    container.appendChild(card);
+    if (isAdmin && listing.user_id !== viewerId) {
+  const adminDeleteButton = document.createElement("button");
+
+  adminDeleteButton.type = "button";
+  adminDeleteButton.className = "jobDeleteButton";
+  adminDeleteButton.textContent = "管理者削除";
+
+  adminDeleteButton.addEventListener("click", async () => {
+    if (adminDeleteButton.disabled) return;
+
+    adminDeleteButton.disabled = true;
+
+    try {
+      if (
+        (currentUser?.id ?? null) !== viewerId ||
+        !(await checkIsAdmin())
+      ) {
+        alert("管理者権限がありません。");
+        return;
+      }
+
+      if (!confirm(
+        "管理者権限でこの部屋情報と写真を削除しますか？\n削除すると元に戻せません。"
+      )) return;
+
+      adminDeleteButton.textContent = "削除中...";
+
+      const { data: deletedListing, error } = await db
+        .from("room_listings")
+        .delete()
+        .eq("id", listing.id)
+        .select("id,image_paths")
+        .single();
+
+      if (error) throw error;
+
+      if (!deletedListing) {
+        throw new Error("削除対象が見つかりませんでした。");
+      }
+
+      let imageDeleteFailed = false;
+
+      for (const path of deletedListing.image_paths || []) {
+        try {
+          await deleteListingImage("housing-images", path);
+        } catch (imageError) {
+          console.error("管理者による写真削除に失敗しました。", path, imageError);
+          imageDeleteFailed = true;
+        }
+      }
+
+      card.remove();
+
+      if (imageDeleteFailed) {
+        alert("投稿は削除されましたが、一部の写真の削除を確認できませんでした。");
+      } else {
+        alert("管理者権限で部屋情報を削除しました。");
+      }
+
+    } catch (error) {
+      console.error("Admin housing delete error:", error);
+      alert("部屋情報の管理者削除に失敗しました。");
+
+    } finally {
+      adminDeleteButton.disabled = false;
+      adminDeleteButton.textContent = "管理者削除";
+    }
+
+    await loadHousingListings();
+  });
+
+  card.appendChild(adminDeleteButton);
+}
+   container.appendChild(card);
   }
 
   if (data.length === HOUSING_PAGE_SIZE) {
