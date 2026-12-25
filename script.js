@@ -1777,8 +1777,8 @@ async function renderRoomMessages(messages, roomId, generation) {
 
     const name = document.createElement("div");
     name.className = "chatName";
-    name.textContent = [
-      profile?.country,
+        name.textContent = [
+      (profile?.country || "").split(" ")[0],
       profile?.name || "名前未設定"
     ].filter(Boolean).join(" ");
         if (currentUser && message.user_id) {
