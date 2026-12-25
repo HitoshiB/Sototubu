@@ -186,6 +186,41 @@ worldPostTabsObserver.observe(postsArea, {
   attributes: true,
   attributeFilter: ["hidden"]
 });
+/* 世界のつぶやき：投稿一覧の切り替え操作 */
+worldPostTabs.addEventListener("click", async event => {
+  const button = event.target.closest("button[data-world-tab]");
+
+  if (!button || !currentUser || !db) return;
+
+  const nextTab = button.dataset.worldTab;
+
+  if (!["all", "mine", "replies"].includes(nextTab)) return;
+  if (nextTab === currentWorldTab) return;
+
+  currentWorldTab = nextTab;
+
+  worldPostTabs.querySelectorAll("button[data-world-tab]")
+    .forEach(tabButton => {
+      const isActive =
+        tabButton.dataset.worldTab === currentWorldTab;
+
+      tabButton.classList.toggle("active", isActive);
+      tabButton.setAttribute(
+        "aria-pressed", String(isActive)
+      );
+    });
+
+  posts = [];
+
+  const loading = document.createElement("p");
+  loading.textContent = "読み込み中…";
+  loading.style.textAlign = "center";
+  loading.style.color = "#ffffff";
+
+  postsArea.replaceChildren(loading);
+
+  await loadPosts();
+});
 const submitButton = document.getElementById("submit");
 
 const authEmailInput = document.getElementById("authEmail");
