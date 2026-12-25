@@ -7915,6 +7915,7 @@ editButton.addEventListener("click", () => {
   document.getElementById("jobTitle").value = job.title || "";
   document.getElementById("jobCountry").value = job.country || "";
   document.getElementById("jobCity").value = job.city || "";
+    refreshSototubuCitySelector("jobCity");
   document.getElementById("jobCompanyName").value = job.company_name || "";
   document.getElementById("jobEmploymentType").value = job.employment_type || "";
   document.getElementById("jobSalary").value = job.salary || "";
@@ -8222,6 +8223,7 @@ editButton.addEventListener("click", () => {
   document.getElementById("jobTitle").value = job.title || "";
   document.getElementById("jobCountry").value = job.country || "";
   document.getElementById("jobCity").value = job.city || "";
+    refreshSototubuCitySelector("jobCity");
   document.getElementById("jobCompanyName").value = job.company_name || "";
   document.getElementById("jobEmploymentType").value = job.employment_type || "";
   document.getElementById("jobSalary").value = job.salary || "";
