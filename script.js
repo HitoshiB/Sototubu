@@ -6827,11 +6827,17 @@ async function deleteListingImage(bucketName, filePath) {
     throw new Error("ログインが必要です。");
   }
 
-  if (
-    typeof filePath !== "string" ||
-    !filePath.startsWith(data.user.id + "/")
-  ) {
-    throw new Error("この画像を削除する権限がありません。");
+    if (typeof filePath !== "string") {
+    throw new Error("無効な画像パスです。");
+  }
+
+  if (!filePath.startsWith(data.user.id + "/")) {
+    if (
+      bucketName !== "housing-images" ||
+      !(await checkIsAdmin())
+    ) {
+      throw new Error("この画像を削除する権限がありません。");
+    }
   }
 
   const { error } = await db.storage
