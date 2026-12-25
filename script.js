@@ -7928,3 +7928,92 @@ detail.appendChild(deleteButton);
     area.textContent = "求人情報の読み込みに失敗しました。";
   }
 }
+/* プロフィール画像の選択処理 */
+const profileAvatarInput =
+  document.getElementById("profileAvatarInput");
+
+const saveProfileAvatarButton =
+  document.getElementById("saveProfileAvatarButton");
+
+const deleteProfileAvatarButton =
+  document.getElementById("deleteProfileAvatarButton");
+
+const profileAvatarNotice =
+  document.getElementById("profileAvatarNotice");
+
+const profileAvatarImage =
+  document.getElementById("profileAvatarImage");
+
+const profileAvatarPlaceholder =
+  document.getElementById("profileAvatarPlaceholder");
+
+let compressedProfileAvatar = null;
+let isProfileAvatarBusy = false;
+
+profileAvatarInput.addEventListener("change", async () => {
+  if (isProfileAvatarBusy) return;
+
+  compressedProfileAvatar = null;
+  saveProfileAvatarButton.disabled = true;
+
+  const file = profileAvatarInput.files[0];
+
+  if (!file) {
+    profileAvatarNotice.textContent =
+      "画像は100KB以下に自動圧縮されます。";
+    return;
+  }
+
+  if (!currentUser) {
+    profileAvatarInput.value = "";
+    profileAvatarNotice.textContent =
+      "ログインしてください。";
+    return;
+  }
+
+  const userId = currentUser.id;
+
+  isProfileAvatarBusy = true;
+  profileAvatarInput.disabled = true;
+  deleteProfileAvatarButton.disabled = true;
+
+  profileAvatarNotice.textContent =
+    "画像を圧縮しています…";
+
+  try {
+    const compressed = await compressProfileImage(file);
+
+    if (!currentUser || currentUser.id !== userId) {
+      profileAvatarInput.value = "";
+      return;
+    }
+
+    compressedProfileAvatar = compressed;
+
+    const originalKB = Math.ceil(file.size / 1024);
+    const compressedKB = Math.ceil(compressed.size / 1024);
+
+    profileAvatarNotice.textContent =
+      "圧縮完了：" + originalKB + "KB → " +
+      compressedKB + "KB";
+
+  } catch (error) {
+    console.error("Profile image compression error:", error);
+
+    compressedProfileAvatar = null;
+    profileAvatarInput.value = "";
+
+    profileAvatarNotice.textContent =
+      error.message || "画像の圧縮に失敗しました。";
+
+  } finally {
+    isProfileAvatarBusy = false;
+    profileAvatarInput.disabled = false;
+    deleteProfileAvatarButton.disabled = false;
+
+    saveProfileAvatarButton.disabled =
+      !compressedProfileAvatar ||
+      !currentUser ||
+      currentUser.id !== userId;
+  }
+});
