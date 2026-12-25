@@ -163,7 +163,15 @@ function setupSototubuCitySelector(countryId, cityId) {
   selector.id = cityId + "Selector";
   selector.setAttribute("aria-label", "都市名");
   cityInput.before(selector);
+    const cityIsRequired = cityInput.required;
 
+  function updateCityRequiredState() {
+    selector.required =
+      cityIsRequired && !selector.hidden;
+
+    cityInput.required =
+      cityIsRequired && !cityInput.hidden;
+  }
   function refresh() {
     const country = countryInput.value;
     const cities = getSototubuCities(country);
