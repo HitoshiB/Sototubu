@@ -569,7 +569,11 @@ try {
 
     localStorage.setItem(profileKey, JSON.stringify(next));
 profile = next;
-
+    if (isProfileBioLoaded) {
+      await saveProfileBio();
+    } else {
+      notify("自己紹介は読み込みに失敗したため保存されませんでした。");
+    }
 updateProfileDisplay();
 
 document.getElementById("profileNotice").textContent =
