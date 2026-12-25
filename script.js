@@ -861,8 +861,8 @@ submitButton.addEventListener("click", async () => {
     return;
   }
 
-  if (message.length > 2000) {
-    notify("投稿は2000文字以内にしてください。");
+  if (message.length > 280) {
+    notify("投稿は280文字以内にしてください。");
     return;
   }
 
