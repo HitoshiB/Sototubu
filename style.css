@@ -2521,3 +2521,7 @@ body.guidePage[data-guide-category="working_holiday"] {
   margin-top: 4px;
   text-align: right;
 }
+/* 世界のつぶやき：投稿日時を非表示 */
+#roomSection #roomMessages .worldChatBody > .worldChatTime:last-child {
+  display: none;
+}
