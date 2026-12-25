@@ -4908,7 +4908,7 @@ marketDetailActions.prepend(marketRoomButton);
 
           document.getElementById("marketEditCity").value =
             listing.city;
-
+                refreshSototubuCitySelector("marketEditCity");
           document.getElementById("marketEditPrice").value =
             listing.price;
 
