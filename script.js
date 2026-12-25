@@ -1474,7 +1474,22 @@ async function renderRoomMessages(messages, roomId, generation) {
       }
     }
   }
+    const avatarUserIds = [...userIds];
 
+  if (currentRoomPost?.user_id && !roomHasMore) {
+    avatarUserIds.push(currentRoomPost.user_id);
+  }
+
+  const avatarMap = await fetchWorldChatAvatars(
+    avatarUserIds,
+    viewerId
+  );
+
+  if (
+    currentRoomId !== roomId ||
+    roomLoadGeneration !== generation ||
+    currentUser?.id !== viewerId
+  ) return;
   const area = document.getElementById("roomMessages");
   const previousScrollTop = area.scrollTop;
   const previousScrollHeight = area.scrollHeight;
