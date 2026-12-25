@@ -199,11 +199,11 @@ function setupSototubuCitySelector(countryId, cityId) {
 
     cityInput.value = city;
 
-    if (cities.length === 0) {
+        if (cities.length === 0) {
       selector.hidden = true;
       cityInput.hidden = false;
+      updateCityRequiredState();
       return;
-        updateCityRequiredState();
     }
 
     selector.hidden = false;
