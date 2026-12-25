@@ -93,7 +93,7 @@ const jobsCity = document.getElementById("jobsCity");
 
 jobsCountry.value = completed ? profile.country || "" : "";
 jobsCity.value = jobsCountry.value ? profile.city || "" : "";
-
+refreshSototubuCitySelector("jobsCity");
 document.getElementById("jobsLocation").textContent =
   jobsCountry.value
     ? [jobsCountry.value, jobsCity.value].filter(Boolean).join("・")
