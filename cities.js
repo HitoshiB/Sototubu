@@ -218,6 +218,7 @@ function setupSototubuCitySelector(countryId, cityId) {
       selector.value = "__other__";
       cityInput.hidden = false;
     }
+        updateCityRequiredState();
   }
 
   selector.addEventListener("change", () => {
