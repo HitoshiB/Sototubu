@@ -1441,7 +1441,27 @@ async function renderRoomMessages(messages, roomId, generation) {
     currentRoomPost.country,
     currentRoomPost.nickname || "名前未設定"
   ].filter(Boolean).join(" ") + "（元の投稿）";
+    if (currentUser && currentRoomPost.user_id) {
+    const authorId = currentRoomPost.user_id;
 
+    originalName.style.cursor = "pointer";
+    originalName.style.textDecoration = "underline";
+    originalName.setAttribute("role", "button");
+    originalName.tabIndex = 0;
+
+    originalName.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openMemberProfile(authorId);
+    });
+
+    originalName.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        event.stopPropagation();
+        openMemberProfile(authorId);
+      }
+    });
+  }
   const originalContent = document.createElement("div");
   originalContent.className = "chatContent";
   originalContent.textContent = currentRoomPost.content;
