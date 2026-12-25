@@ -583,6 +583,8 @@ document.getElementById("profileNotice").textContent =
 editProfileButton.addEventListener("click", () => {
   profileFields.hidden = false;
   editProfileButton.hidden = true;
+
+  document.getElementById("profileAvatarControls").hidden = false;
 });
 
 function showPosts() {
