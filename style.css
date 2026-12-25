@@ -2355,3 +2355,32 @@ body.guidePage[data-guide-category="working_holiday"] {
 #saveProfileAvatarButton:disabled {
   display: none !important;
 }
+/* プロフィール自己紹介 */
+#profileBioDisplay {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #ddd;
+}
+
+#profileBioDisplay[hidden] {
+  display: none !important;
+}
+
+#displayBio {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
+#profileBioInput {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 100px;
+}
+
+#profileBioCount {
+  text-align: right;
+  font-size: 12px;
+  margin-top: 4px;
+}
