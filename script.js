@@ -2747,6 +2747,14 @@ function showEventPage() {
 
 /* URLに応じて画面を表示する */
 function showCurrentPage() {
+  /* 世界のつぶやきから離れる際に会話ルームを閉じる */
+  if (
+    window.location.hash !== "#world" &&
+    currentRoomId !== null
+  ) {
+    closeWorldRoom(false);
+  }
+
   document.getElementById("marketSection").hidden = true;
   document.getElementById("eventSection").hidden = true;
     /* ホーム画面のお知らせの表示制御 */
