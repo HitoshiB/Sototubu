@@ -2595,3 +2595,45 @@ body.guidePage[data-guide-category="working_holiday"] {
 #posts .worldPostCard .name {
   padding-right: 42px;
 }
+/* 世界のつぶやき：投稿一覧の切り替え */
+#worldPostTabs {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin: 16px 0 0;
+  padding: 4px;
+  background: #162238;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+#worldPostTabs[hidden] {
+  display: none !important;
+}
+
+#worldPostTabs button {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 4px;
+  background: transparent;
+  color: #94a3b8;
+  border: none;
+  border-bottom: 3px solid transparent;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#worldPostTabs button.active {
+  background: #1e304b;
+  color: #ffffff;
+  border-bottom-color: #659af1;
+}
+
+#worldPostTabs button:hover {
+  color: #ffffff;
+}
