@@ -665,6 +665,49 @@ card.addEventListener("click", (event) => {
     body.textContent = post.content || "";
 
     card.append(name, country, body);
+          /* 世界のつぶやき：投稿操作メニュー */
+    const postMenu = document.createElement("div");
+    postMenu.className = "worldPostMenu";
+
+    const postMenuToggle = document.createElement("button");
+    postMenuToggle.type = "button";
+    postMenuToggle.className = "worldPostMenuToggle";
+    postMenuToggle.textContent = "…";
+    postMenuToggle.setAttribute("aria-label", "投稿操作");
+    postMenuToggle.setAttribute("aria-expanded", "false");
+
+    const postMenuPanel = document.createElement("div");
+    postMenuPanel.className = "worldPostMenuPanel";
+    postMenuPanel.hidden = true;
+
+    postMenu.append(postMenuToggle, postMenuPanel);
+
+    postMenu.addEventListener("click", event => {
+      event.stopPropagation();
+    });
+
+    postMenuToggle.addEventListener("click", () => {
+      const shouldOpen = postMenuPanel.hidden;
+
+      postsArea.querySelectorAll(".worldPostMenuPanel")
+        .forEach(panel => {
+          panel.hidden = true;
+        });
+
+      postsArea.querySelectorAll(".worldPostMenuToggle")
+        .forEach(button => {
+          button.setAttribute("aria-expanded", "false");
+        });
+
+      postMenuPanel.hidden = !shouldOpen;
+      postMenuToggle.setAttribute(
+        "aria-expanded", String(shouldOpen)
+      );
+    });
+
+    if (currentUser) {
+      card.appendChild(postMenu);
+    }
         if (currentUser && post.user_id !== currentUser.id) {
       const reportButton = document.createElement("button");
       reportButton.type = "button";
