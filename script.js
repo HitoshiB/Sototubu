@@ -86,6 +86,7 @@ function updateProfileDisplay() {
   profileFields.hidden = completed;
   editProfileButton.hidden = !completed;
   profileDisplay.hidden = !completed;
+  document.getElementById("profileAvatarControls").hidden = true;
    // 仕事探し画面に登録国・都市を反映
 const jobsCountry = document.getElementById("jobsCountry");
 const jobsCity = document.getElementById("jobsCity");
