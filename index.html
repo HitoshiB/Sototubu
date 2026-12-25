@@ -203,31 +203,35 @@
   </a>
 
 </nav>
-  <section class="post" id="homeAnnouncements" hidden>
-  <h2>📢 運営からのお知らせ</h2>
+    <section class="post" id="homeAnnouncements" hidden>
+    <details open>
+      <summary style="cursor: pointer; font-size: 15px; font-weight: bold; color: #334155;">
+        📢 運営からのお知らせ
+      </summary>
 
-  <div id="announcementsList"></div>
+      <div id="announcementsList"></div>
 
-  <button id="addAnnouncementButton" type="button" hidden>
-    ＋ お知らせを追加する
-  </button>
+      <button id="addAnnouncementButton" type="button" hidden>
+        ＋ お知らせを追加する
+      </button>
 
-  <div id="announcementForm" hidden>
-    <label for="announcementTitle">タイトル</label>
-    <input id="announcementTitle" maxlength="100">
+      <div id="announcementForm" hidden>
+        <label for="announcementTitle">タイトル</label>
+        <input id="announcementTitle" maxlength="100">
 
-    <label for="announcementContent">本文</label>
-    <textarea id="announcementContent" maxlength="2000" rows="5"></textarea>
+        <label for="announcementContent">本文</label>
+        <textarea id="announcementContent" maxlength="2000" rows="5"></textarea>
 
-    <button id="saveAnnouncementButton" type="button">
-      保存
-    </button>
+        <button id="saveAnnouncementButton" type="button">
+          保存
+        </button>
 
-    <button id="cancelAnnouncementButton" type="button">
-      キャンセル
-    </button>
-  </div>
-</section>
+        <button id="cancelAnnouncementButton" type="button">
+          キャンセル
+        </button>
+      </div>
+    </details>
+  </section>
   <div class="mainLayout" id="mainLayout">
   <section class="post" id="profileSection" hidden>
   <h2>マイプロフィール</h2>
