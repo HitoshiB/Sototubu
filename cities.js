@@ -182,7 +182,7 @@ function setupSototubuCitySelector(countryId, cityId) {
     selector.replaceChildren();
 
     selector.add(new Option(
-      cityInput.required
+            cityIsRequired
         ? "都市を選択してください"
         : "都市を指定しない",
       ""
