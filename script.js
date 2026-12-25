@@ -8082,7 +8082,15 @@ saveProfileAvatarButton.addEventListener("click", async () => {
 
     const newPath =
       oldPath === pathA ? pathB : pathA;
+        /* 前回の保存失敗などによる未使用画像の整理 */
+    const { error: cleanupError } =
+      await bucket.remove([newPath]);
 
+    if (cleanupError) throw cleanupError;
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
     const { error: uploadError } = await bucket
       .upload(newPath, file, {
         contentType: "image/jpeg",
