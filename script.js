@@ -7053,7 +7053,10 @@ housingPostForm.addEventListener("submit", async (event) => {
     user_id: user.id,
     title: document.getElementById("housingTitle").value.trim(),
     country: document.getElementById("housingPostCountry").value,
-    city: document.getElementById("housingPostCity").value.trim(),
+        city: normalizeSototubuCity(
+      document.getElementById("housingPostCountry").value,
+      document.getElementById("housingPostCity").value
+    ),
     area: document.getElementById("housingArea").value.trim(),
     listing_type: document.getElementById("housingListingType").value,
     room_type: document.getElementById("housingRoomType").value.trim(),
