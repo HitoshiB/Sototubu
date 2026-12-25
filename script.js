@@ -8082,7 +8082,10 @@ detail.appendChild(closeButton);
           document.getElementById("jobsCountry").value;
 
         const selectedCity =
-          document.getElementById("jobsCity").value.trim();
+                  const selectedCity = normalizeSototubuCity(
+          selectedCountry,
+          document.getElementById("jobsCity").value
+        );
 
         moreButton.disabled = true;
 
