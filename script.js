@@ -4592,7 +4592,10 @@ async function loadMarketListings(cursor = null) {
     requestId === marketLoadRequestId &&
     (currentUser?.id ?? null) === viewerId &&
     country === document.getElementById("marketCountry").value &&
-    city === document.getElementById("marketCity").value.trim() &&
+        city === normalizeSototubuCity(
+      country,
+      document.getElementById("marketCity").value
+    ) &&
     document.getElementById("marketLocationForm").hidden;
 
   try {
