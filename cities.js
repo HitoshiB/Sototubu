@@ -231,7 +231,8 @@ function setupSototubuCitySelector(countryId, cityId) {
       cityInput.hidden = true;
     }
 
-    cityInput.dispatchEvent(
+        updateCityRequiredState();
+   cityInput.dispatchEvent(
       new Event("input", { bubbles: true })
     );
     cityInput.dispatchEvent(
