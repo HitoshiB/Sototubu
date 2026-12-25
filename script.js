@@ -9201,3 +9201,7 @@ initializeSototubuCitySelector(
 initializeSototubuCitySelector(
   "eventCountry", "eventCity"
 );
+/* プロフィール：都市選択欄の初期化 */
+initializeSototubuCitySelector(
+  "country", "city"
+);
