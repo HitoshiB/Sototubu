@@ -635,7 +635,25 @@ card.addEventListener("click", (event) => {
     const name = document.createElement("div");
     name.className = "name";
     name.textContent = post.nickname || "名前なし";
+        if (currentUser && post.user_id) {
+      name.style.cursor = "pointer";
+      name.style.textDecoration = "underline";
+      name.setAttribute("role", "button");
+      name.tabIndex = 0;
 
+      name.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openMemberProfile(post.user_id);
+      });
+
+      name.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          openMemberProfile(post.user_id);
+        }
+      });
+    }
     const country = document.createElement("div");
     country.className = "country";
     country.textContent =
