@@ -2384,3 +2384,70 @@ body.guidePage[data-guide-category="working_holiday"] {
   font-size: 12px;
   margin-top: 4px;
 }
+/* 他の利用者のプロフィール閲覧 */
+#memberProfileDialog {
+  width: calc(100% - 32px);
+  max-width: 420px;
+  max-height: 85vh;
+  box-sizing: border-box;
+  padding: 20px;
+  border: none;
+  border-radius: 16px;
+  background: #fff;
+  color: #333;
+  overflow-y: auto;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+#memberProfileDialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+#memberProfileDialog .memberProfileHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+#memberProfileDialog .memberProfileHeader h3 {
+  margin: 0;
+}
+
+#closeMemberProfile {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 50%;
+  background: #eee;
+  color: #333;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+#memberProfileContent {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#memberProfileContent .memberProfileAvatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 12px;
+  background: #eee;
+}
+
+#memberProfileContent .memberProfileBio {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #ddd;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
