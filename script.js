@@ -7096,6 +7096,7 @@ housingPostForm.addEventListener("submit", async (event) => {
 
       imagePaths.length = 0;
   housingPostForm.reset();
+    refreshSototubuCitySelector("housingPostCity");
 compressedHousingImages = [];
     /* 投稿成功後にフォームを閉じる */
   housingPostPanel.hidden = true;
