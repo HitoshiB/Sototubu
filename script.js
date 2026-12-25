@@ -9099,3 +9099,11 @@ memberProfileDialog.addEventListener("close", () => {
   memberProfileRequestId++;
   clearMemberProfileContent();
 });
+/* 仕事探し：都市選択欄の初期化 */
+initializeSototubuCitySelector(
+  "jobsCountry", "jobsCity"
+);
+
+initializeSototubuCitySelector(
+  "jobCountry", "jobCity"
+);
