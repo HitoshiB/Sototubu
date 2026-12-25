@@ -167,6 +167,25 @@ const countryInput = document.getElementById("country");
 const statusInput = document.getElementById("status");
 const messageInput = document.getElementById("message");
 const postsArea = document.getElementById("posts");
+/* 世界のつぶやき：一覧切り替えの表示管理 */
+const worldPostTabs =
+  document.getElementById("worldPostTabs");
+
+let currentWorldTab = "all";
+
+function syncWorldPostTabs() {
+  worldPostTabs.hidden =
+    !currentUser || postsArea.hidden;
+}
+
+const worldPostTabsObserver = new MutationObserver(() => {
+  syncWorldPostTabs();
+});
+
+worldPostTabsObserver.observe(postsArea, {
+  attributes: true,
+  attributeFilter: ["hidden"]
+});
 const submitButton = document.getElementById("submit");
 
 const authEmailInput = document.getElementById("authEmail");
