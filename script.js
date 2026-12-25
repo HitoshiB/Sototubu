@@ -8142,3 +8142,99 @@ saveProfileAvatarButton.addEventListener("click", async () => {
       currentUser.id !== userId;
   }
 });
+ /* プロフィール画像の読み込み・表示 */
+let profileAvatarObjectUrl = null;
+let profileAvatarRequestId = 0;
+
+function clearProfileAvatarDisplay() {
+  profileAvatarRequestId++;
+
+  profileAvatarImage.hidden = true;
+  profileAvatarImage.removeAttribute("src");
+
+  profileAvatarPlaceholder.hidden = false;
+  deleteProfileAvatarButton.hidden = true;
+
+  if (profileAvatarObjectUrl) {
+    URL.revokeObjectURL(profileAvatarObjectUrl);
+    profileAvatarObjectUrl = null;
+  }
+}
+
+async function loadProfileAvatar() {
+  clearProfileAvatarDisplay();
+
+  if (!currentUser) return;
+
+  const userId = currentUser.id;
+  const requestId = profileAvatarRequestId;
+
+  try {
+    const { data, error } = await db
+      .from("profile_details")
+      .select("avatar_path")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (
+      requestId !== profileAvatarRequestId ||
+      !currentUser ||
+      currentUser.id !== userId
+    ) {
+      return;
+    }
+
+    const imagePath = data?.avatar_path;
+
+    if (!imagePath) return;
+
+    if (![
+      userId + "/a.jpg",
+      userId + "/b.jpg"
+    ].includes(imagePath)) {
+      throw new Error("無効な画像保存先です。");
+    }
+
+    deleteProfileAvatarButton.hidden = false;
+
+    const { data: imageBlob, error: imageError } =
+      await db.storage
+        .from("profile-images")
+        .download(imagePath);
+
+    if (imageError) throw imageError;
+
+    if (
+      requestId !== profileAvatarRequestId ||
+      !currentUser ||
+      currentUser.id !== userId
+    ) {
+      return;
+    }
+
+    if (!imageBlob || imageBlob.type !== "image/jpeg") {
+      throw new Error("無効な画像形式です。");
+    }
+
+    profileAvatarObjectUrl =
+      URL.createObjectURL(imageBlob);
+
+    profileAvatarImage.src = profileAvatarObjectUrl;
+    profileAvatarImage.hidden = false;
+    profileAvatarPlaceholder.hidden = true;
+
+  } catch (error) {
+    console.error("Profile avatar load error:", error);
+
+    if (
+      requestId === profileAvatarRequestId &&
+      currentUser &&
+      currentUser.id === userId
+    ) {
+      profileAvatarNotice.textContent =
+        "プロフィール画像の読み込みに失敗しました。";
+    }
+  }
+}
