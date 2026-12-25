@@ -5673,7 +5673,10 @@ async function loadHousingListings(cursor = null) {
     requestId !== housingListingsRequestId ||
     (currentUser?.id ?? null) !== viewerId ||
     country !== document.getElementById("housingCountry").value ||
-    city !== document.getElementById("housingCity").value.trim()
+        city !== normalizeSototubuCity(
+      country,
+      document.getElementById("housingCity").value
+    )
   ) {
     return;
   }
