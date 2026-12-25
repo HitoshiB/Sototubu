@@ -1391,7 +1391,10 @@ document.getElementById("backToPosts").addEventListener("click", () => {
   document.querySelector(".mainLayout").hidden = false;
 
   postsArea.hidden = false;
-
+    /* 参加した会話一覧の更新 */
+  if (currentUser && currentWorldTab === "replies") {
+    loadPosts();
+  }
   window.scrollTo(0, 0);
 });
 /* 会話ルームのメッセージを読み込む */
