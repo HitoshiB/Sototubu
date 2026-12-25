@@ -8579,3 +8579,78 @@ async function fetchMemberProfile(userId) {
     bio: detailsResult.data?.bio || ""
   };
 }
+/* 他の利用者のプロフィール表示 */
+let memberProfileAvatarUrl = null;
+
+function clearMemberProfileContent() {
+  document.getElementById("memberProfileContent")
+    .replaceChildren();
+
+  if (memberProfileAvatarUrl) {
+    URL.revokeObjectURL(memberProfileAvatarUrl);
+    memberProfileAvatarUrl = null;
+  }
+}
+
+async function renderMemberProfile(member, isActive) {
+  const content =
+    document.getElementById("memberProfileContent");
+
+  let avatarBlob = null;
+
+  if (member.avatarPath) {
+    const { data, error } = await db.storage
+      .from("profile-images")
+      .download(member.avatarPath);
+
+    if (!error) {
+      avatarBlob = data;
+    }
+  }
+
+  if (!currentUser || !isActive()) {
+    return;
+  }
+
+  clearMemberProfileContent();
+
+  if (avatarBlob) {
+    memberProfileAvatarUrl =
+      URL.createObjectURL(avatarBlob);
+
+    const avatar = document.createElement("img");
+    avatar.className = "memberProfileAvatar";
+    avatar.src = memberProfileAvatarUrl;
+    avatar.alt = "プロフィール画像";
+    content.appendChild(avatar);
+  } else {
+    const placeholder = document.createElement("div");
+    placeholder.className = "memberProfileAvatar";
+    placeholder.textContent = "👤";
+    placeholder.style.fontSize = "48px";
+    placeholder.style.lineHeight = "96px";
+    content.appendChild(placeholder);
+  }
+
+  const name = document.createElement("h3");
+  name.textContent = member.name;
+  content.appendChild(name);
+
+  const location = document.createElement("p");
+  location.textContent =
+    [member.country, member.city]
+      .filter(Boolean)
+      .join("・");
+  content.appendChild(location);
+
+  const status = document.createElement("p");
+  status.textContent = member.status;
+  content.appendChild(status);
+
+  if (member.bio.trim()) {
+    const bio = document.createElement("div");
+    bio.className = "memberProfileBio";
+    bio.textContent = member.bio;
+    content.appendChild(bio);
+  }
+}
