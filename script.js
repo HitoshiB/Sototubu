@@ -195,7 +195,8 @@ const loginButton = document.getElementById("loginButton");
 const logoutButton = document.getElementById("logoutButton");
 function updateAuthButtons() {
   const loggedIn = !!currentUser;
-    if (loggedIn) {
+      syncWorldPostTabs();
+   if (loggedIn) {
     setAuthFormExpanded(false);
   }
    /* 部屋情報投稿ボタンの表示制御 */
