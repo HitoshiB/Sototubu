@@ -233,6 +233,37 @@
   <h2>マイプロフィール</h2>
 
 <div id="profileDisplay" hidden>
+    <div id="profileAvatarArea">
+    <div id="profileAvatarPlaceholder"
+      role="img" aria-label="プロフィール画像未登録">
+      👤
+    </div>
+
+    <img id="profileAvatarImage"
+      alt="プロフィール画像" hidden>
+
+    <label for="profileAvatarInput">
+      プロフィール画像（任意）
+    </label>
+
+    <input type="file"
+      id="profileAvatarInput"
+      accept="image/jpeg,image/png,image/webp">
+
+    <button id="saveProfileAvatarButton"
+      type="button" disabled>
+      画像を登録・変更
+    </button>
+
+    <button id="deleteProfileAvatarButton"
+      type="button" hidden>
+      画像を削除
+    </button>
+
+    <p class="notice" id="profileAvatarNotice">
+      画像は100KB以下に自動圧縮されます。
+    </p>
+  </div>
   <p>ニックネーム：<span id="displayName"></span></p>
   <p>国名：<span id="displayCountry"></span></p>
   <p>都市名：<span id="displayCity"></span></p>
