@@ -8441,3 +8441,56 @@ profileBioInput.addEventListener(
   "compositionend",
   updateProfileBioCount
 );
+let isProfileBioLoaded = false;
+
+function displayProfileBio(bio) {
+  const bioText = typeof bio === "string" ? bio : "";
+
+  document.getElementById("displayBio").textContent =
+    bioText;
+
+  document.getElementById("profileBioDisplay").hidden =
+    !bioText.trim();
+
+  profileBioInput.value = bioText;
+  updateProfileBioCount();
+}
+
+async function loadProfileBio() {
+  isProfileBioLoaded = false;
+  displayProfileBio("");
+  profileBioInput.disabled = true;
+
+  if (!db || !currentUser) {
+    return;
+  }
+
+  const userId = currentUser.id;
+
+  try {
+    const { data, error } = await db
+      .from("profile_details")
+      .select("bio")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    displayProfileBio(data?.bio || "");
+
+    isProfileBioLoaded = true;
+    profileBioInput.disabled = false;
+
+  } catch (error) {
+    console.error("Profile bio load error:", error);
+
+    if (currentUser && currentUser.id === userId) {
+      profileBioCount.textContent =
+        "自己紹介の読み込みに失敗しました。";
+    }
+  }
+}
