@@ -655,7 +655,16 @@ function showPosts() {
       : Promise.resolve(false);
   if (posts.length === 0) {
     const empty = document.createElement("p");
-    empty.textContent = "まだ投稿がありません。";
+        const emptyMessages = {
+      all: "まだ投稿がありません。",
+      mine: "まだ自分の投稿がありません。",
+      replies: "まだ参加した会話がありません。"
+    };
+
+    empty.textContent = emptyMessages[currentWorldTab];
+    empty.style.textAlign = "center";
+    empty.style.color = "#ffffff";
+    empty.style.padding = "20px 8px";
     postsArea.appendChild(empty);
     return;
   }
