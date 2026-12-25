@@ -1086,6 +1086,7 @@ async function initialize() {
 nicknameInput.value = "";
 countryInput.value = "";
 document.getElementById("city").value = "";
+refreshSototubuCitySelector("city");
 statusInput.value = "在住";
 if (currentUser) {
   const { data: profileData, error: profileError } = await db
