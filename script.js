@@ -8017,3 +8017,128 @@ profileAvatarInput.addEventListener("change", async () => {
       currentUser.id !== userId;
   }
 });
+/* プロフィール画像の保存機能 */
+saveProfileAvatarButton.addEventListener("click", async () => {
+  if (isProfileAvatarBusy || !compressedProfileAvatar) {
+    return;
+  }
+
+  if (!currentUser) {
+    alert("ログインしてください。");
+    return;
+  }
+
+  const userId = currentUser.id;
+  const file = compressedProfileAvatar;
+
+  const bucket = db.storage.from("profile-images");
+
+  isProfileAvatarBusy = true;
+  profileAvatarInput.disabled = true;
+  saveProfileAvatarButton.disabled = true;
+  deleteProfileAvatarButton.disabled = true;
+
+  profileAvatarNotice.textContent =
+    "画像を保存しています…";
+
+  try {
+    const { data: details, error: readError } = await db
+      .from("profile_details")
+      .select("avatar_path")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (readError) throw readError;
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    const pathA = userId + "/a.jpg";
+    const pathB = userId + "/b.jpg";
+
+    const oldPath = details?.avatar_path || null;
+
+    if (oldPath && ![pathA, pathB].includes(oldPath)) {
+      throw new Error("画像の保存先が不正です。");
+    }
+
+    const newPath =
+      oldPath === pathA ? pathB : pathA;
+
+    const { error: uploadError } = await bucket
+      .upload(newPath, file, {
+        contentType: "image/jpeg",
+        cacheControl: "0",
+        upsert: false
+      });
+
+    if (uploadError) throw uploadError;
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    const { error: saveError } = await db
+      .from("profile_details")
+      .upsert({
+        user_id: userId,
+        avatar_path: newPath
+      }, {
+        onConflict: "user_id"
+      });
+
+    if (saveError) throw saveError;
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    let cleanupFailed = false;
+
+    if (oldPath) {
+      const { error: deleteError } =
+        await bucket.remove([oldPath]);
+
+      if (deleteError) {
+        console.error(
+          "Old profile image cleanup error:",
+          deleteError
+        );
+
+        cleanupFailed = true;
+      }
+    }
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    compressedProfileAvatar = null;
+    profileAvatarInput.value = "";
+
+    deleteProfileAvatarButton.hidden = false;
+
+    profileAvatarNotice.textContent = cleanupFailed
+      ? "画像を保存しました。古い画像の整理に失敗しました。"
+      : "プロフィール画像を保存しました。";
+
+  } catch (error) {
+    console.error("Profile image save error:", error);
+
+    if (currentUser && currentUser.id === userId) {
+      profileAvatarNotice.textContent =
+        "画像の保存に失敗しました。";
+    }
+
+  } finally {
+    isProfileAvatarBusy = false;
+    profileAvatarInput.disabled = false;
+    deleteProfileAvatarButton.disabled = false;
+
+    saveProfileAvatarButton.disabled =
+      !compressedProfileAvatar ||
+      !currentUser ||
+      currentUser.id !== userId;
+  }
+});
