@@ -5147,7 +5147,7 @@ async function loadHousingListings(cursor = null) {
   const city = document.getElementById("housingCity").value.trim();
 
     const viewerId = currentUser?.id ?? null;
-
+　const isAdmin = viewerId ? await checkIsAdmin() : false;
   if (!cursor) {
     container.textContent = "";
   }
