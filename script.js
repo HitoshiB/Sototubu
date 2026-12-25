@@ -6371,7 +6371,10 @@ document.getElementById("housingEditForm").addEventListener("submit", async (eve
   const housingData = {
     title: document.getElementById("housingEditTitle").value.trim(),
     country: document.getElementById("housingEditCountry").value,
-    city: document.getElementById("housingEditCity").value.trim(),
+        city: normalizeSototubuCity(
+      document.getElementById("housingEditCountry").value,
+      document.getElementById("housingEditCity").value
+    ),
     area: document.getElementById("housingEditArea").value.trim(),
     listing_type: document.getElementById("housingEditListingType").value,
     room_type: document.getElementById("housingEditRoomType").value.trim(),
