@@ -8104,17 +8104,43 @@ saveProfileAvatarButton.addEventListener("click", async () => {
       return;
     }
 
-    const { error: saveError } = await db
-      .from("profile_details")
-      .upsert({
-        user_id: userId,
-        avatar_path: newPath
-      }, {
-        onConflict: "user_id"
-      });
+        if (!details) {
+      const { error: insertError } = await db
+        .from("profile_details")
+        .insert({
+          user_id: userId,
+          avatar_path: newPath
+        });
 
-    if (saveError) throw saveError;
+      if (insertError) throw insertError;
 
+    } else {
+      let updateQuery = db
+        .from("profile_details")
+        .update({ avatar_path: newPath })
+        .eq("user_id", userId);
+
+      if (oldPath === null) {
+        updateQuery = updateQuery.is(
+          "avatar_path", null
+        );
+      } else {
+        updateQuery = updateQuery.eq(
+          "avatar_path", oldPath
+        );
+      }
+
+      const { data: updated, error: saveError } =
+        await updateQuery.select("user_id");
+
+      if (saveError) throw saveError;
+
+      if (!updated || updated.length === 0) {
+        throw new Error(
+          "別の操作で画像情報が変更されました。"
+        );
+      }
+    }
     if (!currentUser || currentUser.id !== userId) {
       return;
     }
