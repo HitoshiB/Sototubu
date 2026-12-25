@@ -848,8 +848,11 @@ async function loadPosts(loadMore = false) {
   worldPostsLoading = true;
 
   try {
-    let query = db
-      .from("posts")
+        let query = (
+      currentWorldTab === "replies" && currentUser
+        ? db.rpc("get_world_participated_posts")
+        : db.from("posts")
+    )
       .select("id,user_id,nickname,country,status,content,created_at")
       .order("created_at", { ascending: false })
       .order("id", { ascending: false })
