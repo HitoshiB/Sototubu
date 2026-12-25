@@ -107,7 +107,7 @@ document.getElementById("jobsLocation").textContent =
 
   housingCountry.value = completed ? profile.country || "" : "";
   housingCity.value = housingCountry.value ? profile.city || "" : "";
-
+    refreshSototubuCitySelector("housingCity");
   document.getElementById("housingLocation").textContent =
     housingCountry.value
       ? [housingCountry.value, housingCity.value].filter(Boolean).join("・")
