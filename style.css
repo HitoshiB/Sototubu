@@ -2351,3 +2351,7 @@ body.guidePage[data-guide-category="working_holiday"] {
   font-size: 12px;
   overflow-wrap: anywhere;
 }
+/* 画像選択前は登録・変更ボタンを非表示 */
+#saveProfileAvatarButton:disabled {
+  display: none !important;
+}
