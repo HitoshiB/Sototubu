@@ -151,3 +151,90 @@ function normalizeSototubuCity(country, city) {
 
   return original;
 }
+/* 国に応じた都市選択欄を作成 */
+function setupSototubuCitySelector(countryId, cityId) {
+  const countryInput = document.getElementById(countryId);
+  const cityInput = document.getElementById(cityId);
+
+  if (!countryInput || !cityInput) return;
+  if (document.getElementById(cityId + "Selector")) return;
+
+  const selector = document.createElement("select");
+  selector.id = cityId + "Selector";
+  selector.setAttribute("aria-label", "都市名");
+  cityInput.before(selector);
+
+  function refresh() {
+    const country = countryInput.value;
+    const cities = getSototubuCities(country);
+    const city = normalizeSototubuCity(
+      country, cityInput.value
+    );
+
+    selector.replaceChildren();
+
+    selector.add(new Option(
+      cityInput.required
+        ? "都市を選択してください"
+        : "都市を指定しない",
+      ""
+    ));
+
+    cities.forEach(names => {
+      selector.add(new Option(names[0], names[0]));
+    });
+
+    selector.add(new Option(
+      "その他の都市（自由入力）",
+      "__other__"
+    ));
+
+    cityInput.value = city;
+
+    if (cities.length === 0) {
+      selector.hidden = true;
+      cityInput.hidden = false;
+      return;
+    }
+
+    selector.hidden = false;
+
+    if (!city) {
+      selector.value = "";
+      cityInput.hidden = true;
+    } else if (cities.some(names => names[0] === city)) {
+      selector.value = city;
+      cityInput.hidden = true;
+    } else {
+      selector.value = "__other__";
+      cityInput.hidden = false;
+    }
+  }
+
+  selector.addEventListener("change", () => {
+    if (selector.value === "__other__") {
+      cityInput.value = "";
+      cityInput.hidden = false;
+      cityInput.focus();
+    } else {
+      cityInput.value = selector.value;
+      cityInput.hidden = true;
+    }
+
+    cityInput.dispatchEvent(
+      new Event("input", { bubbles: true })
+    );
+    cityInput.dispatchEvent(
+      new Event("change", { bubbles: true })
+    );
+  });
+
+  countryInput.addEventListener("change", () => {
+    cityInput.value = "";
+    refresh();
+  });
+
+  refresh();
+
+  return refresh;
+}
