@@ -9152,3 +9152,11 @@ initializeSototubuCitySelector(
 initializeSototubuCitySelector(
   "housingEditCountry", "housingEditCity"
 );
+/* 売り買い：都市選択欄の初期化 */
+initializeSototubuCitySelector(
+  "marketCountry", "marketCity"
+);
+
+initializeSototubuCitySelector(
+  "marketEditCountry", "marketEditCity"
+);
