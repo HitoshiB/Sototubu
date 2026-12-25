@@ -577,6 +577,7 @@ try {
 nicknameInput.value = profile.name;
 countryInput.value = profile.country;
 document.getElementById("city").value = profile.city || "";
+refreshSototubuCitySelector("city");
 statusInput.value = profile.status;
 
 
@@ -1106,6 +1107,7 @@ if (currentUser) {
     nicknameInput.value = profile.name;
     countryInput.value = profile.country;
     document.getElementById("city").value = profile.city || "";
+    refreshSototubuCitySelector("city");
     statusInput.value = profile.status;
   }
 }
