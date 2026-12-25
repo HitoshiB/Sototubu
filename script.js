@@ -8122,7 +8122,7 @@ saveProfileAvatarButton.addEventListener("click", async () => {
     profileAvatarNotice.textContent = cleanupFailed
       ? "画像を保存しました。古い画像の整理に失敗しました。"
       : "プロフィール画像を保存しました。";
-
+          await loadProfileAvatar();
   } catch (error) {
     console.error("Profile image save error:", error);
 
