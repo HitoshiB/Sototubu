@@ -6305,7 +6305,10 @@ async function loadHousingListings(cursor = null) {
       try {
         if (
           country !== document.getElementById("housingCountry").value ||
-          city !== document.getElementById("housingCity").value.trim() ||
+                    city !== normalizeSototubuCity(
+            country,
+            document.getElementById("housingCity").value
+          ) ||
           (currentUser?.id ?? null) !== viewerId
         ) {
           await loadHousingListings();
