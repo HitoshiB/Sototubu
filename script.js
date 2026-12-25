@@ -2874,7 +2874,10 @@ document.getElementById("housingChangeLocation").addEventListener("click", () =>
 /* 部屋探しの対象国・都市を変更 */
 document.getElementById("housingApplyLocation").addEventListener("click", () => {
   const country = document.getElementById("housingCountry").value;
-  const city = document.getElementById("housingCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("housingCity").value
+  );
 
   if (!country) {
     alert("国を選択してください。");
@@ -5563,7 +5566,10 @@ async function loadHousingListings(cursor = null) {
   const requestId = ++housingListingsRequestId;
   const container = document.getElementById("housingListings");
   const country = document.getElementById("housingCountry").value;
-  const city = document.getElementById("housingCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("housingCity").value
+  );
 
     const viewerId = currentUser?.id ?? null;
 　const isAdmin = viewerId ? await checkIsAdmin() : false;
