@@ -607,7 +607,10 @@ document.getElementById("saveProfile").addEventListener("click", async () => {
   const next = {
   name,
   country: countryInput.value,
-  city: document.getElementById("city").value.trim(),
+    city: normalizeSototubuCity(
+    countryInput.value,
+    document.getElementById("city").value
+  ),
   status: statusInput.value
 };
 
