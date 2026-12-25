@@ -9121,3 +9121,7 @@ initializeSototubuCitySelector(
 initializeSototubuCitySelector(
   "jobCountry", "jobCity"
 );
+/* 部屋探し：都市選択欄の初期化 */
+initializeSototubuCitySelector(
+  "housingCountry", "housingCity"
+);
