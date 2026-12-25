@@ -140,7 +140,7 @@ document.getElementById("jobsLocation").textContent =
 
   eventCountry.value = completed ? profile.country || "" : "";
   eventCity.value = "";
-
+    refreshSototubuCitySelector("eventCity");
   document.getElementById("eventLocation").textContent =
     eventCountry.value || "国・都市を選択してください";
 
