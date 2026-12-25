@@ -1436,6 +1436,92 @@ async function fetchWorldChatAvatars(userIds, viewerId) {
 
   return avatarMap;
 }
+/* 世界のつぶやき：LINE風の吹き出し */
+function createWorldChatRow(
+  bubble, name, time, userId,
+  isMine, showIdentity, avatarMap
+) {
+  const row = document.createElement("div");
+  row.className = "worldChatRow";
+
+  if (isMine) {
+    row.classList.add("isMine");
+  }
+
+  if (!isMine) {
+    const avatar = document.createElement("div");
+    avatar.className = "worldChatAvatar";
+    avatar.textContent = "👤";
+
+    if (!showIdentity) {
+      avatar.classList.add("isEmpty");
+      avatar.setAttribute("aria-hidden", "true");
+    } else {
+      const imageBlob = avatarMap.get(userId);
+
+      if (imageBlob) {
+        const image = document.createElement("img");
+        const imageUrl = URL.createObjectURL(imageBlob);
+
+        image.className = "worldChatAvatar";
+        image.alt = "プロフィール画像";
+
+        image.onload = () => {
+          URL.revokeObjectURL(imageUrl);
+        };
+
+        image.onerror = () => {
+          URL.revokeObjectURL(imageUrl);
+          avatar.textContent = "👤";
+        };
+
+        avatar.replaceChildren(image);
+        image.src = imageUrl;
+      }
+
+      if (currentUser && userId) {
+        avatar.style.cursor = "pointer";
+        avatar.setAttribute("role", "button");
+        avatar.setAttribute(
+          "aria-label", "プロフィールを表示"
+        );
+        avatar.tabIndex = 0;
+
+        avatar.addEventListener("click", () => {
+          if (currentUser) openMemberProfile(userId);
+        });
+
+        avatar.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            if (currentUser) openMemberProfile(userId);
+          }
+        });
+      }
+    }
+
+    row.appendChild(avatar);
+  }
+
+  const body = document.createElement("div");
+  body.className = "worldChatBody";
+
+  if (!isMine && showIdentity) {
+    name.className = "worldChatName";
+    body.appendChild(name);
+  } else {
+    name.remove();
+  }
+
+  body.appendChild(bubble);
+
+  time.className = "worldChatTime";
+  body.appendChild(time);
+
+  row.appendChild(body);
+
+  return row;
+}
 async function renderRoomMessages(messages, roomId, generation) {
   if (
     currentRoomId !== roomId ||
