@@ -753,7 +753,7 @@ card.addEventListener("click", (event) => {
         }
       });
 
-      card.appendChild(remove);
+        postMenuPanel.appendChild(remove);
     }
 
     postsArea.appendChild(card);
