@@ -718,7 +718,7 @@ card.addEventListener("click", (event) => {
         reportContent("posts", post.id);
       });
 
-      card.appendChild(reportButton);
+      postMenuPanel.appendChild(reportButton);
     }
     if (currentUser && post.user_id === currentUser.id) {
       const remove = document.createElement("button");
