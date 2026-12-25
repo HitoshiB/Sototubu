@@ -2016,7 +2016,20 @@ bubble.appendChild(time);
   });
 }
 
-    area.appendChild(bubble);
+        const isMine =
+      !!viewerId && message.user_id === viewerId;
+
+    const messageRow = createWorldChatRow(
+      bubble,
+      name,
+      time,
+      message.user_id,
+      isMine,
+      showIdentity,
+      avatarMap
+    );
+
+    area.appendChild(messageRow);
   }
 
  if (roomLoadingOlder) {
