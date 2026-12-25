@@ -5255,7 +5255,10 @@ marketDetailActions.prepend(marketRoomButton);
         try {
           if (
             country !== document.getElementById("marketCountry").value ||
-            city !== document.getElementById("marketCity").value.trim() ||
+                        city !== normalizeSototubuCity(
+              country,
+              document.getElementById("marketCity").value
+            ) ||
             (currentUser?.id ?? null) !== viewerId
           ) {
             await loadMarketListings();
