@@ -5424,7 +5424,10 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
   const marketData = {
     title: document.getElementById("marketEditTitle").value.trim(),
     country: document.getElementById("marketEditCountry").value,
-    city: document.getElementById("marketEditCity").value.trim(),
+        city: normalizeSototubuCity(
+      document.getElementById("marketEditCountry").value,
+      document.getElementById("marketEditCity").value
+    ),
     price: document.getElementById("marketEditPrice").value.trim(),
     description: document.getElementById("marketEditDescription").value.trim()
   };
