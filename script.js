@@ -9185,3 +9185,7 @@ initializeSototubuCitySelector(
 initializeSototubuCitySelector(
   "marketEditCountry", "marketEditCity"
 );
+/* イベント：都市選択欄の初期化 */
+initializeSototubuCitySelector(
+  "eventCountry", "eventCity"
+);
