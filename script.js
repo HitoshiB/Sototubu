@@ -956,6 +956,7 @@ if (currentUser) {
         updateAuthButtons();
     updateProfileDisplay();
     await loadProfileAvatar();
+    await loadProfileBio();
     await loadPosts();
     await loadJobListings();
 
