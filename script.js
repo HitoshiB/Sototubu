@@ -1598,7 +1598,27 @@ async function renderRoomMessages(messages, roomId, generation) {
       profile?.country,
       profile?.name || "名前未設定"
     ].filter(Boolean).join(" ");
+        if (currentUser && message.user_id) {
+      const authorId = message.user_id;
 
+      name.style.cursor = "pointer";
+      name.style.textDecoration = "underline";
+      name.setAttribute("role", "button");
+      name.tabIndex = 0;
+
+      name.addEventListener("click", (event) => {
+        event.stopPropagation();
+        openMemberProfile(authorId);
+      });
+
+      name.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          event.stopPropagation();
+          openMemberProfile(authorId);
+        }
+      });
+    }
     const content = document.createElement("div");
     content.className = "chatContent";
     content.textContent = message.content;
