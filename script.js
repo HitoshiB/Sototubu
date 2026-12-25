@@ -4049,7 +4049,10 @@ async function loadEventListings(cursor = null) {
     requestId === eventLoadRequestId &&
     userId === currentUser?.id &&
     country === document.getElementById("eventCountry").value &&
-    city === document.getElementById("eventCity").value.trim();
+        city === normalizeSototubuCity(
+      country,
+      document.getElementById("eventCity").value
+    );
 
   try {
     let query = db
