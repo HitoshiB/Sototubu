@@ -1385,24 +1385,31 @@ function openRoom(post) {
   loadRoomMessages();
   startRoomRealtime(post.id);
 }
-/* 投稿一覧に戻る */
-document.getElementById("backToPosts").addEventListener("click", () => {
+/* 会話ルームを閉じる共通処理 */
+function closeWorldRoom(refreshPosts = true) {
   currentRoomId = null;
+  currentRoomPost = null;
   roomLoadGeneration++;
   roomMessagesCache = [];
   roomHasMore = true;
   roomLoadingOlder = false;
   stopRoomRealtime();
+
   document.getElementById("roomSection").hidden = true;
-
   document.querySelector(".mainLayout").hidden = false;
-
   postsArea.hidden = false;
-    /* 参加した会話一覧の更新 */
-  if (currentUser && currentWorldTab === "replies") {
+
+  /* 参加した会話一覧の更新 */
+  if (refreshPosts && currentUser && currentWorldTab === "replies") {
     loadPosts();
   }
+
   window.scrollTo(0, 0);
+}
+
+/* 投稿一覧に戻る */
+document.getElementById("backToPosts").addEventListener("click", () => {
+  closeWorldRoom();
 });
 /* 会話ルームのメッセージを読み込む */
 let roomMessageQueue = Promise.resolve();
