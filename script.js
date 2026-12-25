@@ -2980,7 +2980,10 @@ document.getElementById("eventPostForm").addEventListener("submit", async (event
     title: document.getElementById("eventTitle").value.trim(),
     content: document.getElementById("eventContent").value.trim(),
     country: document.getElementById("eventCountry").value,
-    city: document.getElementById("eventCity").value.trim(),
+        city: normalizeSototubuCity(
+      document.getElementById("eventCountry").value,
+      document.getElementById("eventCity").value
+    ),
     event_date: document.getElementById("eventDate").value || null
   };
 
