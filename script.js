@@ -2916,7 +2916,10 @@ document.getElementById("eventChangeLocation").addEventListener("click", () => {
 /* イベント：対象国・都市の表示 */
 document.getElementById("eventLocationApply").addEventListener("click", () => {
   const country = document.getElementById("eventCountry").value;
-  const city = document.getElementById("eventCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("eventCity").value
+  );
 
   if (!country) {
     alert("国を選択してください。");
@@ -4015,7 +4018,10 @@ async function loadEventListings(cursor = null) {
   const requestId = ++eventLoadRequestId;
   const container = document.getElementById("eventListings");
   const country = document.getElementById("eventCountry").value;
-  const city = document.getElementById("eventCity").value.trim();
+    const city = normalizeSototubuCity(
+    country,
+    document.getElementById("eventCity").value
+  );
     const userId = currentUser?.id;
 
   if (!cursor) {
