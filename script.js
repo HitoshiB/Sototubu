@@ -8239,3 +8239,119 @@ async function loadProfileAvatar() {
     }
   }
 }
+/* プロフィール画像の削除機能 */
+deleteProfileAvatarButton.addEventListener("click", async () => {
+  if (isProfileAvatarBusy || !currentUser) {
+    return;
+  }
+
+  if (!confirm("プロフィール画像を削除しますか？")) {
+    return;
+  }
+
+  const userId = currentUser.id;
+
+  isProfileAvatarBusy = true;
+  profileAvatarInput.disabled = true;
+  saveProfileAvatarButton.disabled = true;
+  deleteProfileAvatarButton.disabled = true;
+
+  profileAvatarNotice.textContent =
+    "画像を削除しています…";
+
+  try {
+    const { data, error: readError } = await db
+      .from("profile_details")
+      .select("avatar_path")
+      .eq("user_id", userId)
+      .maybeSingle();
+
+    if (readError) throw readError;
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    const oldPath = data?.avatar_path;
+
+    if (!oldPath) {
+      clearProfileAvatarDisplay();
+
+      profileAvatarNotice.textContent =
+        "登録されている画像はありません。";
+
+      return;
+    }
+
+    if (![
+      userId + "/a.jpg",
+      userId + "/b.jpg"
+    ].includes(oldPath)) {
+      throw new Error("無効な画像保存先です。");
+    }
+
+    const { data: updated, error: updateError } =
+      await db
+        .from("profile_details")
+        .update({ avatar_path: null })
+        .eq("user_id", userId)
+        .eq("avatar_path", oldPath)
+        .select("user_id");
+
+    if (updateError) throw updateError;
+
+    if (!updated || updated.length === 0) {
+      throw new Error("画像情報が変更されています。");
+    }
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    clearProfileAvatarDisplay();
+
+    compressedProfileAvatar = null;
+    profileAvatarInput.value = "";
+
+    const { error: deleteError } = await db.storage
+      .from("profile-images")
+      .remove([oldPath]);
+
+    if (!currentUser || currentUser.id !== userId) {
+      return;
+    }
+
+    if (deleteError) {
+      console.error(
+        "Profile image cleanup error:",
+        deleteError
+      );
+
+      profileAvatarNotice.textContent =
+        "画像の登録を解除しましたが、保存ファイルの整理に失敗しました。";
+    } else {
+      profileAvatarNotice.textContent =
+        "プロフィール画像を削除しました。";
+    }
+
+  } catch (error) {
+    console.error("Profile avatar delete error:", error);
+
+    if (currentUser && currentUser.id === userId) {
+      await loadProfileAvatar();
+
+      profileAvatarNotice.textContent =
+        "画像の削除に失敗しました。";
+    }
+
+  } finally {
+    isProfileAvatarBusy = false;
+    profileAvatarInput.disabled = false;
+    deleteProfileAvatarButton.disabled = false;
+
+    saveProfileAvatarButton.disabled =
+      !compressedProfileAvatar ||
+      !currentUser ||
+      currentUser.id !== userId;
+  }
+});
