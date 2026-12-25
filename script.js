@@ -8408,3 +8408,36 @@ deleteProfileAvatarButton.addEventListener("click", async () => {
       currentUser.id !== userId;
   }
 });
+/* プロフィール自己紹介 */
+const profileBioInput =
+  document.getElementById("profileBioInput");
+
+const profileBioCount =
+  document.getElementById("profileBioCount");
+
+const PROFILE_BIO_MAX_LENGTH = 200;
+
+function updateProfileBioCount() {
+  const characters = Array.from(profileBioInput.value);
+
+  if (characters.length > PROFILE_BIO_MAX_LENGTH) {
+    profileBioInput.value = characters
+      .slice(0, PROFILE_BIO_MAX_LENGTH)
+      .join("");
+  }
+
+  profileBioCount.textContent =
+    Array.from(profileBioInput.value).length +
+    " / " + PROFILE_BIO_MAX_LENGTH + "文字";
+}
+
+profileBioInput.addEventListener("input", (event) => {
+  if (!event.isComposing) {
+    updateProfileBioCount();
+  }
+});
+
+profileBioInput.addEventListener(
+  "compositionend",
+  updateProfileBioCount
+);
