@@ -1600,10 +1600,10 @@ async function renderRoomMessages(messages, roomId, generation) {
 
   const originalName = document.createElement("div");
   originalName.className = "chatName";
-  originalName.textContent = [
-    currentRoomPost.country,
+    originalName.textContent = [
+    (currentRoomPost.country || "").split(" ")[0],
     currentRoomPost.nickname || "名前未設定"
-  ].filter(Boolean).join(" ") + "（元の投稿）";
+  ].filter(Boolean).join(" ");
     if (currentUser && currentRoomPost.user_id) {
     const authorId = currentRoomPost.user_id;
 
