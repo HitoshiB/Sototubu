@@ -1745,7 +1745,27 @@ async function renderRoomMessages(messages, roomId, generation) {
     originalBubble.classList.add("myMessage");
   }
 
-  area.appendChild(originalBubble);
+    const originalIsMine =
+    !!viewerId && currentRoomPost.user_id === viewerId;
+
+  const originalRow = createWorldChatRow(
+    originalBubble,
+    originalName,
+    originalTime,
+    currentRoomPost.user_id,
+    originalIsMine,
+    true,
+    avatarMap
+  );
+
+  const originalLabel = document.createElement("div");
+  originalLabel.className = "worldChatTime";
+  originalLabel.textContent = "元の投稿";
+
+  originalRow.querySelector(".worldChatBody")
+    .prepend(originalLabel);
+
+  area.appendChild(originalRow);
 }
   let previousUserId = null;
   let previousMessageDate = null;
