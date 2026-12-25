@@ -1169,7 +1169,10 @@ logoutButton.addEventListener("click", async () => {
 
   profileAvatarNotice.textContent =
     "画像は100KB以下に自動圧縮されます。";
-
+    /* ログアウト時の自己紹介初期化 */
+  isProfileBioLoaded = false;
+  displayProfileBio("");
+  profileBioInput.disabled = true;
   document.getElementById("profileSection").hidden = true;
   stopMarketRoomRealtime();
 localStorage.removeItem(profileKey);
