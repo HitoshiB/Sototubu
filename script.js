@@ -1809,12 +1809,9 @@ async function renderRoomMessages(messages, roomId, generation) {
     const messageDate = new Date(message.created_at)
   .toLocaleDateString("ja-JP");
 
-if (
+const showIdentity =
   previousUserId !== message.user_id ||
-  previousMessageDate !== messageDate
-) {
-  bubble.appendChild(name);
-}
+  previousMessageDate !== messageDate;
 
 previousUserId = message.user_id;
 previousMessageDate = messageDate;
