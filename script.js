@@ -7700,7 +7700,10 @@ async function submitJobListing() {
   const jobData = {
     title: document.getElementById("jobTitle").value.trim(),
     country: document.getElementById("jobCountry").value,
-    city: document.getElementById("jobCity").value.trim(),
+        city: normalizeSototubuCity(
+      document.getElementById("jobCountry").value,
+      document.getElementById("jobCity").value
+    ),
     company_name: document.getElementById("jobCompanyName").value.trim(),
     employment_type: document.getElementById("jobEmploymentType").value,
     salary: document.getElementById("jobSalary").value.trim(),
