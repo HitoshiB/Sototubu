@@ -958,7 +958,28 @@ async function loadPosts(loadMore = false) {
 
     console.error(error);
     notify("投稿を読み込めませんでした: " + error.message);
+        if (!loadMore) {
+      posts = [];
 
+      const errorMessage = document.createElement("p");
+      errorMessage.textContent =
+        "投稿を読み込めませんでした。";
+      errorMessage.style.textAlign = "center";
+      errorMessage.style.color = "#ffffff";
+
+      const retryButton = document.createElement("button");
+      retryButton.type = "button";
+      retryButton.textContent = "再読み込み";
+      retryButton.style.display = "block";
+      retryButton.style.margin = "16px auto";
+
+      retryButton.addEventListener("click", async () => {
+        retryButton.disabled = true;
+        await loadPosts();
+      });
+
+      postsArea.replaceChildren(errorMessage, retryButton);
+    }
   } finally {
     if (requestId === worldPostsRequestId) {
       worldPostsLoading = false;
