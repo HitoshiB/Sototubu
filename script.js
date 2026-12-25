@@ -5922,7 +5922,7 @@ async function loadHousingListings(cursor = null) {
 
         document.getElementById("housingEditCity").value =
           listing.city || "";
-
+            refreshSototubuCitySelector("housingEditCity");
         document.getElementById("housingEditArea").value =
           listing.area || "";
 
