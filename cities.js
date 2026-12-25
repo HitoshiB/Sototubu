@@ -203,6 +203,7 @@ function setupSototubuCitySelector(countryId, cityId) {
       selector.hidden = true;
       cityInput.hidden = false;
       return;
+        updateCityRequiredState();
     }
 
     selector.hidden = false;
