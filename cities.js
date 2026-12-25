@@ -238,3 +238,27 @@ function setupSototubuCitySelector(countryId, cityId) {
 
   return refresh;
 }
+/* 都市選択欄の更新処理を管理 */
+const sototubuCityRefreshers = new Map();
+
+/* 都市選択欄を初期化 */
+function initializeSototubuCitySelector(countryId, cityId) {
+  if (sototubuCityRefreshers.has(cityId)) return;
+
+  const refresh = setupSototubuCitySelector(
+    countryId, cityId
+  );
+
+  if (typeof refresh === "function") {
+    sototubuCityRefreshers.set(cityId, refresh);
+  }
+}
+
+/* 自動入力・投稿編集時に都市選択欄を更新 */
+function refreshSototubuCitySelector(cityId) {
+  const refresh = sototubuCityRefreshers.get(cityId);
+
+  if (refresh) {
+    refresh();
+  }
+}
