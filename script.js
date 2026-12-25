@@ -1147,6 +1147,22 @@ logoutButton.addEventListener("click", async () => {
     alert("ログアウトに失敗しました: " + error.message);
     return;
   }
+    /* ログアウト時のプロフィール画像初期化 */
+  currentUser = null;
+
+  clearProfileAvatarDisplay();
+
+  compressedProfileAvatar = null;
+  profileAvatarInput.value = "";
+  profileAvatarInput.disabled = true;
+
+  saveProfileAvatarButton.disabled = true;
+  deleteProfileAvatarButton.disabled = true;
+
+  profileAvatarNotice.textContent =
+    "画像は100KB以下に自動圧縮されます。";
+
+  document.getElementById("profileSection").hidden = true;
   stopMarketRoomRealtime();
 localStorage.removeItem(profileKey);
 alert("ログアウトしました。");
