@@ -2723,6 +2723,66 @@ function showHomePage() {
   document.getElementById("housingSection").hidden = true;
   window.scrollTo(0, 0);
 }
+/* 管理者専用アクセス解析の取得 */
+async function loadAdminAnalytics() {
+  const viewerId = currentUser?.id;
+
+  if (!viewerId || window.location.hash !== "#admin") {
+    return;
+  }
+
+  const visits =
+    document.getElementById("adminAnalyticsVisits");
+
+  const pageViews =
+    document.getElementById("adminAnalyticsPageViews");
+
+  const status =
+    document.getElementById("adminAnalyticsStatus");
+
+  const button =
+    document.getElementById("adminAnalyticsRefresh");
+
+  if (button.disabled) return;
+
+  button.disabled = true;
+
+  visits.textContent = "—";
+  pageViews.textContent = "—";
+  status.textContent = "データ取得中...";
+
+  try {
+    const { data, error } =
+      await db.functions.invoke("admin-analytics", {
+        body: {}
+      });
+
+    if (error || !data) {
+      throw new Error("Analytics request failed");
+    }
+
+    if (
+      currentUser?.id !== viewerId ||
+      window.location.hash !== "#admin"
+    ) {
+      return;
+    }
+
+    visits.textContent = data.visits;
+    pageViews.textContent = data.pageViews;
+
+    status.textContent =
+      "最終更新：" +
+      new Date(data.updatedAt).toLocaleString("ja-JP");
+
+  } catch {
+    status.textContent =
+      "アクセス解析の取得に失敗しました。";
+  } finally {
+    button.disabled = false;
+  }
+}
+
 /* 管理者専用ダッシュボードの表示 */
 async function showAdminDashboardPage() {
   const dashboard =
