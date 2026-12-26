@@ -729,11 +729,42 @@ card.addEventListener("click", (event) => {
       (post.country || "") +
       (post.status ? "・" + post.status : "");
 
-    const body = document.createElement("p");
-    body.className = "message";
+        const body = document.createElement("p");
+    body.className = "message worldPostPreview";
     body.textContent = post.content || "";
 
-    card.append(name, country, body);
+    const readMore = document.createElement("button");
+    readMore.type = "button";
+    readMore.className = "worldPostReadMore";
+    readMore.textContent = "続きを読む ▼";
+    readMore.hidden = true;
+    readMore.setAttribute("aria-expanded", "false");
+
+    readMore.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const expanded =
+        body.classList.toggle("isExpanded");
+
+      readMore.textContent =
+        expanded ? "閉じる ▲" : "続きを読む ▼";
+
+      readMore.setAttribute(
+        "aria-expanded", String(expanded)
+      );
+    });
+
+    card.append(name, country, body, readMore);
+
+    const checkPostOverflow = () => {
+      if (!body.classList.contains("isExpanded")) {
+        readMore.hidden =
+          body.scrollHeight <= body.clientHeight + 1 &&
+          body.scrollWidth <= body.clientWidth + 1;
+      }
+    };
+
+    requestAnimationFrame(checkPostOverflow);
           /* 世界のつぶやき：投稿操作メニュー */
     const postMenu = document.createElement("div");
     postMenu.className = "worldPostMenu";
