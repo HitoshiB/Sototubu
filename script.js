@@ -2818,7 +2818,49 @@ function showCurrentPage() {
   ) {
     closeWorldRoom(false);
   }
+    /* 管理者ダッシュボードの画面切り替え */
+  document.getElementById("adminDashboardSection").hidden = true;
 
+  if (window.location.hash === "#admin") {
+
+    [
+      "homeMenu",
+      "profileSection",
+      "worldHeader",
+      "worldPostSection",
+      "posts",
+      "jobsSection",
+      "housingSection",
+      "marketSection",
+      "eventSection",
+      "homeAnnouncements",
+      "homeGuides"
+    ].forEach(id => {
+      document.getElementById(id).hidden = true;
+    });
+
+    document.getElementById("siteHeader")
+      .classList.add("compactHeader");
+
+    document.body.classList.remove("worldNightMode");
+    document.body.dataset.daytimeTheme = "";
+
+    adminDashboardInitialization
+      .then(() => {
+        if (window.location.hash === "#admin") {
+          return showAdminDashboardPage();
+        }
+      })
+      .catch(error => {
+        console.error("Admin dashboard error:", error);
+
+        if (window.location.hash === "#admin") {
+          window.location.replace("#home");
+        }
+      });
+
+    return;
+  }
   document.getElementById("marketSection").hidden = true;
   document.getElementById("eventSection").hidden = true;
     /* ホーム画面のお知らせの表示制御 */
