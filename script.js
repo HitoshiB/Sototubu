@@ -2723,7 +2723,40 @@ function showHomePage() {
   document.getElementById("housingSection").hidden = true;
   window.scrollTo(0, 0);
 }
+/* 管理者専用ダッシュボードの表示 */
+async function showAdminDashboardPage() {
+  const dashboard =
+    document.getElementById("adminDashboardSection");
 
+  dashboard.hidden = true;
+
+  document.getElementById("homeMenu").hidden = true;
+  document.getElementById("profileSection").hidden = true;
+  document.getElementById("worldHeader").hidden = true;
+  document.getElementById("worldPostSection").hidden = true;
+  document.getElementById("posts").hidden = true;
+  document.getElementById("jobsSection").hidden = true;
+  document.getElementById("housingSection").hidden = true;
+  document.getElementById("marketSection").hidden = true;
+  document.getElementById("eventSection").hidden = true;
+
+  const viewerId = currentUser?.id;
+
+  const isAdmin = viewerId
+    ? await checkIsAdmin()
+    : false;
+
+  if (window.location.hash !== "#admin") return;
+
+  if (!isAdmin || currentUser?.id !== viewerId) {
+    window.location.replace("#home");
+    return;
+  }
+
+  dashboard.hidden = false;
+
+  window.scrollTo(0, 0);
+}
 function showJobsPage() {
   document.getElementById("homeMenu").hidden = true;
   document.getElementById("profileSection").hidden = true;
