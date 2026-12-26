@@ -1369,7 +1369,7 @@ localStorage.removeItem(profileKey);
 alert("ログアウトしました。");
 location.reload();
 });
-initialize();
+const adminDashboardInitialization = initialize();
 let currentRoomId = null;
 let roomChannel = null;
 let currentRoomPost = null;
