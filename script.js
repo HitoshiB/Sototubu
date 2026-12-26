@@ -3048,6 +3048,9 @@ document.getElementById("adminDashboardBackToHome")
   .addEventListener("click", () => {
     window.location.hash = "home";
   });
+/* アクセス解析の更新ボタン */
+document.getElementById("adminAnalyticsRefresh")
+  .addEventListener("click", loadAdminAnalytics);
 
 /* 画面切り替え・ログイン後の表示更新 */
 window.addEventListener(
