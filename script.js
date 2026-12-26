@@ -2955,6 +2955,51 @@ document.getElementById("housingBackToHome")?.addEventListener("click", () => {
 window.addEventListener("hashchange", showCurrentPage);
 
 showCurrentPage();
+/* 管理者専用ボタンの表示制御 */
+async function syncAdminDashboardButton() {
+  const button =
+    document.getElementById("adminDashboardButton");
+
+  button.hidden = true;
+
+  const viewerId = currentUser?.id;
+  const homeMenu = document.getElementById("homeMenu");
+
+  if (!viewerId || homeMenu.hidden) return;
+
+  const isAdmin = await checkIsAdmin();
+
+  if (
+    currentUser?.id !== viewerId ||
+    homeMenu.hidden
+  ) return;
+
+  button.hidden = !isAdmin;
+}
+
+/* 管理者ダッシュボードへの移動 */
+document.getElementById("adminDashboardButton")
+  .addEventListener("click", () => {
+    window.location.hash = "admin";
+  });
+
+/* ホーム画面に戻る */
+document.getElementById("adminDashboardBackToHome")
+  .addEventListener("click", () => {
+    window.location.hash = "home";
+  });
+
+/* 画面切り替え・ログイン後の表示更新 */
+window.addEventListener(
+  "hashchange",
+  syncAdminDashboardButton
+);
+
+adminDashboardInitialization
+  .then(syncAdminDashboardButton)
+  .catch(error => {
+    console.error("Admin button error:", error);
+  });
 /* 国を変更した際に都市名をリセット */
 document.getElementById("jobsCountry").addEventListener("change", () => {
   document.getElementById("jobsCity").value = "";
