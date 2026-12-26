@@ -2637,3 +2637,33 @@ body.guidePage[data-guide-category="working_holiday"] {
 #worldPostTabs button:hover {
   color: #ffffff;
 }
+/* 世界のつぶやき：投稿本文の折り畳み */
+#posts .worldPostCard .worldPostPreview:not(.isExpanded) {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#posts .worldPostCard .worldPostPreview.isExpanded {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#posts .worldPostCard .worldPostReadMore {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: #315eac;
+  border: none;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#posts .worldPostCard .worldPostReadMore[hidden] {
+  display: none !important;
+}
