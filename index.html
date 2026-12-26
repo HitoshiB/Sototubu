@@ -376,9 +376,20 @@
 
   <h2>📊 管理者ダッシュボード</h2>
 
-  <div class="post">
-    <h3>アクセス解析</h3>
-    <p>アクセス解析は現在準備中です。</p>
+   <div class="post">
+    <h3>アクセス解析（過去24時間）</h3>
+
+    <p>訪問回数：<strong id="adminAnalyticsVisits">—</strong></p>
+
+    <p>ページ閲覧数：<strong id="adminAnalyticsPageViews">—</strong></p>
+
+    <p id="adminAnalyticsStatus">データ未取得</p>
+
+    <button id="adminAnalyticsRefresh" type="button">
+      更新
+    </button>
+
+    <small>※ Botによるアクセスを含みます。</small>
   </div>
 
 </section>
