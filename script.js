@@ -2814,7 +2814,7 @@ async function showAdminDashboardPage() {
   }
 
   dashboard.hidden = false;
-
+　　  loadAdminAnalytics();
   window.scrollTo(0, 0);
 }
 function showJobsPage() {
