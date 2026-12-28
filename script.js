@@ -781,9 +781,12 @@ card.addEventListener("click", (event) => {
     const postOverflowObserver =
       new ResizeObserver(checkPostOverflow);
 
+    
     postOverflowObserver.observe(body);
+    worldPostOverflowObservers.push(postOverflowObserver);
 
     requestAnimationFrame(checkPostOverflow);
+
 
           /* 世界のつぶやき：投稿操作メニュー */
     const postMenu = document.createElement("div");
