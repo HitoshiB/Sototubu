@@ -756,7 +756,12 @@ card.addEventListener("click", (event) => {
 
     card.append(name, country, body, readMore);
 
+    
     const checkPostOverflow = () => {
+      if (!body.isConnected || body.clientWidth === 0) {
+        return;
+      }
+
       if (!body.classList.contains("isExpanded")) {
         readMore.hidden =
           body.scrollHeight <= body.clientHeight + 1 &&
@@ -764,7 +769,13 @@ card.addEventListener("click", (event) => {
       }
     };
 
+    const postOverflowObserver =
+      new ResizeObserver(checkPostOverflow);
+
+    postOverflowObserver.observe(body);
+
     requestAnimationFrame(checkPostOverflow);
+
           /* 世界のつぶやき：投稿操作メニュー */
     const postMenu = document.createElement("div");
     postMenu.className = "worldPostMenu";
