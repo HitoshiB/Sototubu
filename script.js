@@ -652,8 +652,17 @@ editProfileButton.addEventListener("click", () => {
   document.getElementById("profileAvatarControls").hidden = false;
 });
 
+
+const worldPostOverflowObservers = [];
+
 function showPosts() {
+  worldPostOverflowObservers.forEach(observer => {
+    observer.disconnect();
+  });
+  worldPostOverflowObservers.length = 0;
+
   postsArea.replaceChildren();
+
     const adminCheckPromise =
     currentUser && posts.length > 0
       ? checkIsAdmin()
