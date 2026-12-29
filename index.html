@@ -63,7 +63,7 @@
   <nav id="homeMenu" class="homeMenu" aria-label="メインメニュー">
 
   <button type="button" id="worldMenu" class="menuTile worldTile">
-
+  <span id="worldHomeUnreadDot" class="worldUnreadDot" hidden></span>
     <span class="worldTileMain">
 
       <span class="menuIcon" aria-hidden="true">🌐</span>
@@ -352,18 +352,21 @@
       class="active"
       aria-pressed="true">
       すべて
+      <span id="worldAllUnreadDot" class="worldUnreadDot" hidden></span>
     </button>
 
     <button type="button"
       data-world-tab="mine"
       aria-pressed="false">
       自分の投稿
+      <span id="worldMineUnreadDot" class="worldUnreadDot" hidden></span>
     </button>
 
     <button type="button"
       data-world-tab="replies"
       aria-pressed="false">
       参加した会話
+      <span id="worldRepliesUnreadDot" class="worldUnreadDot" hidden></span>
     </button>
   </div>
   <div id="posts"></div>
