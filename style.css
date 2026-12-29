@@ -2667,3 +2667,46 @@ body.guidePage[data-guide-category="working_holiday"] {
 #posts .worldPostCard .worldPostReadMore[hidden] {
   display: none !important;
 }
+/* 世界のつぶやき：新着通知マーク */
+.worldUnreadDot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  min-width: 9px;
+  border-radius: 50%;
+  background-color: #7dd3fc;
+  flex-shrink: 0;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.worldUnreadDot[hidden] {
+  display: none !important;
+}
+
+/* ホーム画面の通知マーク */
+#homeMenu #worldMenu {
+  position: relative;
+}
+
+#worldHomeUnreadDot {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 12px;
+  height: 12px;
+}
+
+/* 投稿一覧のタブの通知マーク */
+#worldPostTabs .worldUnreadDot {
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+/* 各投稿カードの通知マーク */
+#posts .worldPostCard .worldUnreadDot {
+  position: absolute;
+  top: 27px;
+  right: 56px;
+  z-index: 4;
+}
