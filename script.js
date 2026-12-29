@@ -280,6 +280,96 @@ let profile = { name: "", country: "", city: "", status: "在住" };
 let posts = [];
 let currentUser = null;
 let db = null;
+/* 世界のつぶやき：新着通知管理 */
+
+let worldUnreadRoomIds = new Set();
+let worldNotificationRequestId = 0;
+
+function setWorldUnreadDot(id, visible) {
+  const dot = document.getElementById(id);
+
+  if (!dot) return;
+
+  dot.hidden = !visible;
+}
+
+function clearWorldNotifications() {
+  worldNotificationRequestId++;
+  worldUnreadRoomIds.clear();
+
+  setWorldUnreadDot("worldHomeUnreadDot", false);
+  setWorldUnreadDot("worldAllUnreadDot", false);
+  setWorldUnreadDot("worldMineUnreadDot", false);
+  setWorldUnreadDot("worldRepliesUnreadDot", false);
+
+  document.querySelectorAll(
+    "#posts .worldUnreadDot"
+  ).forEach(dot => {
+    dot.hidden = true;
+  });
+}
+
+async function refreshWorldNotifications() {
+  if (!db || !currentUser) {
+    clearWorldNotifications();
+    return;
+  }
+
+  const userId = currentUser.id;
+  const requestId = ++worldNotificationRequestId;
+
+  try {
+    const [statusResult, roomsResult] =
+      await Promise.all([
+        db.rpc("get_world_notification_status"),
+        db.rpc("get_world_unread_rooms")
+      ]);
+
+    if (
+      requestId !== worldNotificationRequestId ||
+      currentUser?.id !== userId
+    ) return;
+
+    if (statusResult.error) throw statusResult.error;
+    if (roomsResult.error) throw roomsResult.error;
+
+    const status = statusResult.data || {};
+
+    worldUnreadRoomIds = new Set(
+      (roomsResult.data || []).map(
+        room => String(room.post_id)
+      )
+    );
+
+    setWorldUnreadDot(
+      "worldHomeUnreadDot",
+      status.all || status.mine || status.replies
+    );
+
+    setWorldUnreadDot(
+      "worldAllUnreadDot", status.all
+    );
+
+    setWorldUnreadDot(
+      "worldMineUnreadDot", status.mine
+    );
+
+    setWorldUnreadDot(
+      "worldRepliesUnreadDot", status.replies
+    );
+
+    document.querySelectorAll(
+      "#posts .worldUnreadDot[data-post-id]"
+    ).forEach(dot => {
+      dot.hidden = !worldUnreadRoomIds.has(
+        dot.dataset.postId
+      );
+    });
+
+  } catch (error) {
+    console.error("新着通知の取得に失敗しました", error);
+  }
+}
 /* 共通：投稿の通報処理 */
 
 let isReportSubmitting = false;
