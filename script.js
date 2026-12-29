@@ -1119,6 +1119,8 @@ async function loadPosts(loadMore = false) {
   if (loadMore && worldPostsLoading) return;
 
   const requestId = ++worldPostsRequestId;
+  const notificationViewerId = currentUser?.id;
+  const notificationTab = currentWorldTab;
   worldPostsLoading = true;
 
   try {
