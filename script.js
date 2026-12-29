@@ -1763,11 +1763,37 @@ async function loadRoomMessagesInternal() {
     hadMore &&
     roomMessagesCache.length >= ROOM_PAGE_SIZE;
 
-  return await renderRoomMessages(
+    await renderRoomMessages(
     roomMessagesCache,
     roomId,
     generation
   );
+
+  /* 会話ルームの既読処理 */
+  if (
+    notificationViewerId &&
+    currentUser?.id === notificationViewerId &&
+    currentRoomId === roomId &&
+    roomLoadGeneration === generation &&
+    window.location.hash === "#world" &&
+    !document.getElementById("roomSection").hidden &&
+    !document.hidden
+  ) {
+    const latestMessage =
+      roomMessagesCache[roomMessagesCache.length - 1];
+
+    const lastReadAt =
+      latestMessage?.created_at ||
+      currentRoomPost?.created_at;
+
+    if (lastReadAt) {
+      void markWorldRoomRead(
+        roomId,
+        lastReadAt,
+        notificationViewerId
+      );
+    }
+  }
 }
 
 /* 会話ルームのメッセージを表示する */
