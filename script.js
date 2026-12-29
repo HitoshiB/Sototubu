@@ -1561,7 +1561,7 @@ logoutButton.addEventListener("click", async () => {
   }
     /* ログアウト時のプロフィール画像初期化 */
   currentUser = null;
-
+  clearWorldNotifications();
   clearProfileAvatarDisplay();
 
   compressedProfileAvatar = null;
