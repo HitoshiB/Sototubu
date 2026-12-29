@@ -9681,3 +9681,48 @@ initializeSototubuCitySelector(
 initializeSototubuCitySelector(
   "country", "city"
 );
+/* 世界のつぶやき：通知の自動更新 */
+
+function syncWorldNotificationsOnPage() {
+  if (!db || !currentUser) {
+    clearWorldNotifications();
+    return;
+  }
+
+  if (document.hidden) return;
+
+  if (
+    window.location.hash === "#world" &&
+    currentRoomId === null &&
+    !postsArea.hidden
+  ) {
+    void loadPosts();
+  } else {
+    void refreshWorldNotifications();
+  }
+}
+
+/* ページ移動時の更新 */
+window.addEventListener(
+  "hashchange",
+  syncWorldNotificationsOnPage
+);
+
+/* サイトを再び開いた際の更新 */
+document.addEventListener(
+  "visibilitychange",
+  () => {
+    if (!document.hidden) {
+      syncWorldNotificationsOnPage();
+    }
+  }
+);
+
+/* 60秒ごとの新着確認 */
+setInterval(() => {
+  if (!db || !currentUser || document.hidden) {
+    return;
+  }
+
+  void refreshWorldNotifications();
+}, 60000);
