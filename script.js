@@ -1164,7 +1164,25 @@ async function loadPosts(loadMore = false) {
     }
 
     showPosts();
-
+        /* 新規投稿の既読処理 */
+    if (
+      notificationViewerId &&
+      currentUser?.id === notificationViewerId &&
+      notificationTab === "all" &&
+      currentWorldTab === "all" &&
+      window.location.hash === "#world" &&
+      !postsArea.hidden &&
+      !document.hidden &&
+      !loadMore &&
+      newPosts.length > 0
+    ) {
+      void markWorldPostsRead(
+        newPosts[0].created_at,
+        notificationViewerId
+      );
+    } else {
+      void refreshWorldNotifications();
+    }
     if (newPosts.length === WORLD_POST_PAGE_SIZE) {
       const moreButton = document.createElement("button");
       moreButton.type = "button";
