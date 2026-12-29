@@ -920,7 +920,23 @@ card.addEventListener("click", (event) => {
 
     card.append(name, country, body, readMore);
 
-    
+        /* 各投稿カードの新着通知マーク */
+    if (currentUser) {
+      const unreadDot = document.createElement("span");
+
+      unreadDot.className = "worldUnreadDot";
+      unreadDot.dataset.postId = String(post.id);
+
+      unreadDot.hidden = !worldUnreadRoomIds.has(
+        String(post.id)
+      );
+
+      unreadDot.setAttribute(
+        "aria-label", "新着返信があります"
+      );
+
+      card.appendChild(unreadDot);
+    }
     const checkPostOverflow = () => {
       if (!body.isConnected || body.clientWidth === 0) {
         return;
