@@ -370,6 +370,71 @@ async function refreshWorldNotifications() {
     console.error("新着通知の取得に失敗しました", error);
   }
 }
+/* 世界のつぶやき：既読情報の保存 */
+
+async function markWorldPostsRead(
+  lastReadAt, userId
+) {
+  if (
+    !db ||
+    !userId ||
+    currentUser?.id !== userId ||
+    !lastReadAt
+  ) return;
+
+  try {
+    const { error } = await db
+      .from("world_post_reads")
+      .upsert({
+        user_id: userId,
+        last_read_at: lastReadAt
+      }, {
+        onConflict: "user_id"
+      });
+
+    if (error) throw error;
+
+    if (currentUser?.id === userId) {
+      await refreshWorldNotifications();
+    }
+
+  } catch (error) {
+    console.error("投稿の既読保存に失敗しました", error);
+  }
+}
+
+async function markWorldRoomRead(
+  postId, lastReadAt, userId
+) {
+  if (
+    !db ||
+    !userId ||
+    currentUser?.id !== userId ||
+    postId == null ||
+    !lastReadAt
+  ) return;
+
+  try {
+    const { error } = await db
+      .from("world_room_reads")
+      .upsert({
+        user_id: userId,
+        post_id: postId,
+        last_read_at: lastReadAt
+      }, {
+        onConflict: "user_id,post_id"
+      });
+
+    if (error) throw error;
+
+    if (currentUser?.id === userId) {
+      await refreshWorldNotifications();
+    }
+
+  } catch (error) {
+    console.error("会話の既読保存に失敗しました", error);
+  }
+}
 /* 共通：投稿の通報処理 */
 
 let isReportSubmitting = false;
