@@ -1687,6 +1687,7 @@ async function loadRoomMessagesInternal() {
 
   const roomId = currentRoomId;
   const generation = roomLoadGeneration;
+  const notificationViewerId = currentUser?.id;
   const oldest = roomMessagesCache[0];
   const hadMore = roomHasMore;
   const firstLoad = !oldest && hadMore;
