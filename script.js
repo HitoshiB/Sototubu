@@ -7448,21 +7448,6 @@ document.getElementById("housingImages").addEventListener("change", async (event
 
     compressedHousingImages = compressedFiles;
 
-    const originalSize = files.reduce(
-      (total, file) => total + file.size, 0
-    );
-
-    const compressedSize = compressedFiles.reduce(
-      (total, file) => total + file.size, 0
-    );
-
-    alert(
-      "写真の圧縮が完了しました。\n" +
-      "枚数：" + compressedFiles.length + "枚\n" +
-      "圧縮前：" + Math.round(originalSize / 1024) + "KB\n" +
-      "圧縮後：" + Math.round(compressedSize / 1024) + "KB"
-    );
-
   } catch (error) {
     console.error(error);
     compressedHousingImages = [];
