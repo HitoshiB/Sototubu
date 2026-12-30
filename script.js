@@ -5829,15 +5829,6 @@ document.getElementById("marketEditImage").addEventListener("change", async (eve
 
     preview.appendChild(img);
 
-    const sizeInfo = document.createElement("p");
-    sizeInfo.style.fontSize = "13px";
-
-    sizeInfo.textContent =
-      "圧縮前：" + Math.round(file.size / 1024) + "KB" +
-      " → 圧縮後：" + Math.round(compressed.size / 1024) + "KB";
-
-    preview.appendChild(sizeInfo);
-
     compressedMarketEditImage = compressed;
     resetButton.hidden = false;
 
@@ -7272,14 +7263,6 @@ document.getElementById("marketImage").addEventListener("change", async (event) 
     img.src = imageUrl;
 
     preview.appendChild(img);
-
-    const sizeInfo = document.createElement("p");
-    sizeInfo.style.fontSize = "13px";
-    sizeInfo.textContent =
-      "圧縮前：" + Math.round(file.size / 1024) + "KB" +
-      " → 圧縮後：" + Math.round(compressed.size / 1024) + "KB";
-
-    preview.appendChild(sizeInfo);
 
     compressedMarketImage = compressed;
 
