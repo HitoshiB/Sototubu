@@ -3604,14 +3604,14 @@ document.getElementById("marketListingToggleButton").addEventListener("click", (
     return;
   }
 
-  if (!country || !city ||
+    if (!country ||
       !document.getElementById("marketLocationForm").hidden) {
-    alert("投稿する国・都市を指定し、表示するボタンを押してください。");
+    alert("投稿する国を指定し、表示するボタンを押してください。");
     return;
   }
 
   document.getElementById("marketPostLocation").textContent =
-    [country, city].join("・");
+    [country, city].filter(Boolean).join("・");
 
   section.hidden = false;
   button.textContent = "投稿フォームを閉じる";
