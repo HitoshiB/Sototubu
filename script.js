@@ -8246,11 +8246,14 @@ async function submitJobListing() {
     application_method: document.getElementById("jobApplicationMethod").value.trim()
   };
 
-  if (Object.values(jobData).some(value => !value)) {
-    alert("すべての項目を入力してください。");
+    if (
+    Object.entries(jobData).some(
+      ([key, value]) => key !== "city" && !value
+    )
+  ) {
+    alert("都市名以外のすべての項目を入力してください。");
     return;
   }
-
   const button = document.getElementById("jobSubmitButton");
 
   if (button.disabled) return;
