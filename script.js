@@ -5926,9 +5926,8 @@ document.getElementById("marketEditForm").addEventListener("submit", async (even
     description: document.getElementById("marketEditDescription").value.trim()
   };
 
-  if (!marketData.title ||
+    if (!marketData.title ||
       !marketData.country ||
-      !marketData.city ||
       !marketData.price ||
       !marketData.description) {
     alert("必須項目をすべて入力してください。");
