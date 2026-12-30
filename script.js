@@ -7184,8 +7184,6 @@ document.getElementById("housingEditNewImages")
       countLabel.textContent =
         `現在の写真：${keptPaths.length + compressedFiles.length} / 5枚`;
 
-      alert("新しい写真の圧縮が完了しました。");
-
     } catch (error) {
       console.error(error);
 
