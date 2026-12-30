@@ -7325,10 +7325,10 @@ document.getElementById("marketPostForm").addEventListener("submit", async (even
     city: city
   };
 
-  if (!marketData.title ||
+    if (!marketData.title ||
       !marketData.price ||
       !marketData.description ||
-      !country || !city ||
+      !country ||
       !document.getElementById("marketLocationForm").hidden ||
       document.getElementById("marketPostSection").hidden) {
     alert("必須項目をすべて入力してください。");
